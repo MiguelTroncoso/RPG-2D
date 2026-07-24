@@ -10,6 +10,9 @@
 [Rr]ecordings/
 .utmp/
 
+# Unity editor-local package manager state
+ProjectSettings/PackageManagerSettings.asset
+
 # Visual Studio / Rider / VS Code
 .vs/
 .vscode/

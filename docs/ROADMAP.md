@@ -1,6 +1,6 @@
 # Lumbre de Nácar — Roadmap por hitos verificables
 
-> Versión: 1.9 · Estado: H10 — IMPLEMENTADO CON OBSERVACIONES; validación física Android pendiente · Fecha: 2026-07-21
+> Versión: 2.0 · Estado: H10.3 — IMPLEMENTADO CON OBSERVACIONES; validación física Android pendiente · Fecha: 2026-07-24
 
 Este roadmap separa la primera demo de la producción online. Cada hito tiene un resultado pequeño y un criterio de salida. H0 y el vertical slice reducido están aprobados; H1 está autorizado con Unity 6.3 LTS, Input System multiplataforma y Cinemachine.
 
@@ -27,6 +27,7 @@ Un hito no se considera terminado porque exista una escena o una clase. Debe pod
 | H9.1 — Validación física y regresiones | Tests completos, APK, dispositivo Android, capturas y métricas | Alta | H9 |
 | H9.2 — Corrección de layout Android | Safe area, viewport, HUD, joystick, prompts y spawns | Media | H9.1 |
 | H10 — Control, locomoción y combate táctil | Input unificado, movimiento 8-direcciones, acciones táctiles y regresiones | Alta | H9.2 |
+| H10.3 — Locomoción corporal y combate visible | Rig corporal, ataque por fases y reacción de golpe | Media | H10 |
 
 ### H0 — Aprobación de alcance
 
@@ -145,6 +146,16 @@ Un hito no se considera terminado porque exista una escena o una clase. Debe pod
 **Criterio de salida:** el jugador se desplaza en las cuatro direcciones y diagonales sin superar la velocidad máxima, se detiene de forma predecible, conserva la dirección de mirada, respeta colisiones y puede volver al respawn; una pulsación táctil produce una sola acción; ATK causa daño, DEF reduce daño durante su ventana, AOE respeta Calor/radio/cooldown, pausa bloquea acciones y reanudar las restaura; Bootstrap, safe area, interacción, equipamiento y regresiones H3–H9 permanecen en verde.
 
 **Resultado técnico:** `H10PlayerControlBuilder` se ejecutó de forma idempotente y `Validate` terminó con código 0. EditMode pasó 27/27 y PlayMode 35/35. El APK `Builds/Android/LumbreDeNacar-v0.8.1-H10.apk` se generó con ARM64/OpenGLES3 y Development/Debug/Profiler. La validación física Android, instalación, logcat, Profiler y métricas de hardware siguen pendientes; H10 queda **IMPLEMENTADO CON OBSERVACIONES**. Se mantiene v0.8.1 Alpha y no se inicia H11.
+
+### H10.3 — Locomoción corporal y combate visible
+
+**Entregables:** rig corporal 2D de siete piezas; locomoción ligada a distancia; ataque visible por fases con impacto único; reacción visible del Mordeluz; builder idempotente; suites EditMode/PlayMode y APK ARM64 de desarrollo.
+
+**Criterio de salida técnico:** el cuerpo diferencia idle y walk sin deslizamiento visual; el ataque recorre sus fases y aplica daño solo en el impacto; Mordeluz entra en stagger y recibe knockback acotado; Build → Validate converge en dos ciclos; las regresiones permanecen en verde; el APK se genera con la configuración Android solicitada.
+
+**Resultado técnico:** Unity 6.3.20f1 compiló sin errores del proyecto. Dos ciclos finales Build → Validate terminaron con código 0 y sin duplicaciones. EditMode pasó 46/46 y PlayMode 46/46. El APK `Builds/Android/LumbreDeNacar-v0.8.1-H10.3.apk` tiene 77,864,969 bytes y SHA-256 `8007d2d108974bc7066ba52c5ab121565e33c72a3032a34dcac9a5d7dddb2fcf`; usa ARM64, OpenGLES3, Development Build, Allow Debugging y Clean Build Cache.
+
+**Estado:** **IMPLEMENTADO CON OBSERVACIONES**, no aprobado todavía. La prueba física Android la realizará el propietario. No se inicia H11 y se mantiene v0.8.1 Alpha.
 
 ## Puerta posterior a la demo
 

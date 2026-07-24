@@ -20,3 +20,12 @@ Estas seis imágenes provienen de una validación física manual. El APK fue ins
 La evidencia visual confirma, dentro de las escenas capturadas, la safe area, la lectura del HUD, el encuadre de cámara y la visibilidad de los controles táctiles. El perfilado mediante ADB, logcat y Unity Profiler sigue pendiente y no se infiere rendimiento a partir de estas imágenes.
 
 La política de privacidad de capturas y el cierre con observaciones están documentados en `docs/H9_1_PHYSICAL_VALIDATION.md`.
+
+## H10.3 — estado de evidencia
+
+Las previews de `docs/captures/h10.3/` son renders offline de referencia,
+generados con la matemática de los modelos de locomoción y ataque. No son
+capturas del Editor ni de un teléfono. La validación física del APK
+`Builds/Android/LumbreDeNacar-v0.8.1-H10.3.apk` queda a cargo del propietario y
+debe aportar evidencia separada para peso de la caminata, legibilidad de las
+fases de ataque y reacción del enemigo.

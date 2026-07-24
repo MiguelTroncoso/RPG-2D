@@ -171,3 +171,29 @@ SHA-256: a78cf8d9aaefc9703032860023cc690cea19ddeceb641640125a3e236ff3004f
 ```
 
 La escena incluye Bootstrap y VerticalSlice habilitadas, el Input System unificado y Cinemachine oficial. El APK queda ignorado por `.gitignore` y no se publica en GitHub. Todavía falta instalarlo en un Android físico para validar joystick, ATK, DEF, AOE, safe area, cámara, pausa, interacción, equipamiento, arranques y métricas; un build correcto no se presenta como validación de hardware.
+
+## H10.3 — rig corporal, ataque visible y reacción de golpe
+
+El builder H10.3 ejecuta `Build` y `Validate` antes de empaquetar, fija temporalmente ARM64 y OpenGLES3, habilita Development Build y Allow Debugging, usa Clean Build Cache y restaura la configuración de Android al terminar:
+
+```bash
+UNITY="/Applications/Unity/Hub/Editor/6000.3.20f1/Unity.app/Contents/MacOS/Unity"
+PROJECT="/Users/migueltroncoso/Documents/Juego 2D"
+
+"$UNITY" -batchmode -nographics -quit -projectPath "$PROJECT" \
+  -executeMethod Lumbre.Game.Editor.H103BodyCombatBuilder.BuildAndroidDevelopment \
+  -logFile /tmp/h10-3-android-build.log
+```
+
+Salida verificada:
+
+```text
+Builds/Android/LumbreDeNacar-v0.8.1-H10.3.apk
+77,864,969 bytes
+SHA-256: 8007d2d108974bc7066ba52c5ab121565e33c72a3032a34dcac9a5d7dddb2fcf
+```
+
+El APK es un artefacto local ignorado por Git y no se publica en GitHub. La
+prueba física Android —instalación, arranque, sensación de locomoción, ataque,
+reacción del enemigo, logcat y Profiler— la realizará el propietario; esta
+ejecución no declara H10.3 aprobado.

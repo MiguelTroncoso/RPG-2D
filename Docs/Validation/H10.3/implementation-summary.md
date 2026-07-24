@@ -151,5 +151,7 @@ aplicada al rig recortado.
 
 > Nota de honestidad: son *previews* de un compositor offline que reproduce la
 > jerarquía y los pivotes del rig de Unity; **no** son capturas del editor ni de
-> dispositivo físico, porque este entorno no dispone de Unity. La validación
-> física en Android sigue pendiente (ver acceptance-matrix).
+> dispositivo físico. Unity 6.3.20f1 sí se ejecutó para la validación local:
+> EditMode 46/46, PlayMode 46/46 y dos ciclos finales Build → Validate en
+> verde. La validación física en Android sigue pendiente (ver
+> `acceptance-matrix.md`), por lo que H10.3 no se declara aprobado.

@@ -392,6 +392,51 @@ Resultado reproducible de H10:
 
 La validación física queda separada de las pruebas automáticas: instalación del APK, layout real, pulsaciones en pantalla, logcat, Unity Profiler, FPS, memoria, temperatura y batería requieren un Android conectado. No se debe declarar H10 aprobado únicamente por el XML o por la existencia del APK.
 
+## H10.3 — validación de locomoción corporal y combate visible
+
+`H103BodyCombatTests` y `H103BodyCombatPlayModeTests` cubren el rig corporal,
+la zancada ligada a distancia, facing en diagonales, ataque por fases, impacto
+único, reacción de golpe, stagger, knockback y las regresiones H3–H10.
+
+Builder y validación reproducibles:
+
+```bash
+UNITY="/Applications/Unity/Hub/Editor/6000.3.20f1/Unity.app/Contents/MacOS/Unity"
+PROJECT="/Users/migueltroncoso/Documents/Juego 2D"
+
+"$UNITY" -batchmode -nographics -projectPath "$PROJECT" \
+  -executeMethod Lumbre.Game.Editor.H103BodyCombatBuilder.Build \
+  -logFile /tmp/h10-3-build.log
+
+"$UNITY" -batchmode -nographics -quit -projectPath "$PROJECT" \
+  -executeMethod Lumbre.Game.Editor.H103BodyCombatBuilder.Validate \
+  -logFile /tmp/h10-3-validate.log
+```
+
+Los comandos se ejecutaron en dos ciclos finales Build → Validate; cada
+ejecución terminó con código 0. `Validate` confirmó 7 partes del rig y
+`impact delay=0.24s`, sin duplicar componentes ni nodos.
+
+Pruebas completas, usando `-runTests` sin `-quit` para conservar el XML:
+
+```bash
+"$UNITY" -batchmode -nographics -projectPath "$PROJECT" \
+  -runTests -testPlatform editmode \
+  -testResults /tmp/h10-3-editmode-final.xml \
+  -logFile /tmp/h10-3-editmode-final.log
+
+"$UNITY" -batchmode -nographics -projectPath "$PROJECT" \
+  -runTests -testPlatform playmode \
+  -testResults /tmp/h10-3-playmode-final.xml \
+  -logFile /tmp/h10-3-playmode-final.log
+```
+
+Resultado verificado: EditMode **46/46 pasados, 0 fallidos, 0 ignorados**;
+PlayMode **46/46 pasados, 0 fallidos, 0 ignorados**; ambos procesos terminaron
+con código 0. El aviso del `build-server` por ausencia de .NET SDK no bloqueó
+la ejecución de Unity. La prueba física Android del APK H10.3 sigue pendiente
+y no se declara el hito aprobado sin ella.
+
 ## Criterio de calidad H4–H8
 
 - cero errores de compilación;

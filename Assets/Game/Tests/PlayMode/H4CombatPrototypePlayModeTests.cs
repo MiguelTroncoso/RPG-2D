@@ -1,6 +1,7 @@
 using System.Collections;
 using Lumbre.Game.Client.Combat;
 using Lumbre.Game.Domain.Combat;
+using Lumbre.Game.Domain.Constants;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -53,7 +54,14 @@ namespace Lumbre.Game.Tests
                 yield return PressAttack(gamepad);
                 yield return new WaitForSeconds(0.65f);
                 yield return PressAttack(gamepad);
-                yield return new WaitForSeconds(0.1f);
+                // H10.3 resolves input attacks at the visible impact, not at
+                // button press. Allow the final impact to land before the
+                // legacy H4 assertion checks the result.
+                yield return new WaitForSeconds(
+                    ProjectConstants.PlayerAttackWindupSeconds
+                    + ProjectConstants.PlayerAttackStrikeSeconds
+                    + ProjectConstants.PlayerAttackImpactSeconds
+                    + 0.05f);
 
                 Assert.IsFalse(enemyHealth.IsAlive, "Mordeluz should die at zero health.");
                 Assert.AreEqual(MordeluzAiState.Dead, ai.CurrentState);

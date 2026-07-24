@@ -1,5 +1,32 @@
 # Changelog técnico
 
+## 2026-07-24 — H10.3 locomoción corporal y combate visible — v0.8.1 Alpha
+
+### Incluido
+
+- Rig corporal 2D de siete piezas para ligar la zancada a la distancia física y separar claramente idle y walk.
+- Ataque visible por fases con daño exactamente en el impacto y reacción de golpe del Mordeluz mediante stagger, knockback y flash existentes.
+- `H103BodyCombatBuilder.BuildAndroidDevelopment` para generar el APK ARM64 de desarrollo con OpenGLES3 y caché limpio, restaurando la configuración del proyecto al finalizar.
+- Corrección de facing: las diagonales se evalúan con la intención horizontal lógica y no con la proyección isométrica del mundo.
+- Ajuste de la regresión H4 para esperar el impacto visible del último ataque sin cambiar las reglas de combate.
+
+### Validación
+
+- Unity 6.3.20f1: compilación sin errores de código del proyecto. El entorno registró únicamente el aviso de `build-server` por ausencia del .NET SDK.
+- EditMode: 46/46 pasados, 0 fallidos, 0 ignorados. XML: `/tmp/h10-3-editmode-final.xml`.
+- PlayMode: 46/46 pasados, 0 fallidos, 0 ignorados. XML: `/tmp/h10-3-playmode-final.xml`.
+- Dos ciclos finales `Build` → `Validate`, todos con código de salida 0, sin duplicar rig, HUD, botones ni componentes. `Validate` confirmó 7 partes del rig y `impact delay=0.24s`.
+- APK: `Builds/Android/LumbreDeNacar-v0.8.1-H10.3.apk`, 77,864,969 bytes, SHA-256 `8007d2d108974bc7066ba52c5ab121565e33c72a3032a34dcac9a5d7dddb2fcf`.
+- Configuración del APK: ARM64, OpenGLES3, Development Build, Allow Debugging y Clean Build Cache. El APK permanece ignorado por Git.
+
+### Estado H10.3
+
+**IMPLEMENTADO CON OBSERVACIONES:** la compilación, builder, pruebas y APK están verificados localmente, pero la prueba física Android corresponde al propietario y queda pendiente. No se declara H10.3 aprobado, no se inicia H11 y se mantiene `v0.8.1 Alpha`.
+
+### Límite explícito
+
+H10.3 no añade contenido, enemigos, mapas, NPC, misiones, habilidades, economía, loot, crafting, networking, servidor, multiplayer, progresión, inventario, equipamiento, persistencia ni balance. Mantiene la arquitectura y los contratos funcionales previos.
+
 ## 2026-07-21 — H10 control del jugador, locomoción y combate táctil — v0.8.1 Alpha
 
 ### Incluido

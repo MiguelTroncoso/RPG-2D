@@ -1,12 +1,16 @@
 using System;
+using System.IO;
+using System.Linq;
 using Lumbre.Game.Client;
 using Lumbre.Game.Client.Combat;
 using Lumbre.Game.Client.Player;
 using Lumbre.Game.Client.Presentation;
 using Lumbre.Game.Domain.Constants;
 using UnityEditor;
+using UnityEditor.Build.Reporting;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace Lumbre.Game.Editor
 {
@@ -22,6 +26,8 @@ namespace Lumbre.Game.Editor
         private const string ScenePath = ProjectConstants.VerticalSliceScenePath;
         private const string PartsRoot =
             "Assets/Game/Presentation/Art/Characters/BastionParts/";
+        private const string AndroidOutput =
+            "Builds/Android/LumbreDeNacar-v0.8.1-H10.3.apk";
 
         private struct RigPart
         {
@@ -236,6 +242,76 @@ namespace Lumbre.Game.Editor
             Debug.Log($"H10.3 body animation validation passed in {scene.name}: "
                 + $"rig parts={Parts.Length}, impact delay="
                 + $"{ProjectConstants.PlayerAttackWindupSeconds + ProjectConstants.PlayerAttackStrikeSeconds:0.00}s.");
+        }
+
+        public static void BuildAndroidDevelopment()
+        {
+            Build();
+            Validate();
+
+            var scenes = EditorBuildSettings.scenes
+                .Where(scene => scene.enabled)
+                .Select(scene => scene.path)
+                .ToArray();
+            if (scenes.Length == 0)
+            {
+                throw new InvalidOperationException(
+                    "H10.3 Android build requires enabled scenes.");
+            }
+
+            var projectRoot = Directory.GetParent(Application.dataPath)?.FullName;
+            var outputPath = Path.Combine(projectRoot ?? string.Empty, AndroidOutput);
+            Directory.CreateDirectory(Path.GetDirectoryName(outputPath));
+
+            var originalArchitectures = PlayerSettings.Android.targetArchitectures;
+            var originalUseDefaultGraphics =
+                PlayerSettings.GetUseDefaultGraphicsAPIs(BuildTarget.Android);
+            var originalGraphics = PlayerSettings.GetGraphicsAPIs(BuildTarget.Android);
+            try
+            {
+                PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
+                PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.Android, false);
+                PlayerSettings.SetGraphicsAPIs(BuildTarget.Android,
+                    new[] { GraphicsDeviceType.OpenGLES3 });
+
+                var options = new BuildPlayerOptions
+                {
+                    scenes = scenes,
+                    locationPathName = outputPath,
+                    target = BuildTarget.Android,
+                    options = BuildOptions.Development
+                        | BuildOptions.AllowDebugging
+                        | BuildOptions.CleanBuildCache
+                };
+                var report = BuildPipeline.BuildPlayer(options);
+                if (report.summary.result != BuildResult.Succeeded)
+                {
+                    throw new InvalidOperationException(
+                        $"H10.3 Android build failed: {report.summary.result} "
+                        + $"({report.summary.totalErrors} errors).");
+                }
+
+                Debug.Log($"H10.3 Android development build succeeded: {outputPath} "
+                    + $"({report.summary.totalSize} bytes).");
+            }
+            finally
+            {
+                PlayerSettings.Android.targetArchitectures = originalArchitectures;
+                PlayerSettings.SetUseDefaultGraphicsAPIs(
+                    BuildTarget.Android, originalUseDefaultGraphics);
+                if (originalUseDefaultGraphics)
+                {
+                    PlayerSettings.SetGraphicsAPIs(
+                        BuildTarget.Android, Array.Empty<GraphicsDeviceType>());
+                }
+                else if (originalGraphics != null && originalGraphics.Length > 0)
+                {
+                    PlayerSettings.SetGraphicsAPIs(
+                        BuildTarget.Android, originalGraphics);
+                }
+
+                AssetDatabase.SaveAssets();
+            }
         }
 
         private static RigPart FindPart(string nodeName)

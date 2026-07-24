@@ -106,7 +106,11 @@ namespace Lumbre.Game.Client.Presentation
                 var maxSpeed = Mathf.Max(0.01f, _playerController.MaxSpeed);
                 speed = Mathf.Clamp01(velocity.magnitude / maxSpeed);
                 distanceDelta = velocity.magnitude * deltaTime;
-                UpdateFacing(_playerController.CurrentLookDirection);
+                // Facing follows the logical horizontal intent rather than
+                // the isometric world X component. A mostly vertical input
+                // can have a large negative world X projection and must not
+                // flip the body unexpectedly.
+                UpdateFacing(_playerController.CurrentIntent.X);
             }
 
             var locomotion = _poseModel.Tick(speed, distanceDelta, deltaTime);
@@ -157,16 +161,16 @@ namespace Lumbre.Game.Client.Presentation
             rigRoot.localScale = new Vector3(magnitude * _facingSign, scale.y, scale.z);
         }
 
-        private void UpdateFacing(Vector2 lookDirection)
+        private void UpdateFacing(float horizontalIntent)
         {
             // Hysteresis keeps the facing stable through diagonals and small
             // jitters: only flip after the horizontal component clearly
             // crosses the threshold in the opposite direction.
-            if (lookDirection.x > facingFlipThreshold)
+            if (horizontalIntent > facingFlipThreshold)
             {
                 _facingSign = 1f;
             }
-            else if (lookDirection.x < -facingFlipThreshold)
+            else if (horizontalIntent < -facingFlipThreshold)
             {
                 _facingSign = -1f;
             }

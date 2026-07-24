@@ -9,6 +9,8 @@
 - `H103BodyCombatBuilder.BuildAndroidDevelopment` para generar el APK ARM64 de desarrollo con OpenGLES3 y caché limpio, restaurando la configuración del proyecto al finalizar.
 - Corrección de facing: las diagonales se evalúan con la intención horizontal lógica y no con la proyección isométrica del mundo.
 - Ajuste de la regresión H4 para esperar el impacto visible del último ataque sin cambiar las reglas de combate.
+- Corrección del cierre Android: `H103BodyRigView` ya no serializa referencias runtime del rig en `VerticalSlice.unity`; las reconstruye desde `H10_3_Rig` durante `Awake`.
+- `H103BodyCombatBuilder.Validate` ahora falla si esas referencias transitorias vuelven a persistirse en la escena.
 
 ### Validación
 
@@ -16,8 +18,9 @@
 - EditMode: 46/46 pasados, 0 fallidos, 0 ignorados. XML: `/tmp/h10-3-editmode-final.xml`.
 - PlayMode: 46/46 pasados, 0 fallidos, 0 ignorados. XML: `/tmp/h10-3-playmode-final.xml`.
 - Dos ciclos finales `Build` → `Validate`, todos con código de salida 0, sin duplicar rig, HUD, botones ni componentes. `Validate` confirmó 7 partes del rig y `impact delay=0.24s`.
-- APK: `Builds/Android/LumbreDeNacar-v0.8.1-H10.3.apk`, 77,864,969 bytes, SHA-256 `8007d2d108974bc7066ba52c5ab121565e33c72a3032a34dcac9a5d7dddb2fcf`.
+- APK corregida: `Builds/Android/LumbreDeNacar-v0.8.1-H10.3.apk`, 77,866,985 bytes, SHA-256 `f1b06712980e6fb8170fa06844cb6843f6709b7e84039c3bf52d34c5d02aea06`.
 - Configuración del APK: ARM64, OpenGLES3, Development Build, Allow Debugging y Clean Build Cache. El APK permanece ignorado por Git.
+- El `logcat` físico no pudo capturarse en esta ejecución porque `adb devices -l` no detectó ningún dispositivo; la causa queda sustentada por la comparación de serialización con H10.1 y por la eliminación verificable de los `Transform` runtime del YAML.
 
 ### Estado H10.3
 

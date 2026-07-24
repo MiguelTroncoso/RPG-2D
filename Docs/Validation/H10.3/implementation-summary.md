@@ -155,3 +155,22 @@ aplicada al rig recortado.
 > EditMode 46/46, PlayMode 46/46 y dos ciclos finales Build → Validate en
 > verde. La validación física en Android sigue pendiente (ver
 > `acceptance-matrix.md`), por lo que H10.3 no se declara aprobado.
+
+## 9. Corrección del cierre Android
+
+La comparación con H10.2 mostró que el nuevo `H103BodyRigView` había marcado
+como serializadas sus referencias a `Transform` (`rigRoot`, torso, cabeza,
+brazos, escudo, piernas y capa). El builder las escribía en
+`VerticalSlice.unity` como referencias a objetos runtime del rig. Ese patrón
+coincide con la regresión de deserialización Android corregida en H10.1 y
+explica el cierre durante `LoadSceneOperation` después del logo de Unity.
+
+La corrección marca esas referencias como no serializables y las reconstruye
+desde `H10_3_Rig` durante `Awake` o mediante resolución diferida. El builder
+también valida que los campos runtime no reaparezcan en el YAML. Tras la
+corrección, `VerticalSlice.unity` no contiene ninguna de esas referencias,
+Build/Validate terminó dos veces con código 0 y las suites completas quedaron
+en 46/46 EditMode y 46/46 PlayMode.
+
+El `logcat` físico no pudo obtenerse porque el dispositivo no apareció en
+`adb devices -l`; la prueba física de la APK corregida sigue pendiente.

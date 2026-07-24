@@ -167,6 +167,7 @@ namespace Lumbre.Game.Editor
         {
             H10PlayerControlBuilder.Validate();
             var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+            ValidateRuntimeReferencesAreNotSerialized();
             var player = GameObject.FindWithTag("Player");
             var visual = player?.transform.Find("H7_Player_Visual");
             var rigRoot = player?.transform.Find(H103BodyRigView.RigRootName);
@@ -242,6 +243,27 @@ namespace Lumbre.Game.Editor
             Debug.Log($"H10.3 body animation validation passed in {scene.name}: "
                 + $"rig parts={Parts.Length}, impact delay="
                 + $"{ProjectConstants.PlayerAttackWindupSeconds + ProjectConstants.PlayerAttackStrikeSeconds:0.00}s.");
+        }
+
+        private static void ValidateRuntimeReferencesAreNotSerialized()
+        {
+            var serializedScene = File.ReadAllText(ScenePath);
+            var runtimeFields = new[]
+            {
+                "rigRoot:", "torso:", "head:", "armSword:", "shield:",
+                "legFront:", "legBack:", "cape:"
+            };
+
+            foreach (var runtimeField in runtimeFields)
+            {
+                if (serializedScene.Contains("\n  " + runtimeField,
+                    StringComparison.Ordinal))
+                {
+                    throw new InvalidOperationException(
+                        $"H10.3 runtime field '{runtimeField}' must not be "
+                        + "serialized into VerticalSlice.unity.");
+                }
+            }
         }
 
         public static void BuildAndroidDevelopment()

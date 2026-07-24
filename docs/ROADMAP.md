@@ -153,7 +153,7 @@ Un hito no se considera terminado porque exista una escena o una clase. Debe pod
 
 **Criterio de salida técnico:** el cuerpo diferencia idle y walk sin deslizamiento visual; el ataque recorre sus fases y aplica daño solo en el impacto; Mordeluz entra en stagger y recibe knockback acotado; Build → Validate converge en dos ciclos; las regresiones permanecen en verde; el APK se genera con la configuración Android solicitada.
 
-**Resultado técnico:** Unity 6.3.20f1 compiló sin errores del proyecto. Dos ciclos finales Build → Validate terminaron con código 0 y sin duplicaciones. EditMode pasó 46/46 y PlayMode 46/46. El APK `Builds/Android/LumbreDeNacar-v0.8.1-H10.3.apk` tiene 77,864,969 bytes y SHA-256 `8007d2d108974bc7066ba52c5ab121565e33c72a3032a34dcac9a5d7dddb2fcf`; usa ARM64, OpenGLES3, Development Build, Allow Debugging y Clean Build Cache.
+**Resultado técnico:** Unity 6.3.20f1 compiló sin errores del proyecto. Dos ciclos finales Build → Validate terminaron con código 0 y sin duplicaciones. EditMode pasó 46/46 y PlayMode 46/46. La corrección de arranque eliminó las referencias runtime serializadas del rig y añadió una validación preventiva. El APK corregido `Builds/Android/LumbreDeNacar-v0.8.1-H10.3.apk` tiene 77,866,985 bytes y SHA-256 `f1b06712980e6fb8170fa06844cb6843f6709b7e84039c3bf52d34c5d02aea06`; usa ARM64, OpenGLES3, Development Build, Allow Debugging y Clean Build Cache. El logcat físico queda pendiente porque ADB no detectó dispositivo.
 
 **Estado:** **IMPLEMENTADO CON OBSERVACIONES**, no aprobado todavía. La prueba física Android la realizará el propietario. No se inicia H11 y se mantiene v0.8.1 Alpha.
 

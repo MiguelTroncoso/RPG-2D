@@ -10819,14 +10819,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e02a3f6e5d0f75454666ef59191122d4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Presentation.H103BodyRigView
-  rigRoot: {fileID: 1900000002}
-  torso: {fileID: 1900000013}
-  head: {fileID: 1900000016}
-  armSword: {fileID: 1900000019}
-  shield: {fileID: 1900000022}
-  legFront: {fileID: 1900000007}
-  legBack: {fileID: 1900000010}
-  cape: {fileID: 1900000004}
   facingFlipThreshold: 0.2
 --- !u!1 &1994740298
 GameObject:

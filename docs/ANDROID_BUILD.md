@@ -189,8 +189,8 @@ Salida verificada:
 
 ```text
 Builds/Android/LumbreDeNacar-v0.8.1-H10.3.apk
-77,864,969 bytes
-SHA-256: 8007d2d108974bc7066ba52c5ab121565e33c72a3032a34dcac9a5d7dddb2fcf
+77,866,985 bytes
+SHA-256: f1b06712980e6fb8170fa06844cb6843f6709b7e84039c3bf52d34c5d02aea06
 ```
 
 El APK es un artefacto local ignorado por Git y no se publica en GitHub. La

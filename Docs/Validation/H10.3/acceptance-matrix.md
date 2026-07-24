@@ -16,13 +16,16 @@ pero no impidió compilar, ejecutar tests ni generar el APK.
 - `H103BodyCombatBuilder.Build` → `Validate` se ejecutó en dos ciclos finales;
   todos terminaron con código 0. `Validate` confirmó 7 partes del rig y un
   retraso de impacto de 0.24 s, sin duplicaciones.
-- APK: `Builds/Android/LumbreDeNacar-v0.8.1-H10.3.apk`, 77,864,969 bytes,
-  SHA-256 `8007d2d108974bc7066ba52c5ab121565e33c72a3032a34dcac9a5d7dddb2fcf`.
+- APK corregida: `Builds/Android/LumbreDeNacar-v0.8.1-H10.3.apk`, 77,866,985
+  bytes, SHA-256
+  `f1b06712980e6fb8170fa06844cb6843f6709b7e84039c3bf52d34c5d02aea06`.
   Configuración: ARM64, OpenGLES3, Development Build, Allow Debugging y
   Clean Build Cache.
 
-La prueba física Android no fue ejecutada en esta validación; corresponde al
-propietario. Por tanto, **no se declara H10.3 aprobado**.
+La prueba física Android y el `logcat` del cierre no pudieron ejecutarse en esta
+validación porque `adb devices -l` no detectó un teléfono; corresponden al
+propietario. La causa técnica queda identificada en la serialización de
+referencias runtime del rig. Por tanto, **no se declara H10.3 aprobado**.
 
 Leyenda de estado:
 - ✅ Implementado y verificado por lógica, estructura y ejecución en Unity.

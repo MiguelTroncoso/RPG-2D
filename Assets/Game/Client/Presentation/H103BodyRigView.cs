@@ -18,30 +18,40 @@ namespace Lumbre.Game.Client.Presentation
         public const string RigRootName = "H10_3_Rig";
         public const float PixelsPerUnit = 512f;
 
-        [SerializeField] private Transform rigRoot;
-        [SerializeField] private Transform torso;
-        [SerializeField] private Transform head;
-        [SerializeField] private Transform armSword;
-        [SerializeField] private Transform shield;
-        [SerializeField] private Transform legFront;
-        [SerializeField] private Transform legBack;
-        [SerializeField] private Transform cape;
+        // These are runtime cache references. They must not be serialized into
+        // VerticalSlice: Android scene deserialization previously crashed when
+        // transient H10 object references were persisted in the scene.
+        [System.NonSerialized] private Transform rigRoot;
+        [System.NonSerialized] private Transform torso;
+        [System.NonSerialized] private Transform head;
+        [System.NonSerialized] private Transform armSword;
+        [System.NonSerialized] private Transform shield;
+        [System.NonSerialized] private Transform legFront;
+        [System.NonSerialized] private Transform legBack;
+        [System.NonSerialized] private Transform cape;
         [SerializeField, Range(0f, 1f)] private float facingFlipThreshold = 0.2f;
 
-        private H3PlayerController _playerController;
-        private H4PlayerCombatController _combatController;
-        private H4CombatHealth _health;
-        private PlayerBodyPoseModel _poseModel;
-        private Vector3 _torsoBasePosition;
-        private Vector3 _legFrontBasePosition;
-        private Vector3 _legBackBasePosition;
-        private float _facingSign = 1f;
-        private float _attackWeight;
-        private bool _basePositionsCaptured;
+        [System.NonSerialized] private H3PlayerController _playerController;
+        [System.NonSerialized] private H4PlayerCombatController _combatController;
+        [System.NonSerialized] private H4CombatHealth _health;
+        [System.NonSerialized] private PlayerBodyPoseModel _poseModel;
+        [System.NonSerialized] private Vector3 _torsoBasePosition;
+        [System.NonSerialized] private Vector3 _legFrontBasePosition;
+        [System.NonSerialized] private Vector3 _legBackBasePosition;
+        [System.NonSerialized] private float _facingSign = 1f;
+        [System.NonSerialized] private float _attackWeight;
+        [System.NonSerialized] private bool _basePositionsCaptured;
 
-        public bool IsRigReady => rigRoot != null && torso != null && head != null
-            && armSword != null && shield != null && legFront != null
-            && legBack != null && cape != null;
+        public bool IsRigReady
+        {
+            get
+            {
+                EnsureRuntimeReferences();
+                return rigRoot != null && torso != null && head != null
+                    && armSword != null && shield != null && legFront != null
+                    && legBack != null && cape != null;
+            }
+        }
         public float FacingSign => _facingSign;
         public float CurrentAttackWeight => _attackWeight;
         public PlayerBodyPoseModel PoseModel => _poseModel;
@@ -72,12 +82,25 @@ namespace Lumbre.Game.Client.Presentation
             _combatController = GetComponent<H4PlayerCombatController>();
             _health = GetComponent<H4CombatHealth>();
             _poseModel = new PlayerBodyPoseModel();
+            EnsureRuntimeReferences();
+
+            CaptureBasePositions();
+        }
+
+        private void EnsureRuntimeReferences()
+        {
             if (rigRoot == null)
             {
                 Configure(transform.Find(RigRootName));
+                return;
             }
 
-            CaptureBasePositions();
+            if (torso == null || head == null || armSword == null
+                || shield == null || legFront == null || legBack == null
+                || cape == null)
+            {
+                Configure(rigRoot);
+            }
         }
 
         private void LateUpdate()

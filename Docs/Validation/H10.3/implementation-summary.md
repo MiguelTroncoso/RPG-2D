@@ -151,26 +151,31 @@ aplicada al rig recortado.
 
 > Nota de honestidad: son *previews* de un compositor offline que reproduce la
 > jerarquía y los pivotes del rig de Unity; **no** son capturas del editor ni de
-> dispositivo físico. Unity 6.3.20f1 sí se ejecutó para la validación local:
+> dispositivo físico. Unity 6000.3.20f1 sí se ejecutó para la validación local:
 > EditMode 46/46, PlayMode 46/46 y dos ciclos finales Build → Validate en
-> verde. La validación física en Android sigue pendiente (ver
-> `acceptance-matrix.md`), por lo que H10.3 no se declara aprobado.
+> verde. La validación física de arranque y estabilidad se completó en un
+> Xiaomi Redmi con Android 16; la comprobación manual de acciones táctiles
+> queda pendiente por la política de inyección del dispositivo. H10.3 no se
+> declara aprobado.
 
 ## 9. Corrección del cierre Android
 
-La comparación con H10.2 mostró que el nuevo `H103BodyRigView` había marcado
-como serializadas sus referencias a `Transform` (`rigRoot`, torso, cabeza,
-brazos, escudo, piernas y capa). El builder las escribía en
-`VerticalSlice.unity` como referencias a objetos runtime del rig. Ese patrón
-coincide con la regresión de deserialización Android corregida en H10.1 y
-explica el cierre durante `LoadSceneOperation` después del logo de Unity.
+El primer `logcat` mostró la primera señal fatal nativa durante la carga de
+`VerticalSlice`: `SIGTRAP`, `CachedReader::OutOfBoundsError` y
+`LoadSceneOperation::Perform`. No hubo una excepción administrada previa. La
+comparación H10.2/H10.3 y dos variantes controladas aislaron el payload mínimo:
+el campo `facingFlipThreshold` de `H103BodyRigView` estaba serializado en la
+escena. Mantener el componente sin ese campo permitió arrancar, mientras que
+la variante con el campo reproducía el cierre.
 
-La corrección marca esas referencias como no serializables y las reconstruye
-desde `H10_3_Rig` durante `Awake` o mediante resolución diferida. El builder
-también valida que los campos runtime no reaparezcan en el YAML. Tras la
-corrección, `VerticalSlice.unity` no contiene ninguna de esas referencias,
-Build/Validate terminó dos veces con código 0 y las suites completas quedaron
-en 46/46 EditMode y 46/46 PlayMode.
+La corrección convirtió `facingFlipThreshold` en una constante de código y
+conservó runtime-only las referencias del rig, que se reconstruyen desde
+`H10_3_Rig`. Además, un primer rebuild reveló un TypeDB duplicado en la
+`Library` obsoleta (H103BodyRigView antiguo de 9 campos frente al actual de 8),
+por lo que se regeneró la caché antes del APK final. El build limpio eliminó
+esas advertencias y produjo un paquete coherente con el código actual.
 
-El `logcat` físico no pudo obtenerse porque el dispositivo no apareció en
-`adb devices -l`; la prueba física de la APK corregida sigue pendiente.
+La APK final arrancó tres veces en hardware y permaneció viva cinco minutos
+sin `SIGTRAP`, `CachedReader::OutOfBoundsError`, `FATAL EXCEPTION`, `APP CRASH`,
+`Missing Script` ni corrupción de `level1`. El detalle reproducible está en
+`physical-validation.md` y `logs/logcat-summary.txt`.

@@ -2,30 +2,37 @@
 
 > Proyecto: Lumbre de Nácar · Versión: v0.8.1 Alpha · Rama: `claude/h10-3-body-animation-combat-80s54o`
 
-## Estado de verificación
+## Estado de verificación — actualización 2026-08-15
 
-Unity 6.3.20f1 se ejecutó localmente sobre la escena y los assemblies del
+Unity 6000.3.20f1 se ejecutó localmente sobre la escena y los assemblies del
 proyecto. La compilación terminó sin errores de código del proyecto. El runner
-registró un aviso de entorno porque el `build-server` no encuentra un .NET SDK,
-pero no impidió compilar, ejecutar tests ni generar el APK.
+registró un aviso no fatal del `build-server` al cerrar, pero los XML se
+generaron correctamente y las suites quedaron completas.
 
 - EditMode: **46/46 pasados, 0 fallidos, 0 ignorados**, código 0. XML:
-  `/tmp/h10-3-editmode-final.xml`.
+  `/tmp/h10-final-clean-editmode.xml`.
 - PlayMode: **46/46 pasados, 0 fallidos, 0 ignorados**, código 0. XML:
-  `/tmp/h10-3-playmode-final.xml`.
+  `/tmp/h10-final-clean-playmode.xml`.
 - `H103BodyCombatBuilder.Build` → `Validate` se ejecutó en dos ciclos finales;
   todos terminaron con código 0. `Validate` confirmó 7 partes del rig y un
   retraso de impacto de 0.24 s, sin duplicaciones.
-- APK corregida: `Builds/Android/LumbreDeNacar-v0.8.1-H10.3.apk`, 77,866,985
+- APK final: `Builds/Android/LumbreDeNacar-v0.8.1-H10.3.apk`, 77,867,305
   bytes, SHA-256
-  `f1b06712980e6fb8170fa06844cb6843f6709b7e84039c3bf52d34c5d02aea06`.
-  Configuración: ARM64, OpenGLES3, Development Build, Allow Debugging y
-  Clean Build Cache.
+  `aaecff7b13a4d8e0b4cc74d7b79b05a0665a19573ee22ed164ffd88046bbd6a0`.
+  Configuración: ARM64, OpenGLES3, landscape, Development Build, Allow
+  Debugging y caché de Unity reconstruida.
+- Validación física: tres arranques correctos y cinco minutos de estabilidad
+  en Xiaomi Redmi 24090RA29, Android 16, resolución landscape 2712×1220.
+  `VerticalSlice`, jugador, cámara y HUD se inicializaron sin marcadores
+  fatales.
 
-La prueba física Android y el `logcat` del cierre no pudieron ejecutarse en esta
-validación porque `adb devices -l` no detectó un teléfono; corresponden al
-propietario. La causa técnica queda identificada en la serialización de
-referencias runtime del rig. Por tanto, **no se declara H10.3 aprobado**.
+La causa raíz quedó demostrada por una matriz de aislamiento: el campo
+serializado `facingFlipThreshold` de `H103BodyRigView` era suficiente para
+reproducir el `CachedReader::OutOfBoundsError`. También fue necesario regenerar
+la `Library` porque el TypeDB obsoleto mantenía una declaración duplicada del
+rig. Las acciones táctiles ATK/DEF/AOE no se declaran probadas físicamente por
+ADB porque Android 16 bloqueó `INJECT_EVENTS`. Por tanto, **no se declara H10.3
+aprobado**.
 
 Leyenda de estado:
 - ✅ Implementado y verificado por lógica, estructura y ejecución en Unity.
@@ -107,12 +114,14 @@ hay daño antes del impacto**.
 
 ## 7. Pendiente para aprobación
 
-1. Realizar **prueba física Android** de la sensación (peso de la caminata,
-   legibilidad del ataque y reacción del enemigo) con el APK generado.
+1. Realizar manualmente en el dispositivo la comprobación táctil de ATK, DEF y
+   AOE; la inyección ADB fue bloqueada por la política `INJECT_EVENTS` de
+   Android 16.
 2. Revisión del Director Técnico y del propietario del proyecto.
 
 ## Veredicto
 
-**IMPLEMENTADO CON OBSERVACIONES; NO APROBADO TODAVÍA.** La implementación,
-escena, builder, suites y APK están verificados localmente. La prueba física
-Android del propietario sigue siendo condición necesaria para aprobar H10.3.
+**CANDIDATO A APROBACIÓN CON OBSERVACIONES; NO APROBADO TODAVÍA.** El crash de
+arranque está corregido y demostrado en hardware; las suites, builder y APK
+están verificadas. La comprobación manual de las acciones táctiles y la revisión
+del propietario siguen siendo necesarias.

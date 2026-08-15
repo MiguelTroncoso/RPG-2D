@@ -24,8 +24,9 @@ La política de privacidad de capturas y el cierre con observaciones están docu
 ## H10.3 — estado de evidencia
 
 Las previews de `docs/captures/h10.3/` son renders offline de referencia,
-generados con la matemática de los modelos de locomoción y ataque. No son
-capturas del Editor ni de un teléfono. La validación física del APK
-`Builds/Android/LumbreDeNacar-v0.8.1-H10.3.apk` queda a cargo del propietario y
-debe aportar evidencia separada para peso de la caminata, legibilidad de las
-fases de ataque y reacción del enemigo.
+generados con la matemática de los modelos de locomoción y ataque. La
+validación física de arranque y estabilidad se documenta en
+`Docs/Validation/H10.3/physical-validation.md`, con capturas reales tomadas en
+un Redmi Android 16. La política del dispositivo bloqueó la inyección ADB de
+toques, por lo que ATK/DEF/AOE todavía requieren comprobación manual y no se
+presentan como evidencia automatizada.

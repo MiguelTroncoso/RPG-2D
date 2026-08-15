@@ -189,11 +189,13 @@ Salida verificada:
 
 ```text
 Builds/Android/LumbreDeNacar-v0.8.1-H10.3.apk
-77,866,985 bytes
-SHA-256: f1b06712980e6fb8170fa06844cb6843f6709b7e84039c3bf52d34c5d02aea06
+77,867,305 bytes
+SHA-256: aaecff7b13a4d8e0b4cc74d7b79b05a0665a19573ee22ed164ffd88046bbd6a0
 ```
 
-El APK es un artefacto local ignorado por Git y no se publica en GitHub. La
-prueba física Android —instalación, arranque, sensación de locomoción, ataque,
-reacción del enemigo, logcat y Profiler— la realizará el propietario; esta
-ejecución no declara H10.3 aprobado.
+El APK es un artefacto local ignorado por Git y no se publica en GitHub. Fue
+instalado y arrancado tres veces en un Redmi Android 16; permaneció estable
+durante cinco minutos sin crash nativo. Android 16 bloqueó la inyección ADB de
+toques, por lo que ATK/DEF/AOE aún requieren comprobación manual. El detalle
+está en `Docs/Validation/H10.3/physical-validation.md`; H10.3 no se declara
+aprobado.

@@ -434,8 +434,10 @@ Pruebas completas, usando `-runTests` sin `-quit` para conservar el XML:
 Resultado verificado: EditMode **46/46 pasados, 0 fallidos, 0 ignorados**;
 PlayMode **46/46 pasados, 0 fallidos, 0 ignorados**; ambos procesos terminaron
 con código 0. El aviso del `build-server` por ausencia de .NET SDK no bloqueó
-la ejecución de Unity. La prueba física Android del APK H10.3 sigue pendiente
-y no se declara el hito aprobado sin ella.
+la ejecución de Unity. La APK arrancó tres veces en el Redmi de referencia y
+permaneció estable durante cinco minutos sin marcadores fatales. La ejecución
+física de ATK/DEF/AOE por ADB queda pendiente porque Android 16 bloquea
+`INJECT_EVENTS`; no se declara el hito aprobado sin la comprobación manual.
 
 ## Criterio de calidad H4–H8
 

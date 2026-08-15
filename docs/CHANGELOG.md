@@ -1,5 +1,38 @@
 # Changelog técnico
 
+## 2026-08-15 — H10.3 cierre de crash Android y validación física — v0.8.1 Alpha
+
+### Incluido
+
+- Se aisló con logcat el cierre nativo `CachedReader::OutOfBoundsError` durante
+  `LoadSceneOperation::Perform` al cargar `VerticalSlice`.
+- Se eliminó del estado serializado de `H103BodyRigView` el campo transitorio
+  `facingFlipThreshold`; las referencias runtime del rig siguen reconstruidas
+  desde `H10_3_Rig`.
+- Se regeneró la `Library` obsoleta que mantenía declaraciones TypeDB
+  duplicadas del rig H10.3.
+- Se añadió evidencia física en `docs/Validation/H10.3/` sin incluir APK ni
+  logs completos.
+
+### Validación
+
+- EditMode: 46/46 pasados; PlayMode: 46/46 pasados; ambos XML válidos y código
+  de salida 0.
+- Dos ciclos `H103BodyCombatBuilder.Build` → `Validate` en verde, sin
+  duplicaciones.
+- APK final: 77,867,305 bytes, SHA-256
+  `aaecff7b13a4d8e0b4cc74d7b79b05a0665a19573ee22ed164ffd88046bbd6a0`.
+- Tres arranques físicos y cinco minutos de estabilidad en Redmi 24090RA29,
+  Android 16, sin marcadores fatales.
+- La inyección ADB de toques fue bloqueada por `INJECT_EVENTS`; ATK/DEF/AOE
+  requieren comprobación manual y no se declaran físicamente ejecutados.
+
+### Estado H10.3
+
+**CANDIDATO A APROBACIÓN CON OBSERVACIONES:** crash de arranque corregido y
+validado en hardware; queda pendiente la comprobación manual de acciones
+táctiles y la revisión técnica. Se mantiene `v0.8.1 Alpha` y no se inicia H11.
+
 ## 2026-07-24 — H10.3 locomoción corporal y combate visible — v0.8.1 Alpha
 
 ### Incluido

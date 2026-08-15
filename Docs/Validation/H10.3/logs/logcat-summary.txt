@@ -1,0 +1,87 @@
+H10.3 — Resumen de evidencia logcat
+Fecha: 2026-08-15
+Rama: claude/h10-3-body-animation-combat-80s54o
+Unity: 6000.3.20f1
+
+## Causa raíz reproducida antes de la corrección
+
+Log completo local: `/tmp/h10-final-startup-1.log`
+SHA-256 del log previo: `70e2379aaae70327bec1568f9299b5af1ad3bcefdbcc766e7281270db8ff53a5`
+
+La primera señal fatal no fue una excepción administrada. Unity abortó el
+proceso nativo mientras deserializaba `level1` (`VerticalSlice`) durante
+`LoadSceneOperation::Perform`:
+
+```text
+The file '.../base.apk/assets/bin/Data/level1' is corrupted! Remove it and launch unity again!
+[Position out of bounds!]
+signal 5 (SIGTRAP)
+backtrace:
+#03 libunity.so CachedReader::OutOfBoundsError(unsigned long, unsigned long)+228
+#04 libunity.so CachedReader::UpdateReadCache(void*, unsigned long)+44
+#05 libunity.so ExecuteSerializationCommands<StreamedBinaryRead>
+#06 libunity.so TransferScriptingObject<StreamedBinaryRead>
+#07 libunity.so SerializableManagedRefTransfer::TransferScriptingObjectWithSerializedRefSupport
+#08 libunity.so SerializableManagedRefTransfer::Transfer
+#09 libunity.so ManagedObjectHostTransferRedirect<MonoBehaviour>::Transfer
+#10 libunity.so SerializedFile::ReadObject
+#11 libunity.so PersistentManager::ReadAndActivateObjectThreaded
+#12 libunity.so PersistentManager::LoadFileCompletelyThreaded
+#13 libunity.so LoadSceneOperation::Perform()+1640
+```
+
+El contexto administrado identifica `BootstrapSceneLoader:Start()` (línea 31)
+y `LoadVerticalSlice` (línea 37) como el camino que solicita la escena; el
+fallo ocurre dentro del lector nativo al activar un objeto serializado.
+
+## Matriz de aislamiento
+
+| Variante | Resultado en el mismo Redmi | Evidencia |
+| --- | --- | --- |
+| APK H10.2 | Arranca y llega a VerticalSlice | `/tmp/h10-final-h102-startup.log` |
+| APK H10.3 original | Crash `SIGTRAP` / `CachedReader::OutOfBoundsError` | `/tmp/h10-final-startup-1.log` |
+| H10.3 sin `H103BodyRigView` | Arranca | `/tmp/h10-isolation-bodyview-removed.apk` y log asociado |
+| H10.3 con `H103BodyRigView` sin `facingFlipThreshold` serializado | Arranca | `/tmp/h10-isolation-bodyview-empty.apk` y log asociado |
+| H10.3 corregida, Library reconstruida | Arranca | `/tmp/h10-final-clean-startup-1.log` |
+
+La prueba controlada demuestra que `facingFlipThreshold`, declarado como campo
+serializado en `H103BodyRigView`, era el payload mínimo suficiente para
+reproducir el fallo. Además, el primer rebuild posterior conservó una `Library`
+obsoleta: el log mostró `TypeDB` duplicado para `H103BodyRigView`, con una
+declaración anterior de 9 campos y la actual de 8. La reconstrucción limpia de
+`Library` eliminó esas declaraciones duplicadas y fue necesaria para obtener un
+APK coherente con el código corregido.
+
+## Validación posterior a la corrección
+
+APK final: `Builds/Android/LumbreDeNacar-v0.8.1-H10.3.apk`
+
+Logs locales completos, no incluidos en Git:
+
+- `/tmp/h10-final-clean-startup-1.log`
+- `/tmp/h10-final-clean-startup-2.log`
+- `/tmp/h10-final-clean-startup-3.log`
+- `/tmp/h10-final-clean-lifecycle-home.log`
+- `/tmp/h10-final-clean-stability-5min.log`
+
+En los tres arranques, el log contiene `VerticalSlice activated`, `Player
+initialized: True`, `Camera initialized: True` y `HUD initialized: True`. No
+aparecen `SIGTRAP`, `CachedReader::OutOfBoundsError`, `FATAL EXCEPTION`,
+`APP CRASH`, `Missing Script`, `corrupted` ni `Position out of bounds`.
+
+El monitor de estabilidad realizó 10 muestras de 30 segundos. El PID `8178`
+permaneció activo durante los cinco minutos y el resumen final no registró
+marcadores fatales.
+
+## Limitación de automatización física
+
+El dispositivo bloqueó `adb shell input tap` con:
+
+```text
+SecurityException: Injecting input events requires ... INJECT_EVENTS permission.
+```
+
+Por esa política de Android 16 no se generó una falsa evidencia de pulsación.
+La validación física de arranque, carga, composición y estabilidad está
+completa; las acciones táctiles ATK/DEF/AOE requieren comprobación manual del
+propietario.

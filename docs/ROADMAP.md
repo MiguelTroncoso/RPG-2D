@@ -1,6 +1,6 @@
 # Lumbre de Nácar — Roadmap por hitos verificables
 
-> Versión: 2.0 · Estado: H10.3 — IMPLEMENTADO CON OBSERVACIONES; validación física Android pendiente · Fecha: 2026-07-24
+> Versión: 2.0 · Estado: H10.3 — CANDIDATO A APROBACIÓN CON OBSERVACIONES; revisión táctil manual pendiente · Fecha: 2026-08-15
 
 Este roadmap separa la primera demo de la producción online. Cada hito tiene un resultado pequeño y un criterio de salida. H0 y el vertical slice reducido están aprobados; H1 está autorizado con Unity 6.3 LTS, Input System multiplataforma y Cinemachine.
 
@@ -153,9 +153,9 @@ Un hito no se considera terminado porque exista una escena o una clase. Debe pod
 
 **Criterio de salida técnico:** el cuerpo diferencia idle y walk sin deslizamiento visual; el ataque recorre sus fases y aplica daño solo en el impacto; Mordeluz entra en stagger y recibe knockback acotado; Build → Validate converge en dos ciclos; las regresiones permanecen en verde; el APK se genera con la configuración Android solicitada.
 
-**Resultado técnico:** Unity 6.3.20f1 compiló sin errores del proyecto. Dos ciclos finales Build → Validate terminaron con código 0 y sin duplicaciones. EditMode pasó 46/46 y PlayMode 46/46. La corrección de arranque eliminó las referencias runtime serializadas del rig y añadió una validación preventiva. El APK corregido `Builds/Android/LumbreDeNacar-v0.8.1-H10.3.apk` tiene 77,866,985 bytes y SHA-256 `f1b06712980e6fb8170fa06844cb6843f6709b7e84039c3bf52d34c5d02aea06`; usa ARM64, OpenGLES3, Development Build, Allow Debugging y Clean Build Cache. El logcat físico queda pendiente porque ADB no detectó dispositivo.
+**Resultado técnico actualizado (2026-08-15):** Unity 6000.3.20f1 compiló sin errores del proyecto. Dos ciclos finales Build → Validate terminaron con código 0 y sin duplicaciones. EditMode pasó 46/46 y PlayMode 46/46. La causa raíz quedó demostrada en el campo serializado `facingFlipThreshold` de `H103BodyRigView`, junto con una `Library` obsoleta que conservaba TypeDB duplicado; el campo se volvió constante y la caché se regeneró. El APK `Builds/Android/LumbreDeNacar-v0.8.1-H10.3.apk` tiene 77,867,305 bytes y SHA-256 `aaecff7b13a4d8e0b4cc74d7b79b05a0665a19573ee22ed164ffd88046bbd6a0`; usa ARM64, OpenGLES3, landscape, Development Build y Allow Debugging. Tres arranques físicos y cinco minutos de estabilidad fueron correctos. La inyección ADB de toques fue bloqueada por Android 16, por lo que ATK/DEF/AOE quedan pendientes de comprobación manual.
 
-**Estado:** **IMPLEMENTADO CON OBSERVACIONES**, no aprobado todavía. La prueba física Android la realizará el propietario. No se inicia H11 y se mantiene v0.8.1 Alpha.
+**Estado:** **CANDIDATO A APROBACIÓN CON OBSERVACIONES**, no aprobado todavía. El crash de arranque está corregido y demostrado en hardware; la comprobación manual de ATK/DEF/AOE y la revisión técnica siguen pendientes. No se inicia H11 y se mantiene v0.8.1 Alpha.
 
 ## Puerta posterior a la demo
 

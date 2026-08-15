@@ -17,6 +17,7 @@ namespace Lumbre.Game.Client.Presentation
     {
         public const string RigRootName = "H10_3_Rig";
         public const float PixelsPerUnit = 512f;
+        private const float FacingFlipThreshold = 0.2f;
 
         // These are runtime cache references. They must not be serialized into
         // VerticalSlice: Android scene deserialization previously crashed when
@@ -29,8 +30,6 @@ namespace Lumbre.Game.Client.Presentation
         [System.NonSerialized] private Transform legFront;
         [System.NonSerialized] private Transform legBack;
         [System.NonSerialized] private Transform cape;
-        [SerializeField, Range(0f, 1f)] private float facingFlipThreshold = 0.2f;
-
         [System.NonSerialized] private H3PlayerController _playerController;
         [System.NonSerialized] private H4PlayerCombatController _combatController;
         [System.NonSerialized] private H4CombatHealth _health;
@@ -189,11 +188,11 @@ namespace Lumbre.Game.Client.Presentation
             // Hysteresis keeps the facing stable through diagonals and small
             // jitters: only flip after the horizontal component clearly
             // crosses the threshold in the opposite direction.
-            if (horizontalIntent > facingFlipThreshold)
+            if (horizontalIntent > FacingFlipThreshold)
             {
                 _facingSign = 1f;
             }
-            else if (horizontalIntent < -facingFlipThreshold)
+            else if (horizontalIntent < -FacingFlipThreshold)
             {
                 _facingSign = -1f;
             }

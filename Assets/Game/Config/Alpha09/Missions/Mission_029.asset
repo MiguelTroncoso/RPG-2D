@@ -13,15 +13,15 @@ MonoBehaviour:
   m_Name: Mission_029
   m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11MissionDefinitionAsset
   missionId: alpha-mission-029
-  title: Main route 29
-  description: "Una tarea de la red de caminos de Lumbre de N\xE1car."
+  title: La campana del puerto
+  description: Una tarea secundaria que ayuda a una persona concreta del primer continente.
   objectives:
-  - type: 0
-    targetId: npc-alpha-02
+  - type: 3
+    targetId: DeepForest
     requiredAmount: 1
   experienceReward: 49
   goldReward: 39
   rewardItemId: alpha-item-029
   category: Main
   repeatable: 0
-  prerequisiteMissionId: alpha-mission-028
+  prerequisiteMissionId: 

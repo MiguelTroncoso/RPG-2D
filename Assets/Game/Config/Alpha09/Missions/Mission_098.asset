@@ -13,15 +13,15 @@ MonoBehaviour:
   m_Name: Mission_098
   m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11MissionDefinitionAsset
   missionId: alpha-mission-098
-  title: Repeatable route 98
-  description: "Una tarea de la red de caminos de Lumbre de N\xE1car."
+  title: "Encargo de expansi\xF3n 098"
+  description: "Contenido reservado para ampliar la campa\xF1a de Lumbre de N\xE1car."
   objectives:
-  - type: 6
-    targetId: Boss
+  - type: 3
+    targetId: FirstContinent
     requiredAmount: 1
   experienceReward: 118
   goldReward: 108
   rewardItemId: alpha-item-098
   category: Repeatable
   repeatable: 1
-  prerequisiteMissionId: alpha-mission-097
+  prerequisiteMissionId: 

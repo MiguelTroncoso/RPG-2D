@@ -17,5 +17,5 @@ MonoBehaviour:
   outputItemId: blue-crystal
   outputQuantity: 2
   ingredients:
-  - itemId: alpha-item-007
+  - itemId: alpha-item-013
     quantity: 3

@@ -122,6 +122,18 @@ namespace Lumbre.Game.Domain.Events
         public string DeliveryId { get; }
     }
 
+    public readonly struct ItemConsumedEvent : IDomainEvent
+    {
+        public ItemConsumedEvent(string itemId, int quantity)
+        {
+            ItemId = itemId ?? string.Empty;
+            Quantity = Math.Max(1, quantity);
+        }
+
+        public string ItemId { get; }
+        public int Quantity { get; }
+    }
+
     public readonly struct CraftCompletedEvent : IDomainEvent
     {
         public CraftCompletedEvent(string recipeId, string itemId, int quantity)

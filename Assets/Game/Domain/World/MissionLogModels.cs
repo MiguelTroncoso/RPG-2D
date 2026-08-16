@@ -42,7 +42,8 @@ namespace Lumbre.Game.Domain.World
     {
         public MissionDefinition(string id, string title, string description,
             IEnumerable<MissionObjectiveDefinition> objectives, int experienceReward,
-            int goldReward, string rewardItemId = "")
+            int goldReward, string rewardItemId = "", string category = "Side",
+            bool repeatable = false, string prerequisiteMissionId = "")
         {
             Id = id ?? string.Empty;
             Title = title ?? string.Empty;
@@ -51,6 +52,9 @@ namespace Lumbre.Game.Domain.World
             ExperienceReward = Math.Max(0, experienceReward);
             GoldReward = Math.Max(0, goldReward);
             RewardItemId = rewardItemId ?? string.Empty;
+            Category = string.IsNullOrWhiteSpace(category) ? "Side" : category;
+            Repeatable = repeatable;
+            PrerequisiteMissionId = prerequisiteMissionId ?? string.Empty;
         }
 
         public string Id { get; }
@@ -60,6 +64,9 @@ namespace Lumbre.Game.Domain.World
         public int ExperienceReward { get; }
         public int GoldReward { get; }
         public string RewardItemId { get; }
+        public string Category { get; }
+        public bool Repeatable { get; }
+        public string PrerequisiteMissionId { get; }
     }
 
     public readonly struct MissionObjectiveSnapshot
@@ -83,7 +90,8 @@ namespace Lumbre.Game.Domain.World
     {
         public MissionSnapshot(string id, string title, string description, MissionLogState state,
             IEnumerable<MissionObjectiveSnapshot> objectives, int experienceReward,
-            int goldReward, string rewardItemId)
+            int goldReward, string rewardItemId, string category = "Side",
+            bool repeatable = false, string prerequisiteMissionId = "")
         {
             Id = id ?? string.Empty;
             Title = title ?? string.Empty;
@@ -93,6 +101,9 @@ namespace Lumbre.Game.Domain.World
             ExperienceReward = experienceReward;
             GoldReward = goldReward;
             RewardItemId = rewardItemId ?? string.Empty;
+            Category = string.IsNullOrWhiteSpace(category) ? "Side" : category;
+            Repeatable = repeatable;
+            PrerequisiteMissionId = prerequisiteMissionId ?? string.Empty;
         }
 
         public string Id { get; }
@@ -103,6 +114,9 @@ namespace Lumbre.Game.Domain.World
         public int ExperienceReward { get; }
         public int GoldReward { get; }
         public string RewardItemId { get; }
+        public string Category { get; }
+        public bool Repeatable { get; }
+        public string PrerequisiteMissionId { get; }
     }
 
     public enum MissionLogOperationCode
@@ -221,11 +235,25 @@ namespace Lumbre.Game.Domain.World
                 return MissionLogOperationResult.Failure(MissionLogOperationCode.MissingMission);
             }
 
+            if (!string.IsNullOrWhiteSpace(definition.PrerequisiteMissionId)
+                && (!_entries.TryGetValue(definition.PrerequisiteMissionId, out var prerequisite)
+                    || prerequisite.State != MissionLogState.Completed))
+            {
+                return MissionLogOperationResult.Failure(MissionLogOperationCode.InvalidState);
+            }
+
             if (_entries.TryGetValue(definition.Id, out var existing))
             {
-                return existing.State == MissionLogState.Completed
-                    ? MissionLogOperationResult.Failure(MissionLogOperationCode.InvalidState)
-                    : MissionLogOperationResult.Failure(MissionLogOperationCode.AlreadyActive);
+                if (existing.State == MissionLogState.Completed && definition.Repeatable)
+                {
+                    _entries.Remove(definition.Id);
+                }
+                else
+                {
+                    return existing.State == MissionLogState.Completed
+                        ? MissionLogOperationResult.Failure(MissionLogOperationCode.InvalidState)
+                        : MissionLogOperationResult.Failure(MissionLogOperationCode.AlreadyActive);
+                }
             }
 
             var active = 0;
@@ -449,7 +477,8 @@ namespace Lumbre.Game.Domain.World
             return new MissionSnapshot(entry.Definition.Id, entry.Definition.Title,
                 entry.Definition.Description, entry.State, objectives,
                 entry.Definition.ExperienceReward, entry.Definition.GoldReward,
-                entry.Definition.RewardItemId);
+                entry.Definition.RewardItemId, entry.Definition.Category,
+                entry.Definition.Repeatable, entry.Definition.PrerequisiteMissionId);
         }
     }
 }

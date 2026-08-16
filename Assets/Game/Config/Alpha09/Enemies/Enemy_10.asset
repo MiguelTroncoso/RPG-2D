@@ -13,16 +13,20 @@ MonoBehaviour:
   m_Name: Enemy_10
   m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11EnemyDefinitionAsset
   enemyId: alpha-enemy-10
-  displayName: Caballero de Ceniza
-  combatantKind: 11
+  displayName: "Vig\xEDa de las Minas"
+  combatantKind: 4
   maxHealth: 190
   damage: 27
   movementSpeed: 1.09
-  detectionRange: 5.35
-  attackRange: 1.1
+  detectionRange: 5.3
+  attackRange: 1.25
   attackCooldown: 1.46
-  experience: 60
-  patrolRadius: 4.15
-  defense: 0.215
-  isBoss: 1
+  experience: 78
+  patrolRadius: 3.1
+  patrolInterval: 2.4199998
+  behaviorProfile: Patrol
+  abilityName: "Ataque b\xE1sico"
+  zoneId: Forest
+  defense: 0.11
+  isBoss: 0
   lootTable: {fileID: 11400000, guid: cbdf2a11f2bfe4dd49b65ed5a925c2f1, type: 2}

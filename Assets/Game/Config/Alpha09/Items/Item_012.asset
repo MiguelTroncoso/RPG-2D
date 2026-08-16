@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Item_012
   m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11ItemDefinitionAsset
   itemId: alpha-item-012
-  displayName: "Objeto de N\xE1car 12"
+  displayName: Mineral de Brasa
   category: 4
   rarity: 2
   maxStack: 20
   equipmentSlot: -1
   buyPrice: 20
   sellPrice: 9
-  description: "Un recurso preparado para las rutas de Lumbre de N\xE1car."
+  description: "Mineral caliente extra\xEDdo de las minas silenciosas."

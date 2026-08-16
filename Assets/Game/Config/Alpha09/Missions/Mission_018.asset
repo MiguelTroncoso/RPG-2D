@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Mission_018
   m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11MissionDefinitionAsset
   missionId: alpha-mission-018
-  title: Main route 18
-  description: "Una tarea de la red de caminos de Lumbre de N\xE1car."
+  title: "El \xFAltimo viajero"
+  description: "La campa\xF1a avanza hacia el coraz\xF3n de la corrupci\xF3n de N\xE1car."
   objectives:
-  - type: 3
-    targetId: MainCity
+  - type: 6
+    targetId: Boss
     requiredAmount: 1
   experienceReward: 38
   goldReward: 28

@@ -13,15 +13,15 @@ MonoBehaviour:
   m_Name: Mission_082
   m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11MissionDefinitionAsset
   missionId: alpha-mission-082
-  title: Repeatable route 82
-  description: "Una tarea de la red de caminos de Lumbre de N\xE1car."
+  title: "Encargo de expansi\xF3n 082"
+  description: "Contenido reservado para ampliar la campa\xF1a de Lumbre de N\xE1car."
   objectives:
-  - type: 4
-    targetId: npc-alpha-01
+  - type: 3
+    targetId: FirstContinent
     requiredAmount: 1
   experienceReward: 102
   goldReward: 92
   rewardItemId: alpha-item-082
   category: Repeatable
   repeatable: 1
-  prerequisiteMissionId: alpha-mission-081
+  prerequisiteMissionId: 

@@ -13,15 +13,15 @@ MonoBehaviour:
   m_Name: Mission_063
   m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11MissionDefinitionAsset
   missionId: alpha-mission-063
-  title: Side route 63
-  description: "Una tarea de la red de caminos de Lumbre de N\xE1car."
+  title: "Encargo de expansi\xF3n 063"
+  description: "Contenido reservado para ampliar la campa\xF1a de Lumbre de N\xE1car."
   objectives:
-  - type: 6
-    targetId: Boss
+  - type: 3
+    targetId: FirstContinent
     requiredAmount: 1
   experienceReward: 83
   goldReward: 73
   rewardItemId: alpha-item-063
   category: Side
   repeatable: 0
-  prerequisiteMissionId: alpha-mission-062
+  prerequisiteMissionId: 

@@ -13,11 +13,14 @@ MonoBehaviour:
   m_Name: Mission_007
   m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11MissionDefinitionAsset
   missionId: alpha-mission-007
-  title: Main route 7
-  description: "Una tarea de la red de caminos de Lumbre de N\xE1car."
+  title: "Acto V \u2014 El camino a la fortaleza"
+  description: "El camino a la fortaleza est\xE1 abierto, pero no es seguro."
   objectives:
-  - type: 6
-    targetId: Boss
+  - type: 3
+    targetId: Fortress
+    requiredAmount: 1
+  - type: 1
+    targetId: DarkKnight
     requiredAmount: 1
   experienceReward: 27
   goldReward: 17

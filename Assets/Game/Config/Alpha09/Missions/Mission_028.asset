@@ -13,15 +13,15 @@ MonoBehaviour:
   m_Name: Mission_028
   m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11MissionDefinitionAsset
   missionId: alpha-mission-028
-  title: Main route 28
-  description: "Una tarea de la red de caminos de Lumbre de N\xE1car."
+  title: Pieles para el invierno
+  description: Una tarea secundaria que ayuda a una persona concreta del primer continente.
   objectives:
-  - type: 6
-    targetId: Boss
-    requiredAmount: 2
+  - type: 3
+    targetId: Forest
+    requiredAmount: 1
   experienceReward: 48
   goldReward: 38
   rewardItemId: alpha-item-028
   category: Main
   repeatable: 0
-  prerequisiteMissionId: alpha-mission-027
+  prerequisiteMissionId: 

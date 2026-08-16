@@ -13,12 +13,15 @@ MonoBehaviour:
   m_Name: Mission_006
   m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11MissionDefinitionAsset
   missionId: alpha-mission-006
-  title: Main route 6
-  description: "Una tarea de la red de caminos de Lumbre de N\xE1car."
+  title: "Acto IV \u2014 Voces del cementerio"
+  description: Las voces del cementerio conducen hacia la siguiente parte del mapa.
   objectives:
-  - type: 5
-    targetId: alpha-item-006
+  - type: 3
+    targetId: Cemetery
     requiredAmount: 1
+  - type: 1
+    targetId: Skeleton
+    requiredAmount: 2
   experienceReward: 26
   goldReward: 16
   rewardItemId: alpha-item-006

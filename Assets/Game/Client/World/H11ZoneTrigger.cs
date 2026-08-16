@@ -7,14 +7,22 @@ namespace Lumbre.Game.Client.World
     public sealed class H11ZoneTrigger : MonoBehaviour
     {
         [SerializeField] private string zoneId;
+        [SerializeField] private string displayName;
         [SerializeField] private H11WorldRuntime worldRuntime;
         private bool _visited;
 
         public string ZoneId => zoneId;
+        public string DisplayName => string.IsNullOrWhiteSpace(displayName) ? zoneId : displayName;
 
         public void Configure(string id, H11WorldRuntime runtime)
         {
+            Configure(id, runtime, null);
+        }
+
+        public void Configure(string id, H11WorldRuntime runtime, string label)
+        {
             zoneId = id ?? string.Empty;
+            displayName = string.IsNullOrWhiteSpace(label) ? zoneId : label;
             worldRuntime = runtime;
         }
 

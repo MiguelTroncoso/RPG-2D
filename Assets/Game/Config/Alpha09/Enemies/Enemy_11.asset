@@ -13,16 +13,20 @@ MonoBehaviour:
   m_Name: Enemy_11
   m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11EnemyDefinitionAsset
   enemyId: alpha-enemy-11
-  displayName: Mago de Ceniza
-  combatantKind: 12
+  displayName: Cazador de la Cripta
+  combatantKind: 4
   maxHealth: 205
   damage: 29
   movementSpeed: 1.0500001
   detectionRange: 5.5
-  attackRange: 1.1
+  attackRange: 1.4000001
   attackCooldown: 1.5
-  experience: 65
-  patrolRadius: 4.3
-  defense: 0.22999999
-  isBoss: 1
+  experience: 85
+  patrolRadius: 3.1
+  patrolInterval: 2.4199998
+  behaviorProfile: Patrol
+  abilityName: "Ataque b\xE1sico"
+  zoneId: Forest
+  defense: 0.11
+  isBoss: 0
   lootTable: {fileID: 11400000, guid: eae26167b7e314270b5bdcf5a326c26d, type: 2}

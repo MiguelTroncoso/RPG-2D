@@ -23,6 +23,10 @@ MonoBehaviour:
   attackCooldown: 1.1
   experience: 10
   patrolRadius: 2.5
+  patrolInterval: 2.5
+  behaviorProfile: Patrol
+  abilityName: "Golpe b\xE1sico"
+  zoneId: Forest
   defense: 0.05
   isBoss: 0
   lootTable: {fileID: 11400000, guid: 0466841b0f588414a9b3cb829c80edf0, type: 2}

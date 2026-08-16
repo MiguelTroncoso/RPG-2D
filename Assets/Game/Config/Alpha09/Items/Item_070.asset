@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Item_070
   m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11ItemDefinitionAsset
   itemId: alpha-item-070
-  displayName: "Objeto de N\xE1car 70"
-  category: 3
+  displayName: "Raci\xF3n de expansi\xF3n 070"
+  category: 5
   rarity: 0
   maxStack: 3
-  equipmentSlot: -1
+  equipmentSlot: 0
   buyPrice: 78
   sellPrice: 38
-  description: "Un recurso preparado para las rutas de Lumbre de N\xE1car."
+  description: "Suministro preparado para una expedici\xF3n."

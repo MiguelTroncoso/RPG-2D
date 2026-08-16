@@ -13,15 +13,15 @@ MonoBehaviour:
   m_Name: Mission_034
   m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11MissionDefinitionAsset
   missionId: alpha-mission-034
-  title: Main route 34
-  description: "Una tarea de la red de caminos de Lumbre de N\xE1car."
+  title: El sendero seguro
+  description: Una tarea secundaria que ayuda a una persona concreta del primer continente.
   objectives:
-  - type: 5
-    targetId: alpha-item-034
+  - type: 3
+    targetId: Arena
     requiredAmount: 1
   experienceReward: 54
   goldReward: 44
   rewardItemId: alpha-item-034
   category: Main
   repeatable: 0
-  prerequisiteMissionId: alpha-mission-033
+  prerequisiteMissionId: 

@@ -13,15 +13,15 @@ MonoBehaviour:
   m_Name: Mission_090
   m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11MissionDefinitionAsset
   missionId: alpha-mission-090
-  title: Repeatable route 90
-  description: "Una tarea de la red de caminos de Lumbre de N\xE1car."
+  title: "Encargo de expansi\xF3n 090"
+  description: "Contenido reservado para ampliar la campa\xF1a de Lumbre de N\xE1car."
   objectives:
-  - type: 5
-    targetId: alpha-item-090
+  - type: 3
+    targetId: FirstContinent
     requiredAmount: 1
   experienceReward: 110
   goldReward: 100
   rewardItemId: alpha-item-090
   category: Repeatable
   repeatable: 1
-  prerequisiteMissionId: alpha-mission-089
+  prerequisiteMissionId: 

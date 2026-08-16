@@ -13,11 +13,14 @@ MonoBehaviour:
   m_Name: Mission_012
   m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11MissionDefinitionAsset
   missionId: alpha-mission-012
-  title: Main route 12
-  description: "Una tarea de la red de caminos de Lumbre de N\xE1car."
+  title: Cartas desde el pantano
+  description: "La campa\xF1a avanza hacia el coraz\xF3n de la corrupci\xF3n de N\xE1car."
   objectives:
-  - type: 4
-    targetId: npc-alpha-03
+  - type: 3
+    targetId: Swamp
+    requiredAmount: 1
+  - type: 2
+    targetId: alpha-item-016
     requiredAmount: 2
   experienceReward: 32
   goldReward: 22

@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Item_020
   m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11ItemDefinitionAsset
   itemId: alpha-item-020
-  displayName: "Objeto de N\xE1car 20"
+  displayName: "Ant\xEDdoto"
   category: 3
   rarity: 0
   maxStack: 3
   equipmentSlot: -1
   buyPrice: 28
   sellPrice: 13
-  description: "Un recurso preparado para las rutas de Lumbre de N\xE1car."
+  description: Neutraliza los efectos de criaturas del pantano.

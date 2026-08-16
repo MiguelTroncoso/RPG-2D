@@ -16,6 +16,10 @@ MonoBehaviour:
   displayName: "Iria Manoc\xE1lida"
   role: 3
   dialogue: Descansa; la senda no perdona.
+  greetingDialogue: "Iria: Respira. El cuerpo tambi\xE9n necesita un descanso."
+  activeMissionDialogue: "Iria: La misi\xF3n sigue abierta; no arriesgues la vida
+    por orgullo."
+  completedMissionDialogue: 'Iria: Tu esfuerzo ha devuelto un poco de calma al camino.'
   icon: {fileID: 21300000, guid: 0f68580ef85d6420b8a81c8f89050a3f, type: 3}
   iconGlyph: +
   missionIds: []

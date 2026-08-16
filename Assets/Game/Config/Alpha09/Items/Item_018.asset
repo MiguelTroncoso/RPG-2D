@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Item_018
   m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11ItemDefinitionAsset
   itemId: alpha-item-018
-  displayName: "Objeto de N\xE1car 18"
-  category: 4
+  displayName: "Poci\xF3n mayor"
+  category: 3
   rarity: 3
-  maxStack: 20
+  maxStack: 3
   equipmentSlot: -1
   buyPrice: 26
   sellPrice: 12
-  description: "Un recurso preparado para las rutas de Lumbre de N\xE1car."
+  description: "Una poci\xF3n concentrada para viajes peligrosos."

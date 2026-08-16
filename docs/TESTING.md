@@ -1,23 +1,23 @@
 # Lumbre de Nácar — Estrategia de pruebas
 
-## Alpha 0.9
+## Alpha 0.9.1
 
-La validación local de Alpha 0.9 usa Unity 6000.3.20f1. Los resultados son
-EditMode 55/55 y PlayMode 50/50, ambos con código de salida 0. Los XML quedan
-fuera del repositorio en `/tmp/alpha09-editmode.xml` y
-`/tmp/alpha09-playmode-2.xml`.
+La validación local de Alpha 0.9.1 usa Unity 6000.3.20f1. Los resultados son
+EditMode 56/56 y PlayMode 51/51, ambos con código de salida 0. Los XML quedan
+fuera del repositorio en `/tmp/alpha09-prephysical-editmode.xml` y
+`/tmp/alpha09-prephysical-playmode-final.xml`.
 
 Builder reproducible:
 
 ```bash
-DOTNET_ROOT=/opt/homebrew/Cellar/dotnet@8/8.0.130f1/libexec \
+DOTNET_ROOT=/opt/homebrew/Cellar/dotnet@8/8.0.130/libexec \
 PATH=/opt/homebrew/bin:$PATH \
 "/Applications/Unity/Hub/Editor/6000.3.20f1/Unity.app/Contents/MacOS/Unity" \
   -batchmode -nographics -quit \
   -projectPath "/Users/migueltroncoso/Documents/Juego 2D" \
   -executeMethod Lumbre.Game.Editor.Alpha09WorldBuilder.Build
 
-DOTNET_ROOT=/opt/homebrew/Cellar/dotnet@8/8.0.130f1/libexec \
+DOTNET_ROOT=/opt/homebrew/Cellar/dotnet@8/8.0.130/libexec \
 PATH=/opt/homebrew/bin:$PATH \
 "/Applications/Unity/Hub/Editor/6000.3.20f1/Unity.app/Contents/MacOS/Unity" \
   -batchmode -nographics -quit \
@@ -25,8 +25,11 @@ PATH=/opt/homebrew/bin:$PATH \
   -executeMethod Lumbre.Game.Editor.Alpha09WorldBuilder.Validate
 ```
 
-ADB, logcat, touch injection, Profiler y validación física no forman parte de
-este cierre; quedan para la revisión manual del propietario.
+Para los tests se omite `-quit`: Unity debe cerrar cuando Test Framework termina
+para que el XML se escriba completo. El entorno puede mostrar un warning no
+bloqueante de `build-server` al cerrar, pero las suites generan XML válido y el
+código de salida permanece 0. ADB, logcat, touch injection, Profiler y
+validación física quedan para la revisión manual del propietario.
 
 ## Compilación
 

@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ac8c2dfcf80543efaa306200911daf1, type: 3}
+  m_Name: Enemy_13
+  m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11EnemyDefinitionAsset
+  enemyId: alpha-enemy-13
+  displayName: Matriarca de Seda
+  combatantKind: 13
+  maxHealth: 235
+  damage: 33
+  movementSpeed: 0.97
+  detectionRange: 5.9
+  attackRange: 1.1
+  attackCooldown: 1.58
+  experience: 99
+  patrolRadius: 4.4500003
+  patrolInterval: 3.5
+  behaviorProfile: Boss
+  abilityName: Fase de furia
+  zoneId: Fortress
+  defense: 0.24499999
+  isBoss: 1
+  lootTable: {fileID: 11400000, guid: 0d4001fd473c24ffebf05e297293be76, type: 2}

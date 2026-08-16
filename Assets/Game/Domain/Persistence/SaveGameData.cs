@@ -276,6 +276,7 @@ namespace Lumbre.Game.Domain.Persistence
         public AlphaWorldPersistenceData()
         {
             UnlockedMaps = new List<string>();
+            CraftedRecipeIds = new List<string>();
         }
 
         [DataMember(Order = 1)]
@@ -292,6 +293,9 @@ namespace Lumbre.Game.Domain.Persistence
 
         [DataMember(Order = 5)]
         public List<string> UnlockedMaps { get; set; }
+
+        [DataMember(Order = 6)]
+        public List<string> CraftedRecipeIds { get; set; }
     }
 
     [DataContract]

@@ -36,7 +36,7 @@ namespace Lumbre.Game.Editor
         private const string NaraSpritePath =
             "Assets/Game/Presentation/Art/Characters/nara-velaquieta.png";
 
-        public const string AndroidOutput = "Builds/Android/LumbreDeNacar-v0.9.0-Alpha.apk";
+        public const string AndroidOutput = "Builds/Android/LumbreDeNacar-v0.9.1-Alpha.apk";
 
         public static void Build()
         {
@@ -49,6 +49,8 @@ namespace Lumbre.Game.Editor
             var worldObject = FindOrCreate("H11_WorldRuntime");
             var world = GetOrAdd<H11WorldRuntime>(worldObject);
             world.ConfigureInventory(40, 75);
+            world.ConfigureStartingItems("alpha-item-011", "alpha-item-011", "alpha-item-012", "alpha-item-013",
+                "alpha-item-014", "alpha-item-015", "blue-crystal", "minor-potion");
             world.Configure(
                 GameObject.Find("H5_MissionRuntime")?.GetComponent<Lumbre.Game.Client.Missions.H5MissionRuntime>(),
                 generated.Missions,
@@ -92,9 +94,35 @@ namespace Lumbre.Game.Editor
             }
 
             var enemyCount = UnityEngine.Object.FindObjectsByType<H11EnemyController>(FindObjectsSortMode.None).Length;
-            if (enemyCount < 14)
+            if (enemyCount < 20)
             {
-                throw new InvalidOperationException("Alpha 0.9 requires at least 14 scalable enemies, found " + enemyCount + ".");
+                throw new InvalidOperationException("Alpha 0.9 requires at least 20 scalable enemies, found " + enemyCount + ".");
+            }
+
+            var miniBossCount = 0;
+            var bossCount = 0;
+            foreach (var enemy in UnityEngine.Object.FindObjectsByType<H11EnemyController>(FindObjectsSortMode.None))
+            {
+                if (enemy.Definition == null)
+                {
+                    continue;
+                }
+
+                if (enemy.Definition.isBoss)
+                {
+                    bossCount++;
+                }
+
+                if (enemy.Definition.combatantKind == CombatantKind.MiniBoss)
+                {
+                    miniBossCount++;
+                }
+            }
+
+            if (miniBossCount < 3 || bossCount < 3)
+            {
+                throw new InvalidOperationException("Alpha 0.9 bosses are incomplete: miniBosses="
+                    + miniBossCount + ", bosses=" + bossCount + ".");
             }
 
             var zoneCount = UnityEngine.Object.FindObjectsByType<H11ZoneTrigger>(FindObjectsSortMode.None).Length;
@@ -125,6 +153,7 @@ namespace Lumbre.Game.Editor
 
             EditorSceneManager.SaveScene(scene, ScenePath);
             Debug.Log("Alpha09 Validate passed: NPC=" + npcCount + ", Enemy=" + enemyCount
+                + ", MiniBoss=" + miniBossCount + ", Boss=" + bossCount
                 + ", Zones=" + zoneCount + ", Checkpoints=" + checkpointCount);
         }
 
@@ -133,7 +162,7 @@ namespace Lumbre.Game.Editor
             Build();
             Validate();
             Directory.CreateDirectory("Builds/Android");
-            PlayerSettings.bundleVersion = "0.9.0 Alpha";
+            PlayerSettings.bundleVersion = "0.9.1 Alpha";
             PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
             PlayerSettings.SetGraphicsAPIs(BuildTarget.Android,
                 new[] { UnityEngine.Rendering.GraphicsDeviceType.OpenGLES3 });
@@ -170,20 +199,18 @@ namespace Lumbre.Game.Editor
 
             for (var index = 1; index <= 100; index++)
             {
-                var category = index % 5 == 0 ? ItemCategory.Consumable
-                    : index % 3 == 0 ? ItemCategory.Material
-                    : index % 2 == 0 ? ItemCategory.Armor : ItemCategory.Weapon;
+                var category = GetAlphaItemCategory(index);
                 var slot = category == ItemCategory.Weapon
                     ? EquipmentSlot.Weapon
                     : category == ItemCategory.Armor
-                        ? (EquipmentSlot)(((index - 1) % 10) + 1)
+                        ? GetAlphaEquipmentSlot(index)
                         : EquipmentSlot.Relic;
                 var item = CreateItem(ItemsRoot + "/Item_" + index.ToString("000") + ".asset",
-                    "alpha-item-" + index.ToString("000"), "Objeto de Nácar " + index,
+                    "alpha-item-" + index.ToString("000"), GetAlphaItemName(index, category),
                     category, (ItemRarity)(index % 5), category == ItemCategory.Material ? 20 : 3,
                     category == ItemCategory.Material || category == ItemCategory.Consumable ? -1 : (int)slot,
                     8 + index, 3 + index / 2,
-                    "Un recurso preparado para las rutas de Lumbre de Nácar.");
+                    GetAlphaItemDescription(index, category));
                 AddUnique(items, item);
             }
 
@@ -197,31 +224,29 @@ namespace Lumbre.Game.Editor
                 "Assets/Game/Config/Sprint2/Assets/Mission_Mines.asset"));
             for (var index = 1; index <= 100; index++)
             {
-                var type = (MissionObjectiveType)((index - 1) % 7);
-                var target = GetMissionTarget(type, index);
                 var category = index <= 40 ? "Main" : index <= 80 ? "Side" : "Repeatable";
+                var story = GetAlphaMissionSpec(index);
                 var mission = CreateMission(MissionsRoot + "/Mission_" + index.ToString("000") + ".asset",
-                    "alpha-mission-" + index.ToString("000"), category + " route " + index,
-                    "Una tarea de la red de caminos de Lumbre de Nácar.", type, target,
-                    index % 4 == 0 ? 2 : 1, 20 + index, 10 + index, "alpha-item-" + index.ToString("000"),
-                    category, category == "Repeatable", index > 1 ? "alpha-mission-" + (index - 1).ToString("000") : string.Empty);
+                    "alpha-mission-" + index.ToString("000"), story.Title, story.Description,
+                    story.Objectives, 20 + index, 10 + index, "alpha-item-" + index.ToString("000"),
+                    category, category == "Repeatable", story.PrerequisiteMissionId);
                 AddUnique(missions, mission);
             }
 
             generated.Missions = missions.ToArray();
             generated.Recipes = new Alpha09CraftingRecipeAsset[6];
             generated.Recipes[0] = CreateRecipe("potion", "Poción menor", "minor-potion", 1,
-                new[] { new IngredientData("alpha-item-003", 2), new IngredientData("blue-crystal", 1) });
+                new[] { new IngredientData("alpha-item-011", 2), new IngredientData("blue-crystal", 1) });
             generated.Recipes[1] = CreateRecipe("sword", "Hoja de Nácar", "rusty-sword", 1,
-                new[] { new IngredientData("alpha-item-002", 2), new IngredientData("blue-crystal", 2) });
+                new[] { new IngredientData("alpha-item-012", 2), new IngredientData("alpha-item-013", 1) });
             generated.Recipes[2] = CreateRecipe("shield", "Escudo reforzado", "wooden-shield", 1,
-                new[] { new IngredientData("alpha-item-004", 2), new IngredientData("wolf-meat", 1) });
+                new[] { new IngredientData("alpha-item-014", 2), new IngredientData("alpha-item-015", 1) });
             generated.Recipes[3] = CreateRecipe("food", "Ración de camino", "wolf-meat", 2,
-                new[] { new IngredientData("alpha-item-005", 2) });
+                new[] { new IngredientData("alpha-item-016", 2) });
             generated.Recipes[4] = CreateRecipe("amulet", "Amuleto de Brasa", "nara-fragment", 1,
-                new[] { new IngredientData("alpha-item-006", 2), new IngredientData("blue-crystal", 2) });
+                new[] { new IngredientData("alpha-item-012", 2), new IngredientData("alpha-item-016", 2) });
             generated.Recipes[5] = CreateRecipe("crystal", "Cristal pulido", "blue-crystal", 2,
-                new[] { new IngredientData("alpha-item-007", 3) });
+                new[] { new IngredientData("alpha-item-013", 3) });
 
             generated.Npcs = BuildNpcAssets();
             generated.Enemies = BuildEnemyAssets();
@@ -234,10 +259,10 @@ namespace Lumbre.Game.Editor
             result[0] = CreateNpc("Assets/Game/Config/Sprint2/Assets/NPC_Nara.asset", "npc-nara",
                 "Nara Velaquieta", H11NpcRole.QuestGiver,
                 "La frontera cambia cada noche. Ayuda a quienes mantienen encendida la plaza.",
-                "N", new[] { "mission-frontier" });
+                "N", new[] { "alpha-mission-001", "alpha-mission-011" });
             result[1] = CreateNpc("Assets/Game/Config/Sprint2/Assets/NPC_Blacksmith.asset", "npc-blacksmith",
                 "Bruno Martillorojo", H11NpcRole.Blacksmith, "Puedo convertir materiales en equipo.", "H",
-                new[] { "mission-forge" });
+                new[] { "mission-forge", "alpha-mission-003" });
             result[2] = CreateNpc("Assets/Game/Config/Sprint2/Assets/NPC_Merchant.asset", "npc-merchant",
                 "Lía Monedaclara", H11NpcRole.Merchant, "Tengo suministros para cada viaje.", "C",
                 Array.Empty<string>());
@@ -246,10 +271,10 @@ namespace Lumbre.Game.Editor
                 Array.Empty<string>());
             result[4] = CreateNpc("Assets/Game/Config/Sprint2/Assets/NPC_Guard.asset", "npc-guard",
                 "Tarek del Bastión", H11NpcRole.Guard, "La entrada a las minas permanece vigilada.", "G",
-                Array.Empty<string>());
+                new[] { "alpha-mission-007", "alpha-mission-019" });
             result[5] = CreateNpc("Assets/Game/Config/Sprint2/Assets/NPC_Explorer.asset", "npc-explorer",
                 "Sira Cartalumbre", H11NpcRole.Explorer, "He marcado nuevos caminos.", "E",
-                new[] { "mission-frontier", "mission-mines" });
+                new[] { "alpha-mission-002", "mission-mines", "alpha-mission-006" });
             var roles = new[]
             {
                 H11NpcRole.Innkeeper, H11NpcRole.Alchemist, H11NpcRole.Captain,
@@ -266,7 +291,7 @@ namespace Lumbre.Game.Editor
                 result[index + 6] = CreateNpc(NpcRoot + "/NPC_" + (index + 1).ToString("00") + ".asset",
                     "npc-alpha-" + (index + 1).ToString("00"), names[index], roles[index],
                     "La red de caminos necesita manos dispuestas.", roles[index].ToString().Substring(0, 1),
-                    new[] { "alpha-mission-" + (index + 1).ToString("000") });
+                    new[] { "alpha-mission-" + (index + 3).ToString("000") });
             }
 
             return result;
@@ -274,18 +299,22 @@ namespace Lumbre.Game.Editor
 
         private static H11EnemyDefinitionAsset[] BuildEnemyAssets()
         {
-            var result = new H11EnemyDefinitionAsset[11];
+            var result = new H11EnemyDefinitionAsset[17];
             var kinds = new[]
             {
                 CombatantKind.Spider, CombatantKind.Bat, CombatantKind.Spirit, CombatantKind.Skeleton,
                 CombatantKind.Zombie, CombatantKind.Demon, CombatantKind.DarkKnight, CombatantKind.DarkMage,
-                CombatantKind.Boss, CombatantKind.DarkKnight, CombatantKind.DarkMage
+                CombatantKind.MiniBoss, CombatantKind.MiniBoss, CombatantKind.MiniBoss,
+                CombatantKind.Boss, CombatantKind.Boss, CombatantKind.Boss, CombatantKind.Boss,
+                CombatantKind.Boss, CombatantKind.Boss
             };
             var names = new[]
             {
                 "Araña de Brasa", "Murciélago de Cueva", "Espíritu del Camino", "Esqueleto Errante",
                 "Zombi de Mina", "Demonio de Nácar", "Caballero Umbrío", "Mago Umbrío",
-                "Señor de la Frontera", "Caballero de Ceniza", "Mago de Ceniza"
+                "Guardiana del Pantano", "Vigía de las Minas", "Cazador de la Cripta",
+                "Rey de la Fortaleza", "Matriarca de Seda", "Mago del Eclipse", "Señor de la Frontera",
+                "Príncipe del Umbral", "Soberano de Nácar"
             };
             for (var index = 0; index < result.Length; index++)
             {
@@ -298,8 +327,8 @@ namespace Lumbre.Game.Editor
                 result[index] = CreateEnemy(EnemiesRoot + "/Enemy_" + (index + 1).ToString("00") + ".asset",
                     "alpha-enemy-" + (index + 1).ToString("00"), names[index], kinds[index],
                     55 + index * 15, 9 + index * 2, Mathf.Max(0.55f, 1.45f - index * 0.04f),
-                    4f + index * 0.15f, 1.1f, 1.1f + index * 0.04f, 15 + index * 5, loot,
-                    index >= 8);
+                    3.5f + index * 0.2f, 1.1f + (index % 4) * 0.15f,
+                    1.1f + index * 0.04f, 15 + index * 7, loot, index >= 11);
             }
 
             return result;
@@ -362,20 +391,20 @@ namespace Lumbre.Game.Editor
             var root = FindOrCreate("H11_WorldZones");
             var zones = new[]
             {
-                new ZoneData("Bastion", new GridPosition(4, 14), new Vector2(4.2f, 1.8f), "Brasa"),
-                new ZoneData("Forest", new GridPosition(13, 7), new Vector2(3.6f, 1.8f), "Verde"),
-                new ZoneData("Road", new GridPosition(18, 9), new Vector2(3.4f, 1.3f), "Viento"),
-                new ZoneData("Mines", new GridPosition(23, 13), new Vector2(3.6f, 1.8f), "Piedra"),
-                new ZoneData("CaveEntrance", new GridPosition(27, 10), new Vector2(3.4f, 1.8f), "Sombra"),
-                new ZoneData("DeepForest", new GridPosition(14, 4), new Vector2(3.2f, 1.5f), "Verde"),
-                new ZoneData("Swamp", new GridPosition(18, 4), new Vector2(3.2f, 1.5f), "Niebla"),
-                new ZoneData("Cemetery", new GridPosition(22, 4), new Vector2(3.2f, 1.5f), "Frío"),
-                new ZoneData("Caves", new GridPosition(26, 5), new Vector2(3.2f, 1.5f), "Sombra"),
-                new ZoneData("Fortress", new GridPosition(29, 7), new Vector2(2.6f, 1.5f), "Brasa"),
-                new ZoneData("MainCity", new GridPosition(7, 17), new Vector2(3.2f, 1.3f), "Brasa"),
-                new ZoneData("Port", new GridPosition(12, 17), new Vector2(3.2f, 1.3f), "Mar"),
-                new ZoneData("Arena", new GridPosition(18, 17), new Vector2(3.2f, 1.3f), "Viento"),
-                new ZoneData("FirstContinent", new GridPosition(25, 17), new Vector2(4.2f, 1.3f), "Sol")
+                new ZoneData("Bastion", "Bastión", new GridPosition(4, 14), new Vector2(5.6f, 2.8f), "Brasa"),
+                new ZoneData("Forest", "Bosque Inicial", new GridPosition(13, 7), new Vector2(5.4f, 2.8f), "Verde"),
+                new ZoneData("Road", "Camino de la Frontera", new GridPosition(18, 9), new Vector2(5.2f, 2.4f), "Viento"),
+                new ZoneData("Mines", "Minas", new GridPosition(23, 13), new Vector2(5.6f, 2.8f), "Piedra"),
+                new ZoneData("CaveEntrance", "Entrada de Cueva", new GridPosition(27, 10), new Vector2(5.2f, 2.8f), "Sombra"),
+                new ZoneData("DeepForest", "Bosque Profundo", new GridPosition(14, 4), new Vector2(5.2f, 2.6f), "Verde"),
+                new ZoneData("Swamp", "Pantano", new GridPosition(18, 4), new Vector2(5.2f, 2.6f), "Niebla"),
+                new ZoneData("Cemetery", "Cementerio", new GridPosition(22, 4), new Vector2(5.2f, 2.6f), "Frío"),
+                new ZoneData("Caves", "Cuevas", new GridPosition(26, 5), new Vector2(5.2f, 2.6f), "Sombra"),
+                new ZoneData("Fortress", "Fortaleza", new GridPosition(29, 7), new Vector2(4.8f, 2.6f), "Brasa"),
+                new ZoneData("MainCity", "Ciudad Principal", new GridPosition(7, 17), new Vector2(5.2f, 2.4f), "Brasa"),
+                new ZoneData("Port", "Puerto", new GridPosition(12, 17), new Vector2(5.2f, 2.4f), "Mar"),
+                new ZoneData("Arena", "Arena", new GridPosition(18, 17), new Vector2(5.2f, 2.4f), "Viento"),
+                new ZoneData("FirstContinent", "Primer Continente", new GridPosition(25, 17), new Vector2(6.2f, 2.4f), "Sol")
             };
             for (var index = 0; index < zones.Length; index++)
             {
@@ -387,13 +416,13 @@ namespace Lumbre.Game.Editor
                 box.size = data.Size;
                 box.offset = Vector2.zero;
                 var trigger = GetOrAdd<H11ZoneTrigger>(zone);
-                trigger.Configure(data.Id, world);
+                trigger.Configure(data.Id, world, data.DisplayName);
                 var area = GetOrAdd<Alpha09ZoneArea>(zone);
                 area.Configure(data.Id, data.Climate, alphaRuntime);
                 BuildColoredVisual(zone.transform, "Alpha09_ZoneVisual", ZoneColor(index), data.Size,
                     ProjectLayers.WorldGround);
                 var label = FindOrCreateTextMesh(zone.transform, "Alpha09_ZoneLabel");
-                label.text = data.Id;
+                label.text = data.DisplayName;
                 label.color = Color.white;
                 label.characterSize = 0.045f;
                 label.transform.localPosition = new Vector3(0f, 0.25f, -0.35f);
@@ -433,9 +462,11 @@ namespace Lumbre.Game.Editor
 
             var positions = new[]
             {
-                new GridPosition(31, 0), new GridPosition(31, 2), new GridPosition(31, 4),
+                new GridPosition(30, 0), new GridPosition(30, 2), new GridPosition(30, 4),
                 new GridPosition(29, 0), new GridPosition(29, 2), new GridPosition(29, 4),
+                new GridPosition(28, 0), new GridPosition(28, 2), new GridPosition(28, 4),
                 new GridPosition(27, 0), new GridPosition(27, 2), new GridPosition(27, 4),
+                new GridPosition(26, 0), new GridPosition(26, 2), new GridPosition(26, 4),
                 new GridPosition(25, 0), new GridPosition(25, 2)
             };
             for (var index = 0; index < generated.Enemies.Length; index++)
@@ -506,23 +537,24 @@ namespace Lumbre.Game.Editor
 
             var root = FindOrCreateUi("Alpha09_Hud", canvas.transform);
             var panel = CreatePanel(root.transform, "WorldPanel", new Vector2(-24f, -24f),
-                new Vector2(430f, 142f), new Color(0.02f, 0.08f, 0.12f, 0.86f));
+                new Vector2(300f, 86f), new Color(0.02f, 0.08f, 0.12f, 0.86f));
+            RemoveChildIfFound(panel.transform, "CraftButton");
+            RemoveChildIfFound(panel.transform, "CraftStatus");
             var worldText = CreateText(panel.transform, "WorldStatus", "ZONA", 15,
-                new Vector2(12f, -10f), new Vector2(400f, 86f), TextAnchor.UpperLeft,
+                new Vector2(12f, -10f), new Vector2(276f, 58f), TextAnchor.UpperLeft,
                 Color.white);
-            var craftButton = CreateButton(panel.transform, "CraftButton", "FABRICAR", new Vector2(12f, 12f),
-                new Vector2(150f, 34f), new Color(0.18f, 0.42f, 0.3f, 0.95f));
-            var craftText = CreateText(panel.transform, "CraftStatus", "Recetas disponibles", 14,
-                new Vector2(174f, 10f), new Vector2(240f, 40f), TextAnchor.MiddleLeft,
-                new Color(1f, 0.86f, 0.3f, 1f));
             var hud = GetOrAdd<Alpha09Hud>(root);
-            var recipeId = string.Empty;
-            if (recipeAssets != null && recipeAssets.Length > 0 && recipeAssets[0] != null)
-            {
-                recipeId = recipeAssets[0].recipeId;
-            }
+            hud.Configure(runtime, worldText, null, null, string.Empty);
+            UnityEngine.Object.FindFirstObjectByType<H11RpgHud>()?.ConfigureCrafting(runtime);
+        }
 
-            hud.Configure(runtime, worldText, craftText, craftButton, recipeId);
+        private static void RemoveChildIfFound(Transform parent, string childName)
+        {
+            var child = parent.Find(childName);
+            if (child != null)
+            {
+                UnityEngine.Object.DestroyImmediate(child.gameObject);
+            }
         }
 
         private static H11ItemDefinitionAsset CreateItem(string path, string id, string displayName,
@@ -544,7 +576,7 @@ namespace Lumbre.Game.Editor
         }
 
         private static H11MissionDefinitionAsset CreateMission(string path, string id, string title,
-            string description, MissionObjectiveType type, string target, int amount,
+            string description, MissionObjectiveData[] objectives,
             int experience, int gold, string rewardItemId, string category, bool repeatable,
             string prerequisite)
         {
@@ -552,10 +584,16 @@ namespace Lumbre.Game.Editor
             asset.missionId = id;
             asset.title = title;
             asset.description = description;
-            asset.objectives = new[]
+            asset.objectives = new H11MissionObjectiveAsset[objectives?.Length ?? 0];
+            for (var index = 0; index < asset.objectives.Length; index++)
             {
-                new H11MissionObjectiveAsset { type = type, targetId = target, requiredAmount = amount }
-            };
+                asset.objectives[index] = new H11MissionObjectiveAsset
+                {
+                    type = objectives[index].Type,
+                    targetId = objectives[index].TargetId,
+                    requiredAmount = objectives[index].RequiredAmount
+                };
+            }
             asset.experienceReward = experience;
             asset.goldReward = gold;
             asset.rewardItemId = rewardItemId;
@@ -574,6 +612,9 @@ namespace Lumbre.Game.Editor
             asset.displayName = displayName;
             asset.role = role;
             asset.dialogue = dialogue;
+            asset.greetingDialogue = GetNpcGreeting(displayName, dialogue);
+            asset.activeMissionDialogue = GetNpcActiveDialogue(displayName);
+            asset.completedMissionDialogue = GetNpcCompletedDialogue(displayName);
             asset.iconGlyph = glyph;
             asset.icon = LoadSprite(NaraSpritePath);
             asset.missionIds = missions;
@@ -597,6 +638,10 @@ namespace Lumbre.Game.Editor
             asset.attackCooldown = cooldown;
             asset.experience = experience;
             asset.patrolRadius = 2.5f + (int)kind * 0.15f;
+            asset.patrolInterval = boss ? 3.5f : 2.1f + (int)kind * 0.08f;
+            asset.behaviorProfile = boss ? "Boss" : GetEnemyBehavior(kind);
+            asset.abilityName = GetEnemyAbility(kind, boss);
+            asset.zoneId = GetEnemyZone(kind, boss);
             asset.defense = Mathf.Clamp01(0.05f + (int)kind * 0.015f);
             asset.isBoss = boss;
             asset.lootTable = loot;
@@ -706,24 +751,264 @@ namespace Lumbre.Game.Editor
             }
         }
 
-        private static string GetMissionTarget(MissionObjectiveType type, int index)
+        private static ItemCategory GetAlphaItemCategory(int index)
         {
-            switch (type)
+            if (index <= 4)
             {
-                case MissionObjectiveType.TalkToNpc:
-                    return "npc-alpha-" + ((index - 1) % 9 + 1).ToString("00");
-                case MissionObjectiveType.DefeatEnemy:
-                    return ((CombatantKind)((index - 1) % 9 + (int)CombatantKind.Spider)).ToString();
-                case MissionObjectiveType.CollectItem:
-                    return "alpha-item-" + index.ToString("000");
-                case MissionObjectiveType.VisitZone:
-                    return new[] { "DeepForest", "Swamp", "Cemetery", "Caves", "Fortress", "MainCity" }[(index - 1) % 6];
-                case MissionObjectiveType.EscortNpc:
-                    return "npc-alpha-" + ((index - 1) % 9 + 1).ToString("00");
-                case MissionObjectiveType.DeliverItem:
-                    return "alpha-item-" + index.ToString("000");
-                default:
-                    return CombatantKind.Boss.ToString();
+                return ItemCategory.Weapon;
+            }
+
+            if (index <= 10)
+            {
+                return ItemCategory.Armor;
+            }
+
+            if (index <= 16 || index >= 21 && index % 4 == 1)
+            {
+                return ItemCategory.Material;
+            }
+
+            if (index == 19 || index >= 21 && index % 7 == 0)
+            {
+                return ItemCategory.Food;
+            }
+
+            return ItemCategory.Consumable;
+        }
+
+        private static EquipmentSlot GetAlphaEquipmentSlot(int index)
+        {
+            switch (index)
+            {
+                case 5: return EquipmentSlot.Armor;
+                case 6: return EquipmentSlot.Helmet;
+                case 7: return EquipmentSlot.Boots;
+                case 8: return EquipmentSlot.Gloves;
+                case 9: return EquipmentSlot.Ring;
+                case 10: return EquipmentSlot.Amulet;
+                default: return EquipmentSlot.Armor;
+            }
+        }
+
+        private static string GetAlphaItemName(int index, ItemCategory category)
+        {
+            var names = new[]
+            {
+                "Espada de Brasa", "Hoja del Vigía", "Martillo del Minero", "Daga de Ceniza",
+                "Coraza del Bastión", "Capucha del Explorador", "Botas del Pantano", "Guantes de Brasa",
+                "Anillo del Viento", "Amuleto de la Cueva", "Cristal de Nácar", "Mineral de Brasa",
+                "Piel de Mordeluz", "Colmillo de Lobo", "Seda de Araña", "Hierba del Pantano",
+                "Poción menor", "Poción mayor", "Ración del viajero", "Antídoto"
+            };
+            if (index <= names.Length)
+            {
+                return names[index - 1];
+            }
+
+            var categoryName = category == ItemCategory.Weapon ? "Arma"
+                : category == ItemCategory.Armor ? "Pieza de armadura"
+                : category == ItemCategory.Material ? "Material"
+                : category == ItemCategory.Food ? "Ración" : "Suministro";
+            return categoryName + " de expansión " + index.ToString("000");
+        }
+
+        private static string GetAlphaItemDescription(int index, ItemCategory category)
+        {
+            if (index == 11) return "Cristal nacarado que conserva la luz del bastión.";
+            if (index == 12) return "Mineral caliente extraído de las minas silenciosas.";
+            if (index == 13) return "Piel resistente dejada por un Mordeluz.";
+            if (index == 14) return "Colmillo afilado de un lobo del bosque inicial.";
+            if (index == 15) return "Seda brillante de una araña de brasa.";
+            if (index == 16) return "Hierba húmeda usada por los alquimistas del pantano.";
+            if (index == 17) return "Recupera una pequeña cantidad de vida.";
+            if (index == 18) return "Una poción concentrada para viajes peligrosos.";
+            if (index == 19) return "Comida sencilla preparada para una jornada de exploración.";
+            if (index == 20) return "Neutraliza los efectos de criaturas del pantano.";
+            return category == ItemCategory.Weapon ? "Equipo forjado para los caminos de Lumbre de Nácar."
+                : category == ItemCategory.Armor ? "Protección adaptada a una zona del primer continente."
+                : category == ItemCategory.Material ? "Recurso útil para fabricar y comerciar."
+                : "Suministro preparado para una expedición.";
+        }
+
+        private static AlphaMissionSpec GetAlphaMissionSpec(int index)
+        {
+            var mainTitles = new[]
+            {
+                "Acto I — La luz del Bastión", "Acto II — Sombras del bosque",
+                "Acto III — Las minas silenciosas", "Acto III — Bajo la piedra",
+                "Acto IV — El Resonante", "Acto IV — Voces del cementerio",
+                "Acto V — El camino a la fortaleza", "Acto V — La muralla umbría",
+                "El puerto de las mareas", "La prueba de la arena",
+                "La ciudad que recuerda", "Cartas desde el pantano",
+                "La seda en la oscuridad", "El mago del eclipse",
+                "La guardia del capitán", "El precio del silencio",
+                "El corazón de las minas", "El último viajero",
+                "La puerta de la fortaleza", "Lumbre de Nácar"
+            };
+            if (index <= mainTitles.Length)
+            {
+                return new AlphaMissionSpec(mainTitles[index - 1],
+                    GetMainMissionDescription(index), GetMainMissionObjectives(index),
+                    index == 1 ? string.Empty : "alpha-mission-" + (index - 1).ToString("000"));
+            }
+
+            if (index <= 40)
+            {
+                var sideTitles = new[]
+                {
+                    "Suministros para el bastión", "La ruta de los exploradores", "Mineral para Bruno",
+                    "Hierbas de Iria", "Los carteles de Tarek", "Una luz en el bosque",
+                    "El mapa de Sira", "Pieles para el invierno", "La campana del puerto", "Pan de camino",
+                    "La deuda del minero", "Seda para la costurera", "Cristales del barranco", "El sendero seguro",
+                    "Una señal en la niebla", "El vigía de la arena", "El recado del capitán", "Agua para las minas",
+                    "La llave de la cripta", "El fuego de regreso"
+                };
+                return new AlphaMissionSpec(sideTitles[index - 21],
+                    "Una tarea secundaria que ayuda a una persona concreta del primer continente.",
+                    new[] { new MissionObjectiveData(MissionObjectiveType.VisitZone,
+                        new[] { "Forest", "DeepForest", "Mines", "Swamp", "Cemetery", "Port", "Arena" }[(index - 21) % 7], 1) },
+                    string.Empty);
+            }
+
+            if (index <= 50)
+            {
+                var repeatableTargets = new[] { CombatantKind.Lobo, CombatantKind.Spider,
+                    CombatantKind.Bat, CombatantKind.Zombie, CombatantKind.Skeleton };
+                var target = repeatableTargets[(index - 41) % repeatableTargets.Length];
+                return new AlphaMissionSpec("Patrulla repetible — " + target,
+                    "Un encargo repetible para mantener despejado el camino.",
+                    new[] { new MissionObjectiveData(MissionObjectiveType.DefeatEnemy, target.ToString(), 2) },
+                    string.Empty);
+            }
+
+            return new AlphaMissionSpec("Encargo de expansión " + index.ToString("000"),
+                "Contenido reservado para ampliar la campaña de Lumbre de Nácar.",
+                new[] { new MissionObjectiveData(MissionObjectiveType.VisitZone, "FirstContinent", 1) },
+                string.Empty);
+        }
+
+        private static string GetMainMissionDescription(int index)
+        {
+            switch (index)
+            {
+                case 1: return "Nara te pide reconocer el bosque y demostrar que puedes proteger el Bastión.";
+                case 2: return "Sira ha encontrado señales extrañas entre los árboles del bosque profundo.";
+                case 3: return "Los mineros necesitan ayuda para descubrir de dónde viene la corrupción.";
+                case 4: return "La entrada de la cueva oculta una veta que no debería estar allí.";
+                case 5: return "El Resonante guarda el origen de la amenaza bajo la montaña.";
+                case 6: return "Las voces del cementerio conducen hacia la siguiente parte del mapa.";
+                case 7: return "El camino a la fortaleza está abierto, pero no es seguro.";
+                default: return "La campaña avanza hacia el corazón de la corrupción de Nácar.";
+            }
+        }
+
+        private static MissionObjectiveData[] GetMainMissionObjectives(int index)
+        {
+            switch (index)
+            {
+                case 1: return new[] { new MissionObjectiveData(MissionObjectiveType.TalkToNpc, "npc-nara", 1),
+                    new MissionObjectiveData(MissionObjectiveType.VisitZone, "Forest", 1),
+                    new MissionObjectiveData(MissionObjectiveType.DefeatEnemy, CombatantKind.Lobo.ToString(), 1) };
+                case 2: return new[] { new MissionObjectiveData(MissionObjectiveType.TalkToNpc, "npc-explorer", 1),
+                    new MissionObjectiveData(MissionObjectiveType.VisitZone, "DeepForest", 1),
+                    new MissionObjectiveData(MissionObjectiveType.DefeatEnemy, CombatantKind.Spider.ToString(), 2) };
+                case 3: return new[] { new MissionObjectiveData(MissionObjectiveType.TalkToNpc, "npc-alpha-06", 1),
+                    new MissionObjectiveData(MissionObjectiveType.VisitZone, "Mines", 1),
+                    new MissionObjectiveData(MissionObjectiveType.CollectItem, "alpha-item-012", 2) };
+                case 4: return new[] { new MissionObjectiveData(MissionObjectiveType.VisitZone, "CaveEntrance", 1),
+                    new MissionObjectiveData(MissionObjectiveType.DefeatEnemy, CombatantKind.Golem.ToString(), 1),
+                    new MissionObjectiveData(MissionObjectiveType.CollectItem, "alpha-item-013", 1) };
+                case 5: return new[] { new MissionObjectiveData(MissionObjectiveType.DefeatBoss, CombatantKind.MiniBoss.ToString(), 1) };
+                case 6: return new[] { new MissionObjectiveData(MissionObjectiveType.VisitZone, "Cemetery", 1),
+                    new MissionObjectiveData(MissionObjectiveType.DefeatEnemy, CombatantKind.Skeleton.ToString(), 2) };
+                case 7: return new[] { new MissionObjectiveData(MissionObjectiveType.VisitZone, "Fortress", 1),
+                    new MissionObjectiveData(MissionObjectiveType.DefeatEnemy, CombatantKind.DarkKnight.ToString(), 1) };
+                case 8: return new[] { new MissionObjectiveData(MissionObjectiveType.DefeatBoss, CombatantKind.Boss.ToString(), 1) };
+                case 9: return new[] { new MissionObjectiveData(MissionObjectiveType.VisitZone, "Port", 1),
+                    new MissionObjectiveData(MissionObjectiveType.TalkToNpc, "npc-alpha-03", 1) };
+                case 10: return new[] { new MissionObjectiveData(MissionObjectiveType.VisitZone, "Arena", 1),
+                    new MissionObjectiveData(MissionObjectiveType.DefeatBoss, CombatantKind.Boss.ToString(), 1) };
+                case 11: return new[] { new MissionObjectiveData(MissionObjectiveType.VisitZone, "MainCity", 1),
+                    new MissionObjectiveData(MissionObjectiveType.TalkToNpc, "npc-nara", 1) };
+                case 12: return new[] { new MissionObjectiveData(MissionObjectiveType.VisitZone, "Swamp", 1),
+                    new MissionObjectiveData(MissionObjectiveType.CollectItem, "alpha-item-016", 2) };
+                case 13: return new[] { new MissionObjectiveData(MissionObjectiveType.DefeatEnemy, CombatantKind.DarkMage.ToString(), 1),
+                    new MissionObjectiveData(MissionObjectiveType.CollectItem, "alpha-item-011", 1) };
+                case 14: return new[] { new MissionObjectiveData(MissionObjectiveType.DefeatBoss, CombatantKind.DarkMage.ToString(), 1) };
+                case 15: return new[] { new MissionObjectiveData(MissionObjectiveType.DeliverItem, "alpha-item-012", 1),
+                    new MissionObjectiveData(MissionObjectiveType.TalkToNpc, "npc-alpha-03", 1) };
+                case 16: return new[] { new MissionObjectiveData(MissionObjectiveType.EscortNpc, "npc-alpha-06", 1) };
+                case 17: return new[] { new MissionObjectiveData(MissionObjectiveType.VisitZone, "Caves", 1),
+                    new MissionObjectiveData(MissionObjectiveType.DefeatEnemy, CombatantKind.Zombie.ToString(), 2) };
+                case 18: return new[] { new MissionObjectiveData(MissionObjectiveType.DefeatBoss, CombatantKind.Boss.ToString(), 1) };
+                case 19: return new[] { new MissionObjectiveData(MissionObjectiveType.VisitZone, "Fortress", 1),
+                    new MissionObjectiveData(MissionObjectiveType.DefeatEnemy, CombatantKind.DarkKnight.ToString(), 2) };
+                default: return new[] { new MissionObjectiveData(MissionObjectiveType.DefeatBoss, CombatantKind.Boss.ToString(), 1),
+                    new MissionObjectiveData(MissionObjectiveType.VisitZone, "FirstContinent", 1) };
+            }
+        }
+
+        private static string GetNpcGreeting(string displayName, string fallback)
+        {
+            if (displayName == "Nara Velaquieta") return "Nara: La luz del Bastión no se apagará mientras sigamos unidos.";
+            if (displayName == "Bruno Martillorojo") return "Bruno: El metal recuerda cada golpe bien dado.";
+            if (displayName == "Lía Monedaclara") return "Lía: Mira bien tus monedas; cada viaje tiene un precio.";
+            if (displayName == "Iria Manocálida") return "Iria: Respira. El cuerpo también necesita un descanso.";
+            if (displayName == "Tarek del Bastión") return "Tarek: Nadie cruza la puerta sin conocer el riesgo.";
+            if (displayName == "Sira Cartalumbre") return "Sira: Mis mapas cambian cuando cae la noche.";
+            return fallback;
+        }
+
+        private static string GetNpcActiveDialogue(string displayName)
+        {
+            if (displayName == "Nara Velaquieta") return "Nara: Sigue las señales y vuelve antes de que oscurezca.";
+            if (displayName == "Bruno Martillorojo") return "Bruno: Aún necesito esos materiales para terminar el encargo.";
+            if (displayName == "Lía Monedaclara") return "Lía: Cuando termines, te prepararé suministros para la siguiente ruta.";
+            if (displayName == "Iria Manocálida") return "Iria: La misión sigue abierta; no arriesgues la vida por orgullo.";
+            if (displayName == "Tarek del Bastión") return "Tarek: Mantén los ojos abiertos. La frontera tiene memoria.";
+            if (displayName == "Sira Cartalumbre") return "Sira: Marca cada sendero que cruces y comparte lo que encuentres.";
+            return "El encargo sigue activo. Regresa cuando hayas cumplido tu parte.";
+        }
+
+        private static string GetNpcCompletedDialogue(string displayName)
+        {
+            if (displayName == "Nara Velaquieta") return "Nara: Has ganado tu lugar entre quienes protegen la lumbre.";
+            if (displayName == "Bruno Martillorojo") return "Bruno: El trabajo está hecho. Que este equipo resista tu próxima batalla.";
+            if (displayName == "Lía Monedaclara") return "Lía: Un trato cumplido vale más que una bolsa llena.";
+            if (displayName == "Iria Manocálida") return "Iria: Tu esfuerzo ha devuelto un poco de calma al camino.";
+            return "Buen trabajo. La frontera está un poco más segura gracias a ti.";
+        }
+
+        private static string GetEnemyBehavior(CombatantKind kind)
+        {
+            if (kind == CombatantKind.Golem) return "Sentinel";
+            if (kind == CombatantKind.Bat || kind == CombatantKind.Spider) return "Charger";
+            if (kind == CombatantKind.DarkMage || kind == CombatantKind.Spirit) return "Caster";
+            return "Patrol";
+        }
+
+        private static string GetEnemyAbility(CombatantKind kind, bool boss)
+        {
+            if (boss) return "Fase de furia";
+            if (kind == CombatantKind.Golem) return "Golpe pesado";
+            if (kind == CombatantKind.DarkMage || kind == CombatantKind.Spirit) return "Onda umbría";
+            if (kind == CombatantKind.Spider) return "Emboscada de seda";
+            return "Ataque básico";
+        }
+
+        private static string GetEnemyZone(CombatantKind kind, bool boss)
+        {
+            if (boss) return "Fortress";
+            switch (kind)
+            {
+                case CombatantKind.Spider: return "DeepForest";
+                case CombatantKind.Bat: return "CaveEntrance";
+                case CombatantKind.Golem: return "Mines";
+                case CombatantKind.Skeleton: return "Cemetery";
+                case CombatantKind.Zombie: return "Swamp";
+                case CombatantKind.DarkKnight: return "Fortress";
+                case CombatantKind.DarkMage: return "Caves";
+                default: return "Forest";
             }
         }
 
@@ -963,18 +1248,51 @@ namespace Lumbre.Game.Editor
 
         private readonly struct ZoneData
         {
-            public ZoneData(string id, GridPosition position, Vector2 size, string climate)
+            public ZoneData(string id, string displayName, GridPosition position, Vector2 size, string climate)
             {
                 Id = id;
+                DisplayName = displayName;
                 Position = position;
                 Size = size;
                 Climate = climate;
             }
 
             public string Id { get; }
+            public string DisplayName { get; }
             public GridPosition Position { get; }
             public Vector2 Size { get; }
             public string Climate { get; }
+        }
+
+        private readonly struct MissionObjectiveData
+        {
+            public MissionObjectiveData(MissionObjectiveType type, string targetId, int requiredAmount)
+            {
+                Type = type;
+                TargetId = targetId;
+                RequiredAmount = requiredAmount;
+            }
+
+            public MissionObjectiveType Type { get; }
+            public string TargetId { get; }
+            public int RequiredAmount { get; }
+        }
+
+        private readonly struct AlphaMissionSpec
+        {
+            public AlphaMissionSpec(string title, string description,
+                MissionObjectiveData[] objectives, string prerequisiteMissionId)
+            {
+                Title = title;
+                Description = description;
+                Objectives = objectives;
+                PrerequisiteMissionId = prerequisiteMissionId;
+            }
+
+            public string Title { get; }
+            public string Description { get; }
+            public MissionObjectiveData[] Objectives { get; }
+            public string PrerequisiteMissionId { get; }
         }
 
         private sealed class GeneratedAssets

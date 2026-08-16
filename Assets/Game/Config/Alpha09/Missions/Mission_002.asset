@@ -13,12 +13,19 @@ MonoBehaviour:
   m_Name: Mission_002
   m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11MissionDefinitionAsset
   missionId: alpha-mission-002
-  title: Main route 2
-  description: "Una tarea de la red de caminos de Lumbre de N\xE1car."
+  title: "Acto II \u2014 Sombras del bosque"
+  description: "Sira ha encontrado se\xF1ales extra\xF1as entre los \xE1rboles del
+    bosque profundo."
   objectives:
-  - type: 1
-    targetId: Bat
+  - type: 0
+    targetId: npc-explorer
     requiredAmount: 1
+  - type: 3
+    targetId: DeepForest
+    requiredAmount: 1
+  - type: 1
+    targetId: Spider
+    requiredAmount: 2
   experienceReward: 22
   goldReward: 12
   rewardItemId: alpha-item-002

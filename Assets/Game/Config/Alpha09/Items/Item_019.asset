@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Item_019
   m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11ItemDefinitionAsset
   itemId: alpha-item-019
-  displayName: "Objeto de N\xE1car 19"
-  category: 1
+  displayName: "Raci\xF3n del viajero"
+  category: 5
   rarity: 4
   maxStack: 3
-  equipmentSlot: 1
+  equipmentSlot: 0
   buyPrice: 27
   sellPrice: 12
-  description: "Un recurso preparado para las rutas de Lumbre de N\xE1car."
+  description: "Comida sencilla preparada para una jornada de exploraci\xF3n."

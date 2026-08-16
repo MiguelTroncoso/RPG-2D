@@ -18,6 +18,7 @@ namespace Lumbre.Game.Client.World
         [SerializeField] private H11ItemDefinitionAsset[] itemDefinitions;
         [SerializeField] private int inventoryCapacity = 24;
         [SerializeField] private int startingGold = 25;
+        [SerializeField] private string[] startingItemIds;
 
         private readonly Dictionary<string, H11ItemDefinitionAsset> _items =
             new Dictionary<string, H11ItemDefinitionAsset>();
@@ -72,6 +73,16 @@ namespace Lumbre.Game.Client.World
             startingGold = Mathf.Max(0, gold);
         }
 
+        public void ConfigureStartingItems(params string[] itemIds)
+        {
+            if (_missionLog != null)
+            {
+                return;
+            }
+
+            startingItemIds = itemIds ?? new string[0];
+        }
+
         public void Initialize()
         {
             if (_missionLog != null)
@@ -108,6 +119,17 @@ namespace Lumbre.Game.Client.World
                     if (item != null && !string.IsNullOrWhiteSpace(item.itemId))
                     {
                         _items[item.itemId] = item;
+                    }
+                }
+            }
+
+            if (startingItemIds != null)
+            {
+                foreach (var itemId in startingItemIds)
+                {
+                    if (_items.TryGetValue(itemId ?? string.Empty, out var startingItem))
+                    {
+                        _inventory.TryAdd(startingItem.ToModel().CreateItem(1));
                     }
                 }
             }
@@ -155,6 +177,25 @@ namespace Lumbre.Game.Client.World
         {
             Initialize();
             return _loadout.TryEquip(_inventory, itemId).Succeeded;
+        }
+
+        public bool TryConsume(string itemId, int quantity = 1)
+        {
+            Initialize();
+            if (!_items.TryGetValue(itemId ?? string.Empty, out var definition)
+                || (definition.category != ItemCategory.Consumable
+                    && definition.category != ItemCategory.Food))
+            {
+                return false;
+            }
+
+            if (!_inventory.TryRemove(itemId, quantity).Succeeded)
+            {
+                return false;
+            }
+
+            _eventBus.Publish(new ItemConsumedEvent(itemId, quantity));
+            return true;
         }
 
         public bool TryBuy(string itemId, int quantity = 1)

@@ -1,6 +1,7 @@
 using System.Text;
 using Lumbre.Game.Client.NPC;
 using Lumbre.Game.Client.World;
+using Lumbre.Game.Domain.Inventory;
 using Lumbre.Game.Domain.World;
 using UnityEngine;
 using UnityEngine.UI;
@@ -16,10 +17,19 @@ namespace Lumbre.Game.Client.UI
         [SerializeField] private Text inventoryText;
         [SerializeField] private Text statusText;
         [SerializeField] private GameObject inventoryPanel;
+        [SerializeField] private GameObject operationsPanel;
+        [SerializeField] private Alpha09WorldRuntime alphaRuntime;
         private float _nextRefresh;
 
         public void Configure(H11WorldRuntime runtime, H11PlayerInteractionController interaction,
             Text gold, Text missions, Text inventory, Text status, GameObject inventoryRoot)
+        {
+            Configure(runtime, interaction, gold, missions, inventory, status, inventoryRoot, null);
+        }
+
+        public void Configure(H11WorldRuntime runtime, H11PlayerInteractionController interaction,
+            Text gold, Text missions, Text inventory, Text status, GameObject inventoryRoot,
+            GameObject operationsRoot)
         {
             worldRuntime = runtime;
             interactionController = interaction;
@@ -28,6 +38,7 @@ namespace Lumbre.Game.Client.UI
             inventoryText = inventory;
             statusText = status;
             inventoryPanel = inventoryRoot;
+            operationsPanel = operationsRoot;
             if (UnityEngine.Application.isPlaying)
             {
                 Refresh();
@@ -39,6 +50,25 @@ namespace Lumbre.Game.Client.UI
             if (inventoryPanel != null)
             {
                 inventoryPanel.SetActive(!inventoryPanel.activeSelf);
+                Refresh();
+            }
+        }
+
+        public void ConfigureCrafting(Alpha09WorldRuntime runtime)
+        {
+            alphaRuntime = runtime;
+        }
+
+        public void ToggleOperations()
+        {
+            if (operationsPanel != null)
+            {
+                operationsPanel.SetActive(!operationsPanel.activeSelf);
+                if (!operationsPanel.activeSelf && inventoryPanel != null)
+                {
+                    inventoryPanel.SetActive(false);
+                }
+
                 Refresh();
             }
         }
@@ -91,6 +121,52 @@ namespace Lumbre.Game.Client.UI
             SetStatus("No hay objetos equipables");
         }
 
+        public void TryConsumeFirstAvailable()
+        {
+            if (worldRuntime == null)
+            {
+                SetStatus("Inventario no disponible");
+                return;
+            }
+
+            for (var index = 0; index < worldRuntime.Inventory.Capacity; index++)
+            {
+                var item = worldRuntime.Inventory.GetAt(index);
+                if (item.HasValue && (item.Value.Category == ItemCategory.Consumable
+                    || item.Value.Category == ItemCategory.Food)
+                    && worldRuntime.TryConsume(item.Value.ItemId))
+                {
+                    SetStatus("Consumido: " + item.Value.DisplayName);
+                    Refresh();
+                    return;
+                }
+            }
+
+            SetStatus("No hay consumibles");
+        }
+
+        public void TryCraftFirstRecipe()
+        {
+            alphaRuntime ??= FindFirstObjectByType<Alpha09WorldRuntime>();
+            if (alphaRuntime == null || alphaRuntime.Recipes.Count == 0)
+            {
+                SetStatus("Crafting no disponible");
+                return;
+            }
+
+            foreach (var recipe in alphaRuntime.Recipes.Values)
+            {
+                if (alphaRuntime.TryCraft(recipe.Id))
+                {
+                    SetStatus("Fabricado: " + recipe.DisplayName);
+                    Refresh();
+                    return;
+                }
+            }
+
+            SetStatus("Faltan materiales");
+        }
+
         public void SetStatus(string message)
         {
             if (statusText != null)
@@ -135,12 +211,12 @@ namespace Lumbre.Game.Client.UI
                 foreach (var mission in worldRuntime.MissionLog.Snapshots)
                 {
                     missions.Append(mission.State == MissionLogState.ReadyToTurnIn ? "✓ " : "• ")
-                        .Append(mission.Title).Append("\n");
+                        .Append(mission.Title).Append(" [").Append(mission.Category).Append("]\n");
                     foreach (var objective in mission.Objectives)
                     {
                         missions.Append("  ")
                             .Append(objective.Current).Append("/").Append(objective.Required)
-                            .Append(" ").Append(objective.TargetId).Append("\n");
+                            .Append(" ").Append(ReadableTarget(objective.TargetId)).Append("\n");
                     }
                 }
 
@@ -213,6 +289,28 @@ namespace Lumbre.Game.Client.UI
             }
 
             return nearest;
+        }
+
+        private static string ReadableTarget(string targetId)
+        {
+            if (string.IsNullOrWhiteSpace(targetId))
+            {
+                return "objetivo";
+            }
+
+            if (targetId.StartsWith("alpha-item-", System.StringComparison.Ordinal))
+            {
+                return "recurso de expedición";
+            }
+
+            if (targetId == "Forest" || targetId == "DeepForest" || targetId == "Swamp"
+                || targetId == "Cemetery" || targetId == "Fortress" || targetId == "Port"
+                || targetId == "Arena" || targetId == "Mines" || targetId == "CaveEntrance")
+            {
+                return Alpha09WorldRuntime.GetZoneDisplayName(targetId);
+            }
+
+            return targetId;
         }
     }
 }

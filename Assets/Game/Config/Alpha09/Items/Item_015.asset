@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Item_015
   m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11ItemDefinitionAsset
   itemId: alpha-item-015
-  displayName: "Objeto de N\xE1car 15"
-  category: 3
+  displayName: "Seda de Ara\xF1a"
+  category: 4
   rarity: 0
-  maxStack: 3
+  maxStack: 20
   equipmentSlot: -1
   buyPrice: 23
   sellPrice: 10
-  description: "Un recurso preparado para las rutas de Lumbre de N\xE1car."
+  description: "Seda brillante de una ara\xF1a de brasa."

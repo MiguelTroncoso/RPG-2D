@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Item_007
   m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11ItemDefinitionAsset
   itemId: alpha-item-007
-  displayName: "Objeto de N\xE1car 7"
-  category: 1
+  displayName: Botas del Pantano
+  category: 2
   rarity: 2
   maxStack: 3
-  equipmentSlot: 1
+  equipmentSlot: 5
   buyPrice: 15
   sellPrice: 6
-  description: "Un recurso preparado para las rutas de Lumbre de N\xE1car."
+  description: "Protecci\xF3n adaptada a una zona del primer continente."

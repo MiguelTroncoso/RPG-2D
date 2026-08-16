@@ -13,15 +13,15 @@ MonoBehaviour:
   m_Name: Mission_026
   m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11MissionDefinitionAsset
   missionId: alpha-mission-026
-  title: Main route 26
-  description: "Una tarea de la red de caminos de Lumbre de N\xE1car."
+  title: Una luz en el bosque
+  description: Una tarea secundaria que ayuda a una persona concreta del primer continente.
   objectives:
-  - type: 4
-    targetId: npc-alpha-08
+  - type: 3
+    targetId: Port
     requiredAmount: 1
   experienceReward: 46
   goldReward: 36
   rewardItemId: alpha-item-026
   category: Main
   repeatable: 0
-  prerequisiteMissionId: alpha-mission-025
+  prerequisiteMissionId: 

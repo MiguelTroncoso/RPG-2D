@@ -29,10 +29,10 @@ flowchart LR
 
 En H3/H4B/H5/H6 el flujo queda así: dispositivo → `H3PlayerInputReader` → `MovementIntent` → `H3PlayerController` → `Rigidbody2D`/colisiones → Cinemachine. El ataque sigue un flujo separado: botón/teclado → `H4PlayerCombatController` → `IAttacker` → `ITargetable`/`IDamageable` → `IHealth` → feedback. Las habilidades siguen: input → `H4BPlayerAbilityController` → modelos puros de Calor/defensa/área → adaptador de objetivos/feedback. La onda sigue: IA común → `ResonantWaveAttackModel` → telegraph → resolución de daño. La misión sigue: muerte de combate → `H5CombatEventBridge` → `DomainEventBus` → `H5MissionModel` → inventario/equipamiento → HUD. La progresión sigue: evento de derrota/recompensa → `H6ProgressionModel` → XP/nivel → `ExperienceGainedEvent`/`LevelUpEvent` → HUD y `ISaveRepository`. El dominio no conoce Unity ni el dispositivo de entrada.
 
-## Alpha 0.9: contenido escalable offline
+## Alpha 0.9.1: contenido escalable offline
 
 `Alpha09WorldRuntime` compone el estado local de zona, clima, hora,
-checkpoints, mapas desbloqueados y recetas. `CraftingModel` y los modelos
+checkpoints, mapas desbloqueados, recetas fabricadas y nombres de zona. `CraftingModel` y los modelos
 existentes de misión, inventario, loot y oro permanecen en `Game.Domain`; los
 ScriptableObjects de `Game.Client.Config` son datos editables y no autoridad de
 reglas. Los eventos `EscortCompletedEvent`, `ItemDeliveredEvent` y
@@ -45,6 +45,18 @@ controladores reutilizables (`H11NpcController`, `H11EnemyController`,
 composición permite sustituir la fuente local por un servidor autoritativo en
 una fase posterior sin reescribir los modelos de crafting, loot, misión,
 inventario o economía.
+
+Las misiones conservan categoría, repetición y prerrequisito como datos del
+dominio: las 20 principales se encadenan por `prerequisiteMissionId`, mientras
+las secundarias y repetibles no duplican lógica de aceptación. Los diálogos de
+NPC se serializan como saludo, misión activa y entrega; `H11NpcController`
+selecciona el texto según el snapshot de `MissionLogModel`. La variedad de
+enemigos se expresa mediante estadísticas, patrón de patrulla, habilidad,
+defensa y zona en sus ScriptableObjects, reutilizando el controlador H11.
+
+La UI de operaciones es secundaria: el mundo conserva solo un botón de acceso
+y el inventario/comercio/uso/equipamiento/crafting se abren en un panel hijo.
+Esto reduce solapamiento visual sin convertir la UI en autoridad de reglas.
 
 ## Capas oficiales de escena
 

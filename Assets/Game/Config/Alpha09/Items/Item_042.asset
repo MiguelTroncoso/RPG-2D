@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Item_042
   m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11ItemDefinitionAsset
   itemId: alpha-item-042
-  displayName: "Objeto de N\xE1car 42"
-  category: 4
+  displayName: "Raci\xF3n de expansi\xF3n 042"
+  category: 5
   rarity: 2
-  maxStack: 20
-  equipmentSlot: -1
+  maxStack: 3
+  equipmentSlot: 0
   buyPrice: 50
   sellPrice: 24
-  description: "Un recurso preparado para las rutas de Lumbre de N\xE1car."
+  description: "Suministro preparado para una expedici\xF3n."

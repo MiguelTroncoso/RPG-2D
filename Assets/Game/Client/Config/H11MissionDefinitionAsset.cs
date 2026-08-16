@@ -42,7 +42,8 @@ namespace Lumbre.Game.Client.Config
             }
 
             return new MissionDefinition(missionId, title, description, models,
-                experienceReward, goldReward, rewardItemId);
+                experienceReward, goldReward, rewardItemId, category, repeatable,
+                prerequisiteMissionId);
         }
     }
 }

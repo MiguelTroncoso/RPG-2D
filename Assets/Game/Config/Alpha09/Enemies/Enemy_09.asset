@@ -13,16 +13,20 @@ MonoBehaviour:
   m_Name: Enemy_09
   m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11EnemyDefinitionAsset
   enemyId: alpha-enemy-09
-  displayName: "Se\xF1or de la Frontera"
-  combatantKind: 13
+  displayName: Guardiana del Pantano
+  combatantKind: 4
   maxHealth: 175
   damage: 25
   movementSpeed: 1.1300001
-  detectionRange: 5.2
+  detectionRange: 5.1
   attackRange: 1.1
   attackCooldown: 1.4200001
-  experience: 55
-  patrolRadius: 4.4500003
-  defense: 0.24499999
-  isBoss: 1
+  experience: 71
+  patrolRadius: 3.1
+  patrolInterval: 2.4199998
+  behaviorProfile: Patrol
+  abilityName: "Ataque b\xE1sico"
+  zoneId: Forest
+  defense: 0.11
+  isBoss: 0
   lootTable: {fileID: 11400000, guid: 86f6f6f8e32e04dd79a965ff2cce947b, type: 2}

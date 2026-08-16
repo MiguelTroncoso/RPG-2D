@@ -1,13 +1,16 @@
 # Lumbre de Nácar — Android y build del vertical slice
 
-## Alpha 0.9
+## Alpha 0.9.1
 
 El builder genera la APK de revisión local con ARM64, OpenGLES3, landscape,
 Development Build, Allow Debugging y Clean Build Cache:
 
 ```text
-Builds/Android/LumbreDeNacar-v0.9.0-Alpha.apk
+Builds/Android/LumbreDeNacar-v0.9.1-Alpha.apk
 ```
+
+Build local de consolidación: 78,479,625 bytes; SHA-256
+`bb9f0148f535d41ea67f63ee8d2ec3a4ff62525df17bf607e284690c85af71b9`.
 
 La APK no se versiona en Git. Esta etapa no ejecuta ADB ni declara estabilidad
 física Android; la instalación y comprobación táctil quedan a cargo del

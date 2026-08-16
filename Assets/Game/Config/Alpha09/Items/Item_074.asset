@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Item_074
   m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11ItemDefinitionAsset
   itemId: alpha-item-074
-  displayName: "Objeto de N\xE1car 74"
-  category: 2
+  displayName: "Suministro de expansi\xF3n 074"
+  category: 3
   rarity: 4
   maxStack: 3
-  equipmentSlot: 4
+  equipmentSlot: -1
   buyPrice: 82
   sellPrice: 40
-  description: "Un recurso preparado para las rutas de Lumbre de N\xE1car."
+  description: "Suministro preparado para una expedici\xF3n."

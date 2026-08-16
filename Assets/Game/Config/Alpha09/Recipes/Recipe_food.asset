@@ -17,5 +17,5 @@ MonoBehaviour:
   outputItemId: wolf-meat
   outputQuantity: 2
   ingredients:
-  - itemId: alpha-item-005
+  - itemId: alpha-item-016
     quantity: 2

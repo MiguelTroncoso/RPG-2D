@@ -2,7 +2,7 @@
 
 Documento de orientación inicial para un MMORPG 2D isométrico, original y orientado primero a Android.
 
-> Estado: v0.9.0 Alpha · Alpha 0.9 implementado técnicamente, pendiente de revisión física del propietario. H0–H10 estables.
+> Estado: v0.9.1 Alpha · Alpha 0.9 consolidado técnicamente, listo para revisión física del propietario. H0–H10 estables.
 
 ## Resumen
 
@@ -58,8 +58,8 @@ La propuesta no intenta ganar por tamaño desde el primer día. El objetivo inic
 
 ## Qué no se implementa todavía
 
-H10 queda cerrado salvo bugs críticos. Alpha 0.9 añade contenido local de demostración: mundo vivo, NPC, misiones múltiples, enemigos, zonas, loot, inventario RPG, equipamiento, crafting, oro, comerciante y checkpoints. Todavía no implementa backend online, networking, multiplayer, mercado entre jugadores ni monetización. La presentación sigue siendo provisional y la revisión física debe comprobar los flujos RPG completos en el dispositivo.
+H10 queda cerrado salvo bugs críticos. Alpha 0.9.1 consolida contenido local de demostración: mundo vivo, NPC, campaña por actos, misiones múltiples, enemigos variados, zonas, loot, inventario RPG, equipamiento, crafting, oro, comerciante y checkpoints. Todavía no implementa backend online, networking, multiplayer, mercado entre jugadores ni monetización. La presentación sigue siendo provisional y la revisión física debe comprobar los flujos RPG completos en el dispositivo.
 
 ## Próximo paso propuesto
 
-El siguiente paso es la revisión técnica de Alpha 0.9 y la validación física de los flujos NPC → misión → combate → loot → inventario → crafting → comerciante → guardado. No se inicia otro hito ni se modifica `main`.
+El siguiente paso es la revisión física de Alpha 0.9.1 y la validación de los flujos NPC → misión → combate → loot → inventario → crafting → comerciante → guardado. No se inicia Alpha 1.0 ni se modifica `main`.

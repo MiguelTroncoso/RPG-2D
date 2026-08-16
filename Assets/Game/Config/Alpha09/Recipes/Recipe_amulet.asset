@@ -17,7 +17,7 @@ MonoBehaviour:
   outputItemId: nara-fragment
   outputQuantity: 1
   ingredients:
-  - itemId: alpha-item-006
+  - itemId: alpha-item-012
     quantity: 2
-  - itemId: blue-crystal
+  - itemId: alpha-item-016
     quantity: 2

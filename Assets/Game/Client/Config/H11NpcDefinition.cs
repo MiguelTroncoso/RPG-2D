@@ -28,6 +28,9 @@ namespace Lumbre.Game.Client.Config
         public string displayName = "NPC";
         public H11NpcRole role;
         [TextArea] public string dialogue = "Saludos, viajero.";
+        [TextArea] public string greetingDialogue = "Saludos, viajero.";
+        [TextArea] public string activeMissionDialogue = "Sigue con tu encargo; el camino aún no termina.";
+        [TextArea] public string completedMissionDialogue = "Has cumplido. La frontera recuerda tu ayuda.";
         public Sprite icon;
         public string iconGlyph = "•";
         public string[] missionIds;

@@ -1,6 +1,7 @@
 using Lumbre.Game.Client.Config;
 using Lumbre.Game.Client.World;
 using Lumbre.Game.Domain.Constants;
+using Lumbre.Game.Domain.Combat;
 using UnityEngine;
 
 namespace Lumbre.Game.Client.Combat
@@ -25,6 +26,8 @@ namespace Lumbre.Game.Client.Combat
 
         private Rigidbody2D _body;
         private Vector2 _spawnPosition;
+        private Vector2 _patrolTarget;
+        private float _nextPatrolTime;
         private float _lastAttackTime = float.NegativeInfinity;
 
         public H11EnemyAiState State { get; private set; } = H11EnemyAiState.Idle;
@@ -36,6 +39,8 @@ namespace Lumbre.Game.Client.Combat
             transform.position = position;
             _spawnPosition = position;
             _lastAttackTime = float.NegativeInfinity;
+            _patrolTarget = position;
+            _nextPatrolTime = Time.time;
             health?.RestoreToFull();
             GetComponent<H4CombatFeedback>()?.ResetForRespawn();
             GetComponent<H11EnemyEventBridge>()?.ResetForRespawn();
@@ -49,6 +54,10 @@ namespace Lumbre.Game.Client.Combat
             target = player;
             health = combatHealth;
             attacker = basicAttacker;
+            if (health != null && definition != null)
+            {
+                health.DamageModifier = new EnemyDefenseModifier(definition.defense);
+            }
         }
 
         private void Awake()
@@ -58,7 +67,13 @@ namespace Lumbre.Game.Client.Combat
             attacker ??= GetComponent<H4BasicAttacker>();
             target ??= GameObject.FindWithTag("Player")?.transform;
             _spawnPosition = transform.position;
+            _patrolTarget = _spawnPosition;
+            _nextPatrolTime = Time.time;
             State = H11EnemyAiState.Idle;
+            if (health != null && definition != null)
+            {
+                health.DamageModifier = new EnemyDefenseModifier(definition.defense);
+            }
             if (health != null)
             {
                 health.Died += HandleDeath;
@@ -102,6 +117,7 @@ namespace Lumbre.Game.Client.Combat
             else
             {
                 State = H11EnemyAiState.Idle;
+                SelectPatrolTargetIfNeeded(distance);
             }
         }
 
@@ -120,6 +136,12 @@ namespace Lumbre.Game.Client.Combat
             else if (State == H11EnemyAiState.Return)
             {
                 destination = _spawnPosition;
+            }
+            else if (State == H11EnemyAiState.Idle
+                && definition != null
+                && !string.Equals(definition.behaviorProfile, "Sentinel", System.StringComparison.Ordinal))
+            {
+                destination = _patrolTarget;
             }
             else
             {
@@ -159,6 +181,40 @@ namespace Lumbre.Game.Client.Combat
             if (_body != null)
             {
                 _body.linearVelocity = Vector2.zero;
+            }
+        }
+
+        private void SelectPatrolTargetIfNeeded(float distanceToTarget)
+        {
+            if (definition == null || Time.time < _nextPatrolTime
+                || distanceToTarget <= definition.detectionRange)
+            {
+                return;
+            }
+
+            var radius = Mathf.Max(0.2f, definition.patrolRadius);
+            _patrolTarget = _spawnPosition + Random.insideUnitCircle * radius;
+            _nextPatrolTime = Time.time + Mathf.Max(0.5f, definition.patrolInterval);
+        }
+
+        private sealed class EnemyDefenseModifier : IDamageModifier
+        {
+            private readonly float _multiplier;
+
+            public EnemyDefenseModifier(float defense)
+            {
+                _multiplier = 1f - Mathf.Clamp(defense, 0f, 0.85f);
+            }
+
+            public CombatDamage Modify(CombatDamage damage)
+            {
+                if (damage.Amount <= 0)
+                {
+                    return damage;
+                }
+
+                var reduced = Mathf.Max(1, Mathf.RoundToInt(damage.Amount * _multiplier));
+                return new CombatDamage(reduced, damage.SourceId);
             }
         }
 

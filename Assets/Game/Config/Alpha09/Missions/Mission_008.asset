@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: Mission_008
   m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11MissionDefinitionAsset
   missionId: alpha-mission-008
-  title: Main route 8
-  description: "Una tarea de la red de caminos de Lumbre de N\xE1car."
+  title: "Acto V \u2014 La muralla umbr\xEDa"
+  description: "La campa\xF1a avanza hacia el coraz\xF3n de la corrupci\xF3n de N\xE1car."
   objectives:
-  - type: 0
-    targetId: npc-alpha-08
-    requiredAmount: 2
+  - type: 6
+    targetId: Boss
+    requiredAmount: 1
   experienceReward: 28
   goldReward: 18
   rewardItemId: alpha-item-008

@@ -13,15 +13,15 @@ MonoBehaviour:
   m_Name: Mission_036
   m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11MissionDefinitionAsset
   missionId: alpha-mission-036
-  title: Main route 36
-  description: "Una tarea de la red de caminos de Lumbre de N\xE1car."
+  title: "El vig\xEDa de la arena"
+  description: Una tarea secundaria que ayuda a una persona concreta del primer continente.
   objectives:
-  - type: 0
-    targetId: npc-alpha-09
-    requiredAmount: 2
+  - type: 3
+    targetId: DeepForest
+    requiredAmount: 1
   experienceReward: 56
   goldReward: 46
   rewardItemId: alpha-item-036
   category: Main
   repeatable: 0
-  prerequisiteMissionId: alpha-mission-035
+  prerequisiteMissionId: 

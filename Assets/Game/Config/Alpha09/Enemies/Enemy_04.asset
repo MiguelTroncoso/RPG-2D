@@ -18,11 +18,15 @@ MonoBehaviour:
   maxHealth: 100
   damage: 15
   movementSpeed: 1.33
-  detectionRange: 4.45
-  attackRange: 1.1
+  detectionRange: 4.1
+  attackRange: 1.5500001
   attackCooldown: 1.22
-  experience: 30
+  experience: 36
   patrolRadius: 3.7
+  patrolInterval: 2.7399998
+  behaviorProfile: Patrol
+  abilityName: "Ataque b\xE1sico"
+  zoneId: Cemetery
   defense: 0.17
   isBoss: 0
   lootTable: {fileID: 11400000, guid: 11954429230fe4b32a3bd6c9c859cb54, type: 2}

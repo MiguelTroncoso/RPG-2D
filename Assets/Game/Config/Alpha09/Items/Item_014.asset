@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Item_014
   m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11ItemDefinitionAsset
   itemId: alpha-item-014
-  displayName: "Objeto de N\xE1car 14"
-  category: 2
+  displayName: Colmillo de Lobo
+  category: 4
   rarity: 4
-  maxStack: 3
-  equipmentSlot: 4
+  maxStack: 20
+  equipmentSlot: -1
   buyPrice: 22
   sellPrice: 10
-  description: "Un recurso preparado para las rutas de Lumbre de N\xE1car."
+  description: Colmillo afilado de un lobo del bosque inicial.

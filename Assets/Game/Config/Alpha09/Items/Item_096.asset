@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Item_096
   m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11ItemDefinitionAsset
   itemId: alpha-item-096
-  displayName: "Objeto de N\xE1car 96"
-  category: 4
+  displayName: "Suministro de expansi\xF3n 096"
+  category: 3
   rarity: 1
-  maxStack: 20
+  maxStack: 3
   equipmentSlot: -1
   buyPrice: 104
   sellPrice: 51
-  description: "Un recurso preparado para las rutas de Lumbre de N\xE1car."
+  description: "Suministro preparado para una expedici\xF3n."

@@ -13,12 +13,15 @@ MonoBehaviour:
   m_Name: Mission_020
   m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11MissionDefinitionAsset
   missionId: alpha-mission-020
-  title: Main route 20
-  description: "Una tarea de la red de caminos de Lumbre de N\xE1car."
+  title: "Lumbre de N\xE1car"
+  description: "La campa\xF1a avanza hacia el coraz\xF3n de la corrupci\xF3n de N\xE1car."
   objectives:
-  - type: 5
-    targetId: alpha-item-020
-    requiredAmount: 2
+  - type: 6
+    targetId: Boss
+    requiredAmount: 1
+  - type: 3
+    targetId: FirstContinent
+    requiredAmount: 1
   experienceReward: 40
   goldReward: 30
   rewardItemId: alpha-item-020

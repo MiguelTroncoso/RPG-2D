@@ -13,15 +13,15 @@ MonoBehaviour:
   m_Name: Mission_040
   m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11MissionDefinitionAsset
   missionId: alpha-mission-040
-  title: Main route 40
-  description: "Una tarea de la red de caminos de Lumbre de N\xE1car."
+  title: El fuego de regreso
+  description: Una tarea secundaria que ayuda a una persona concreta del primer continente.
   objectives:
-  - type: 4
-    targetId: npc-alpha-04
-    requiredAmount: 2
+  - type: 3
+    targetId: Port
+    requiredAmount: 1
   experienceReward: 60
   goldReward: 50
   rewardItemId: alpha-item-040
   category: Main
   repeatable: 0
-  prerequisiteMissionId: alpha-mission-039
+  prerequisiteMissionId: 

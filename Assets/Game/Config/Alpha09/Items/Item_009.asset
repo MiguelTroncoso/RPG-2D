@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Item_009
   m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11ItemDefinitionAsset
   itemId: alpha-item-009
-  displayName: "Objeto de N\xE1car 9"
-  category: 4
+  displayName: Anillo del Viento
+  category: 2
   rarity: 4
-  maxStack: 20
-  equipmentSlot: -1
+  maxStack: 3
+  equipmentSlot: 8
   buyPrice: 17
   sellPrice: 7
-  description: "Un recurso preparado para las rutas de Lumbre de N\xE1car."
+  description: "Protecci\xF3n adaptada a una zona del primer continente."

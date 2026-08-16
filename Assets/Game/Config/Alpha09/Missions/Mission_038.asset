@@ -13,15 +13,15 @@ MonoBehaviour:
   m_Name: Mission_038
   m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11MissionDefinitionAsset
   missionId: alpha-mission-038
-  title: Main route 38
-  description: "Una tarea de la red de caminos de Lumbre de N\xE1car."
+  title: Agua para las minas
+  description: Una tarea secundaria que ayuda a una persona concreta del primer continente.
   objectives:
-  - type: 2
-    targetId: alpha-item-038
+  - type: 3
+    targetId: Swamp
     requiredAmount: 1
   experienceReward: 58
   goldReward: 48
   rewardItemId: alpha-item-038
   category: Main
   repeatable: 0
-  prerequisiteMissionId: alpha-mission-037
+  prerequisiteMissionId: 

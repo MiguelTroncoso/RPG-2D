@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: Mission_016
   m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11MissionDefinitionAsset
   missionId: alpha-mission-016
-  title: Main route 16
-  description: "Una tarea de la red de caminos de Lumbre de N\xE1car."
+  title: El precio del silencio
+  description: "La campa\xF1a avanza hacia el coraz\xF3n de la corrupci\xF3n de N\xE1car."
   objectives:
-  - type: 1
-    targetId: DarkKnight
-    requiredAmount: 2
+  - type: 4
+    targetId: npc-alpha-06
+    requiredAmount: 1
   experienceReward: 36
   goldReward: 26
   rewardItemId: alpha-item-016

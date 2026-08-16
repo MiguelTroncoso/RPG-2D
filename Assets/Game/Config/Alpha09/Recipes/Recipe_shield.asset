@@ -17,7 +17,7 @@ MonoBehaviour:
   outputItemId: wooden-shield
   outputQuantity: 1
   ingredients:
-  - itemId: alpha-item-004
+  - itemId: alpha-item-014
     quantity: 2
-  - itemId: wolf-meat
+  - itemId: alpha-item-015
     quantity: 1

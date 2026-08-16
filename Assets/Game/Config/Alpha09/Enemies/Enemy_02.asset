@@ -18,11 +18,15 @@ MonoBehaviour:
   maxHealth: 70
   damage: 11
   movementSpeed: 1.4100001
-  detectionRange: 4.15
-  attackRange: 1.1
+  detectionRange: 3.7
+  attackRange: 1.25
   attackCooldown: 1.14
-  experience: 20
+  experience: 22
   patrolRadius: 3.4
+  patrolInterval: 2.58
+  behaviorProfile: Charger
+  abilityName: "Ataque b\xE1sico"
+  zoneId: CaveEntrance
   defense: 0.14
   isBoss: 0
   lootTable: {fileID: 11400000, guid: 411e745e2f4634d92b74260ed64c36b6, type: 2}

@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Item_017
   m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11ItemDefinitionAsset
   itemId: alpha-item-017
-  displayName: "Objeto de N\xE1car 17"
-  category: 1
+  displayName: "Poci\xF3n menor"
+  category: 3
   rarity: 2
   maxStack: 3
-  equipmentSlot: 1
+  equipmentSlot: -1
   buyPrice: 25
   sellPrice: 11
-  description: "Un recurso preparado para las rutas de Lumbre de N\xE1car."
+  description: "Recupera una peque\xF1a cantidad de vida."

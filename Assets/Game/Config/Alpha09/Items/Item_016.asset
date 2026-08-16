@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Item_016
   m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11ItemDefinitionAsset
   itemId: alpha-item-016
-  displayName: "Objeto de N\xE1car 16"
-  category: 2
+  displayName: Hierba del Pantano
+  category: 4
   rarity: 1
-  maxStack: 3
-  equipmentSlot: 6
+  maxStack: 20
+  equipmentSlot: -1
   buyPrice: 24
   sellPrice: 11
-  description: "Un recurso preparado para las rutas de Lumbre de N\xE1car."
+  description: "Hierba h\xFAmeda usada por los alquimistas del pantano."

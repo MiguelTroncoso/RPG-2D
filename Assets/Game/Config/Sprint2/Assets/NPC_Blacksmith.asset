@@ -16,7 +16,13 @@ MonoBehaviour:
   displayName: Bruno Martillorojo
   role: 1
   dialogue: Puedo convertir materiales en equipo.
+  greetingDialogue: 'Bruno: El metal recuerda cada golpe bien dado.'
+  activeMissionDialogue: "Bruno: A\xFAn necesito esos materiales para terminar el
+    encargo."
+  completedMissionDialogue: "Bruno: El trabajo est\xE1 hecho. Que este equipo resista
+    tu pr\xF3xima batalla."
   icon: {fileID: 21300000, guid: 0f68580ef85d6420b8a81c8f89050a3f, type: 3}
   iconGlyph: H
   missionIds:
   - mission-forge
+  - alpha-mission-003

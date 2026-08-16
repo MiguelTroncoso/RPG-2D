@@ -17,7 +17,7 @@ MonoBehaviour:
   outputItemId: minor-potion
   outputQuantity: 1
   ingredients:
-  - itemId: alpha-item-003
+  - itemId: alpha-item-011
     quantity: 2
   - itemId: blue-crystal
     quantity: 1

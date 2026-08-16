@@ -13,15 +13,15 @@ MonoBehaviour:
   m_Name: Mission_057
   m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11MissionDefinitionAsset
   missionId: alpha-mission-057
-  title: Side route 57
-  description: "Una tarea de la red de caminos de Lumbre de N\xE1car."
+  title: "Encargo de expansi\xF3n 057"
+  description: "Contenido reservado para ampliar la campa\xF1a de Lumbre de N\xE1car."
   objectives:
-  - type: 0
-    targetId: npc-alpha-03
+  - type: 3
+    targetId: FirstContinent
     requiredAmount: 1
   experienceReward: 77
   goldReward: 67
   rewardItemId: alpha-item-057
   category: Side
   repeatable: 0
-  prerequisiteMissionId: alpha-mission-056
+  prerequisiteMissionId: 

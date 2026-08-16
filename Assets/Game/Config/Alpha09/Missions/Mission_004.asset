@@ -13,12 +13,18 @@ MonoBehaviour:
   m_Name: Mission_004
   m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11MissionDefinitionAsset
   missionId: alpha-mission-004
-  title: Main route 4
-  description: "Una tarea de la red de caminos de Lumbre de N\xE1car."
+  title: "Acto III \u2014 Bajo la piedra"
+  description: "La entrada de la cueva oculta una veta que no deber\xEDa estar all\xED."
   objectives:
   - type: 3
-    targetId: Caves
-    requiredAmount: 2
+    targetId: CaveEntrance
+    requiredAmount: 1
+  - type: 1
+    targetId: Golem
+    requiredAmount: 1
+  - type: 2
+    targetId: alpha-item-013
+    requiredAmount: 1
   experienceReward: 24
   goldReward: 14
   rewardItemId: alpha-item-004

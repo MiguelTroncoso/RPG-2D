@@ -439,6 +439,11 @@ namespace Lumbre.Game.Editor
 
             RemoveDuplicateUi(canvas.transform, "H11_RpgHud");
             var root = FindOrCreateUi("H11_RpgHud", canvas.transform);
+            RemoveLegacyHudChild(root.transform, "InventoryPanel");
+            RemoveLegacyHudChild(root.transform, "InventoryButton");
+            RemoveLegacyHudChild(root.transform, "BuyButton");
+            RemoveLegacyHudChild(root.transform, "SellButton");
+            RemoveLegacyHudChild(root.transform, "EquipButton");
             var gold = CreateText(root.transform, "Gold", "Oro  25", 22, new Vector2(24f, -24f),
                 new Vector2(240f, 44f), TextAnchor.MiddleLeft, new Color(1f, 0.86f, 0.25f, 1f));
             var missionPanel = CreatePanel(root.transform, "MissionPanel", new Vector2(24f, -82f),
@@ -454,22 +459,33 @@ namespace Lumbre.Game.Editor
 
             var status = CreateText(root.transform, "H11_Status", "", 16, new Vector2(0f, 125f),
                 new Vector2(700f, 42f), TextAnchor.MiddleCenter, Color.white);
-            var inventoryPanel = CreatePanel(root.transform, "InventoryPanel", new Vector2(24f, -250f),
-                new Vector2(440f, 300f), new Color(0.02f, 0.06f, 0.1f, 0.95f));
+            var operationsPanel = CreatePanel(root.transform, "OperationsPanel", new Vector2(24f, -250f),
+                new Vector2(540f, 310f), new Color(0.02f, 0.06f, 0.1f, 0.96f));
+            operationsPanel.SetActive(false);
+            var inventoryPanel = CreatePanel(operationsPanel.transform, "InventoryPanel", new Vector2(12f, -12f),
+                new Vector2(516f, 220f), new Color(0.02f, 0.06f, 0.1f, 0.95f));
             var inventory = CreateText(inventoryPanel.transform, "Inventory", "INVENTARIO", 16,
-                new Vector2(14f, -12f), new Vector2(410f, 270f), TextAnchor.UpperLeft, Color.white);
+                new Vector2(14f, -12f), new Vector2(488f, 195f), TextAnchor.UpperLeft, Color.white);
             inventoryPanel.SetActive(false);
 
-            var inventoryButton = CreateButton(root.transform, "InventoryButton", "INVENTARIO",
-                new Vector2(24f, 132f), new Vector2(150f, 48f), new Color(0.12f, 0.32f, 0.52f, 0.95f));
-            var buyButton = CreateButton(root.transform, "BuyButton", "COMPRAR",
-                new Vector2(184f, 132f), new Vector2(130f, 48f), new Color(0.16f, 0.45f, 0.25f, 0.95f));
-            var sellButton = CreateButton(root.transform, "SellButton", "VENDER",
-                new Vector2(324f, 132f), new Vector2(130f, 48f), new Color(0.45f, 0.3f, 0.16f, 0.95f));
-            var equipButton = CreateButton(root.transform, "EquipButton", "EQUIPAR",
-                new Vector2(464f, 132f), new Vector2(130f, 48f), new Color(0.42f, 0.22f, 0.5f, 0.95f));
+            var menuButton = CreateButton(root.transform, "OperationsButton", "MENÚ",
+                new Vector2(24f, 132f), new Vector2(128f, 44f), new Color(0.12f, 0.32f, 0.52f, 0.95f));
+            var inventoryButton = CreateButton(operationsPanel.transform, "InventoryButton", "INVENTARIO",
+                new Vector2(12f, 12f), new Vector2(132f, 42f), new Color(0.12f, 0.32f, 0.52f, 0.95f));
+            var buyButton = CreateButton(operationsPanel.transform, "BuyButton", "COMPRAR",
+                new Vector2(152f, 12f), new Vector2(112f, 42f), new Color(0.16f, 0.45f, 0.25f, 0.95f));
+            var sellButton = CreateButton(operationsPanel.transform, "SellButton", "VENDER",
+                new Vector2(274f, 12f), new Vector2(112f, 42f), new Color(0.45f, 0.3f, 0.16f, 0.95f));
+            var equipButton = CreateButton(operationsPanel.transform, "EquipButton", "EQUIPAR",
+                new Vector2(396f, 12f), new Vector2(118f, 42f), new Color(0.24f, 0.28f, 0.5f, 0.95f));
+            var consumeButton = CreateButton(operationsPanel.transform, "ConsumeButton", "USAR",
+                new Vector2(12f, 62f), new Vector2(132f, 42f), new Color(0.2f, 0.48f, 0.32f, 0.95f));
+            var craftButton = CreateButton(operationsPanel.transform, "CraftButton", "CRAFT",
+                new Vector2(152f, 62f), new Vector2(112f, 42f), new Color(0.45f, 0.26f, 0.12f, 0.95f));
             var hud = GetOrAdd<H11RpgHud>(root);
-            hud.Configure(world, interaction, gold, missions, inventory, status, inventoryPanel);
+            hud.Configure(world, interaction, gold, missions, inventory, status, inventoryPanel, operationsPanel);
+            menuButton.onClick.RemoveAllListeners();
+            menuButton.onClick.AddListener(hud.ToggleOperations);
             inventoryButton.onClick.RemoveAllListeners();
             inventoryButton.onClick.AddListener(hud.ToggleInventory);
             buyButton.onClick.RemoveAllListeners();
@@ -478,6 +494,10 @@ namespace Lumbre.Game.Editor
             sellButton.onClick.AddListener(hud.TrySellNearby);
             equipButton.onClick.RemoveAllListeners();
             equipButton.onClick.AddListener(hud.TryEquipFirstAvailable);
+            consumeButton.onClick.RemoveAllListeners();
+            consumeButton.onClick.AddListener(hud.TryConsumeFirstAvailable);
+            craftButton.onClick.RemoveAllListeners();
+            craftButton.onClick.AddListener(hud.TryCraftFirstRecipe);
         }
 
         private static H11NpcDefinition CreateNpc(string fileName, string id, string displayName,
@@ -710,6 +730,15 @@ namespace Lumbre.Game.Editor
                 }
 
                 UnityEngine.Object.DestroyImmediate(match.gameObject);
+            }
+        }
+
+        private static void RemoveLegacyHudChild(Transform parent, string name)
+        {
+            var child = parent.Find(name);
+            if (child != null)
+            {
+                UnityEngine.Object.DestroyImmediate(child.gameObject);
             }
         }
 

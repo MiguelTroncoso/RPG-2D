@@ -13,15 +13,15 @@ MonoBehaviour:
   m_Name: Mission_037
   m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11MissionDefinitionAsset
   missionId: alpha-mission-037
-  title: Main route 37
-  description: "Una tarea de la red de caminos de Lumbre de N\xE1car."
+  title: "El recado del capit\xE1n"
+  description: Una tarea secundaria que ayuda a una persona concreta del primer continente.
   objectives:
-  - type: 1
-    targetId: Spider
+  - type: 3
+    targetId: Mines
     requiredAmount: 1
   experienceReward: 57
   goldReward: 47
   rewardItemId: alpha-item-037
   category: Main
   repeatable: 0
-  prerequisiteMissionId: alpha-mission-036
+  prerequisiteMissionId: 

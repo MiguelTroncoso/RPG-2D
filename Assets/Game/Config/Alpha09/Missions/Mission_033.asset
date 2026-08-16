@@ -13,15 +13,15 @@ MonoBehaviour:
   m_Name: Mission_033
   m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11MissionDefinitionAsset
   missionId: alpha-mission-033
-  title: Main route 33
-  description: "Una tarea de la red de caminos de Lumbre de N\xE1car."
+  title: Cristales del barranco
+  description: Una tarea secundaria que ayuda a una persona concreta del primer continente.
   objectives:
-  - type: 4
-    targetId: npc-alpha-06
+  - type: 3
+    targetId: Port
     requiredAmount: 1
   experienceReward: 53
   goldReward: 43
   rewardItemId: alpha-item-033
   category: Main
   repeatable: 0
-  prerequisiteMissionId: alpha-mission-032
+  prerequisiteMissionId: 

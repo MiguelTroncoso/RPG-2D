@@ -17,6 +17,10 @@ namespace Lumbre.Game.Client.Config
         public float attackCooldown = 1.2f;
         public int experience = 10;
         public float patrolRadius = 2.5f;
+        public float patrolInterval = 2.5f;
+        public string behaviorProfile = "Patrol";
+        public string abilityName = "Golpe básico";
+        public string zoneId = "Forest";
         [Range(0f, 1f)] public float defense = 0.05f;
         public bool isBoss;
         public H11LootTableAsset lootTable;

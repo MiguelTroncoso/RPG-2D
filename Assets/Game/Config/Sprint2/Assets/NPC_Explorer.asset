@@ -16,8 +16,13 @@ MonoBehaviour:
   displayName: Sira Cartalumbre
   role: 5
   dialogue: He marcado nuevos caminos.
+  greetingDialogue: 'Sira: Mis mapas cambian cuando cae la noche.'
+  activeMissionDialogue: 'Sira: Marca cada sendero que cruces y comparte lo que encuentres.'
+  completedMissionDialogue: "Buen trabajo. La frontera est\xE1 un poco m\xE1s segura
+    gracias a ti."
   icon: {fileID: 21300000, guid: 0f68580ef85d6420b8a81c8f89050a3f, type: 3}
   iconGlyph: E
   missionIds:
-  - mission-frontier
+  - alpha-mission-002
   - mission-mines
+  - alpha-mission-006

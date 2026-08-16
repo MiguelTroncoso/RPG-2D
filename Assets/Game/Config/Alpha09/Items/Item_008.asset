@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Item_008
   m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11ItemDefinitionAsset
   itemId: alpha-item-008
-  displayName: "Objeto de N\xE1car 8"
+  displayName: Guantes de Brasa
   category: 2
   rarity: 3
   maxStack: 3
-  equipmentSlot: 8
+  equipmentSlot: 7
   buyPrice: 16
   sellPrice: 7
-  description: "Un recurso preparado para las rutas de Lumbre de N\xE1car."
+  description: "Protecci\xF3n adaptada a una zona del primer continente."

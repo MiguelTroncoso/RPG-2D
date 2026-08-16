@@ -1,6 +1,6 @@
-# Lumbre de Nácar — Alpha 0.9
+# Lumbre de Nácar — Alpha 0.9.1
 
-Alpha 0.9 convierte Sprint 2 en un pequeño ciclo RPG offline, manteniendo la
+Alpha 0.9.1 consolida Sprint 2 en un pequeño ciclo RPG offline, manteniendo la
 frontera de dominio y aplicación preparada para una futura sesión autoritativa.
 
 ## Incluido
@@ -9,12 +9,15 @@ frontera de dominio y aplicación preparada para una futura sesión autoritativa
 - 100 misiones configurables de tipo principal, secundaria y repetible, con
   objetivos de hablar, derrotar, recoger, visitar, escoltar, entregar y vencer
   jefes.
-- 14 enemigos escalables, loot configurable, respawn y 14 zonas jugables con
-  clima, día/noche, mapas desbloqueados y 6 checkpoints.
+- 20 enemigos escalables (incluidos 4 mini jefes y 6 jefes), loot configurable,
+  respawn y 19 zonas jugables con clima, día/noche, mapas desbloqueados y 6
+  checkpoints.
 - 100 objetos, rarezas, stacks, slots de equipamiento ampliados, 6 recetas,
   oro, comerciante, recompensas y persistencia local schema v3.
-- HUD provisional de estado del mundo y fabricación, sin reemplazar el HUD de
-  combate y presentación H3–H10.
+- HUD provisional de estado del mundo y fabricación, con operaciones secundarias
+  para inventario, uso, comercio, equipamiento y crafting sin cubrir el mundo.
+- Campaña local de cinco actos: 20 misiones principales encadenadas, 20
+  secundarias y 10 repetibles con diálogos de saludo, misión activa y entrega.
 
 ## Arquitectura
 
@@ -37,11 +40,15 @@ La validación local usa Unity 6000.3.20f1, ARM64, OpenGLES3, landscape,
 Development Build, Allow Debugging y Clean Build Cache. La APK queda en:
 
 ```text
-Builds/Android/LumbreDeNacar-v0.9.0-Alpha.apk
+Builds/Android/LumbreDeNacar-v0.9.1-Alpha.apk
 ```
 
+Último build local: 78,479,625 bytes; SHA-256
+`bb9f0148f535d41ea67f63ee8d2ec3a4ff62525df17bf607e284690c85af71b`.
+
 Esta entrega no declara validación física Android. ADB, logcat, touch injection
-y Profiler quedan para la revisión manual del propietario.
+y Profiler quedan para la revisión manual del propietario; el APK solo queda
+listo para esa prueba.
 
 ## Fuera de alcance
 

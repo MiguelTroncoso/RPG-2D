@@ -13,15 +13,15 @@ MonoBehaviour:
   m_Name: Mission_030
   m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11MissionDefinitionAsset
   missionId: alpha-mission-030
-  title: Main route 30
-  description: "Una tarea de la red de caminos de Lumbre de N\xE1car."
+  title: Pan de camino
+  description: Una tarea secundaria que ayuda a una persona concreta del primer continente.
   objectives:
-  - type: 1
-    targetId: Spirit
+  - type: 3
+    targetId: Mines
     requiredAmount: 1
   experienceReward: 50
   goldReward: 40
   rewardItemId: alpha-item-030
   category: Main
   repeatable: 0
-  prerequisiteMissionId: alpha-mission-029
+  prerequisiteMissionId: 

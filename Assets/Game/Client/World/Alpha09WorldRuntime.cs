@@ -22,12 +22,15 @@ namespace Lumbre.Game.Client.World
             new Dictionary<string, CraftRecipeDefinition>(StringComparer.Ordinal);
         private readonly HashSet<string> _unlockedMaps =
             new HashSet<string>(StringComparer.Ordinal);
+        private readonly HashSet<string> _craftedRecipeIds =
+            new HashSet<string>(StringComparer.Ordinal);
         private CraftingModel _crafting;
         private float _elapsed;
 
         public event Action StateChanged;
         public H11WorldRuntime WorldRuntime => worldRuntime;
         public string CurrentZoneId { get; private set; }
+        public string CurrentZoneDisplayName => GetZoneDisplayName(CurrentZoneId);
         public string CurrentClimate { get; private set; }
         public string CurrentCheckpointId { get; private set; }
         public bool IsNight => TimeOfDayNormalized >= 0.72f || TimeOfDayNormalized < 0.2f;
@@ -36,7 +39,30 @@ namespace Lumbre.Game.Client.World
             : Mathf.Repeat(_elapsed / dayLengthSeconds, 1f);
         public string TimeOfDayLabel => IsNight ? "Noche" : "Día";
         public IReadOnlyCollection<string> UnlockedMaps => _unlockedMaps;
+        public IReadOnlyCollection<string> CraftedRecipeIds => _craftedRecipeIds;
         public IReadOnlyDictionary<string, CraftRecipeDefinition> Recipes => _recipes;
+
+        public static string GetZoneDisplayName(string zoneId)
+        {
+            switch (zoneId ?? string.Empty)
+            {
+                case "Bastion": return "Bastión";
+                case "Forest": return "Bosque Inicial";
+                case "DeepForest": return "Bosque Profundo";
+                case "Swamp": return "Pantano";
+                case "Mines": return "Minas";
+                case "CaveEntrance": return "Entrada de Cueva";
+                case "Caves": return "Cuevas";
+                case "Cemetery": return "Cementerio";
+                case "Fortress": return "Fortaleza";
+                case "MainCity": return "Ciudad Principal";
+                case "Port": return "Puerto";
+                case "Arena": return "Arena";
+                case "Road": return "Camino";
+                case "FirstContinent": return "Primer Continente";
+                default: return string.IsNullOrWhiteSpace(zoneId) ? "Bastión" : zoneId;
+            }
+        }
 
         private void Awake()
         {
@@ -145,6 +171,7 @@ namespace Lumbre.Game.Client.World
             var result = _crafting.TryCraft(worldRuntime.Inventory, recipe, CreateItem);
             if (result.Succeeded)
             {
+                _craftedRecipeIds.Add(recipe.Id);
                 worldRuntime.Publish(new CraftCompletedEvent(recipe.Id, recipe.OutputItemId,
                     recipe.OutputQuantity));
                 StateChanged?.Invoke();
@@ -167,7 +194,8 @@ namespace Lumbre.Game.Client.World
                 CurrentClimate = CurrentClimate,
                 CurrentCheckpointId = CurrentCheckpointId,
                 TimeOfDay = TimeOfDayNormalized,
-                UnlockedMaps = new List<string>(_unlockedMaps)
+                UnlockedMaps = new List<string>(_unlockedMaps),
+                CraftedRecipeIds = new List<string>(_craftedRecipeIds)
             };
         }
 
@@ -187,6 +215,7 @@ namespace Lumbre.Game.Client.World
                 : saved.CurrentCheckpointId;
             _elapsed = Mathf.Clamp01(saved.TimeOfDay) * Mathf.Max(30f, dayLengthSeconds);
             _unlockedMaps.Clear();
+            _craftedRecipeIds.Clear();
             if (saved.UnlockedMaps != null)
             {
                 foreach (var map in saved.UnlockedMaps)
@@ -199,6 +228,16 @@ namespace Lumbre.Game.Client.World
             }
 
             _unlockedMaps.Add(CurrentZoneId);
+            if (saved.CraftedRecipeIds != null)
+            {
+                foreach (var recipeId in saved.CraftedRecipeIds)
+                {
+                    if (!string.IsNullOrWhiteSpace(recipeId))
+                    {
+                        _craftedRecipeIds.Add(recipeId);
+                    }
+                }
+            }
             StateChanged?.Invoke();
         }
 

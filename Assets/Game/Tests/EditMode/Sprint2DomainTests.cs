@@ -44,6 +44,42 @@ namespace Lumbre.Game.Tests.EditMode
         }
 
         [Test]
+        public void MissionLogEnforcesPrerequisitesAndAllowsRepeatableMissions()
+        {
+            var bus = new DomainEventBus();
+            var definitions = new[]
+            {
+                new MissionDefinition("main-01", "Primer rastro", "", new[]
+                {
+                    new MissionObjectiveDefinition(MissionObjectiveType.TalkToNpc, "nara")
+                }, 10, 5, category: "Main"),
+                new MissionDefinition("main-02", "Camino abierto", "", new[]
+                {
+                    new MissionObjectiveDefinition(MissionObjectiveType.VisitZone, "Bosque")
+                }, 10, 5, category: "Main", prerequisiteMissionId: "main-01"),
+                new MissionDefinition("daily-01", "Guardia del camino", "", new[]
+                {
+                    new MissionObjectiveDefinition(MissionObjectiveType.DefeatEnemy, "Lobo")
+                }, 10, 5, category: "Repeatable", repeatable: true)
+            };
+
+            using (var log = new MissionLogModel(bus, definitions))
+            {
+                Assert.IsFalse(log.TryAccept("main-02").Succeeded);
+                Assert.IsTrue(log.TryAccept("main-01").Succeeded);
+                bus.Publish(new NpcInteractionEvent("nara", "intro"));
+                Assert.AreEqual(MissionLogState.ReadyToTurnIn, log.GetState("main-01"));
+                Assert.IsTrue(log.TryTurnIn("main-01").Succeeded);
+                Assert.IsTrue(log.TryAccept("main-02").Succeeded);
+
+                Assert.IsTrue(log.TryAccept("daily-01").Succeeded);
+                bus.Publish(new CombatantDefeatedEvent(CombatantKind.Lobo, "lobo-repeatable"));
+                Assert.IsTrue(log.TryTurnIn("daily-01").Succeeded);
+                Assert.IsTrue(log.TryAccept("daily-01").Succeeded);
+            }
+        }
+
+        [Test]
         public void InventoryStacksAndSupportsSixEquipmentSlots()
         {
             var inventory = new InventoryModel(4);

@@ -13,12 +13,15 @@ MonoBehaviour:
   m_Name: Mission_019
   m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11MissionDefinitionAsset
   missionId: alpha-mission-019
-  title: Main route 19
-  description: "Una tarea de la red de caminos de Lumbre de N\xE1car."
+  title: La puerta de la fortaleza
+  description: "La campa\xF1a avanza hacia el coraz\xF3n de la corrupci\xF3n de N\xE1car."
   objectives:
-  - type: 4
-    targetId: npc-alpha-01
+  - type: 3
+    targetId: Fortress
     requiredAmount: 1
+  - type: 1
+    targetId: DarkKnight
+    requiredAmount: 2
   experienceReward: 39
   goldReward: 29
   rewardItemId: alpha-item-019

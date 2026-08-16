@@ -13,15 +13,15 @@ MonoBehaviour:
   m_Name: Mission_021
   m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11MissionDefinitionAsset
   missionId: alpha-mission-021
-  title: Main route 21
-  description: "Una tarea de la red de caminos de Lumbre de N\xE1car."
+  title: "Suministros para el basti\xF3n"
+  description: Una tarea secundaria que ayuda a una persona concreta del primer continente.
   objectives:
-  - type: 6
-    targetId: Boss
+  - type: 3
+    targetId: Forest
     requiredAmount: 1
   experienceReward: 41
   goldReward: 31
   rewardItemId: alpha-item-021
   category: Main
   repeatable: 0
-  prerequisiteMissionId: alpha-mission-020
+  prerequisiteMissionId: 

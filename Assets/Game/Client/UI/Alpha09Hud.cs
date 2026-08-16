@@ -70,11 +70,12 @@ namespace Lumbre.Game.Client.UI
                 var checkpoint = string.IsNullOrWhiteSpace(runtime.CurrentCheckpointId)
                     ? "ninguno"
                     : runtime.CurrentCheckpointId;
-                worldText.text = "ZONA  " + runtime.CurrentZoneId
+                worldText.text = "ZONA  " + runtime.CurrentZoneDisplayName
                     + "   " + runtime.TimeOfDayLabel
                     + "\nCLIMA  " + runtime.CurrentClimate
                     + "   CHECKPOINT  " + checkpoint
-                    + "\nMAPAS DESBLOQUEADOS  " + runtime.UnlockedMaps.Count;
+                    + "\nMAPAS  " + runtime.UnlockedMaps.Count
+                    + "   RECETAS HECHAS  " + runtime.CraftedRecipeIds.Count;
             }
 
             if (craftText != null && runtime.Recipes.Count > 0)

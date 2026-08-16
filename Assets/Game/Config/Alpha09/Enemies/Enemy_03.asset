@@ -18,11 +18,15 @@ MonoBehaviour:
   maxHealth: 85
   damage: 13
   movementSpeed: 1.37
-  detectionRange: 4.3
-  attackRange: 1.1
+  detectionRange: 3.9
+  attackRange: 1.4000001
   attackCooldown: 1.1800001
-  experience: 25
+  experience: 29
   patrolRadius: 3.55
+  patrolInterval: 2.6599998
+  behaviorProfile: Caster
+  abilityName: "Onda umbr\xEDa"
+  zoneId: Forest
   defense: 0.155
   isBoss: 0
   lootTable: {fileID: 11400000, guid: 568444d38bc7641ebb67a4e204eb4e18, type: 2}

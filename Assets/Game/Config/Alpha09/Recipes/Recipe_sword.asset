@@ -17,7 +17,7 @@ MonoBehaviour:
   outputItemId: rusty-sword
   outputQuantity: 1
   ingredients:
-  - itemId: alpha-item-002
+  - itemId: alpha-item-012
     quantity: 2
-  - itemId: blue-crystal
-    quantity: 2
+  - itemId: alpha-item-013
+    quantity: 1

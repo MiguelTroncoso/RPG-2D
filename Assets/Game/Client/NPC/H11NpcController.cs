@@ -40,7 +40,8 @@ namespace Lumbre.Game.Client.NPC
             }
 
             worldRuntime.Publish(new NpcInteractionEvent(NpcId, Guid.NewGuid().ToString("N")));
-            LastMessage = definition != null ? definition.dialogue : "Saludos, viajero.";
+            var hadReadyMission = false;
+            var hadActiveMission = false;
             if (definition?.missionIds != null)
             {
                 foreach (var missionId in definition.missionIds)
@@ -48,13 +49,44 @@ namespace Lumbre.Game.Client.NPC
                     if (worldRuntime.MissionLog.TryGet(missionId, out var snapshot)
                         && snapshot.State == MissionLogState.ReadyToTurnIn)
                     {
+                        hadReadyMission = true;
                         worldRuntime.TryTurnInMission(missionId);
+                    }
+                    else if (snapshot != null && snapshot.State == MissionLogState.Active)
+                    {
+                        hadActiveMission = true;
                     }
                     else if (snapshot == null || snapshot.State == MissionLogState.Available)
                     {
-                        worldRuntime.TryAcceptMission(missionId);
+                        if (worldRuntime.TryAcceptMission(missionId))
+                        {
+                            hadActiveMission = true;
+                        }
                     }
                 }
+            }
+
+            if (definition == null)
+            {
+                LastMessage = "Saludos, viajero.";
+            }
+            else if (hadReadyMission)
+            {
+                LastMessage = string.IsNullOrWhiteSpace(definition.completedMissionDialogue)
+                    ? definition.dialogue
+                    : definition.completedMissionDialogue;
+            }
+            else if (hadActiveMission)
+            {
+                LastMessage = string.IsNullOrWhiteSpace(definition.activeMissionDialogue)
+                    ? definition.dialogue
+                    : definition.activeMissionDialogue;
+            }
+            else
+            {
+                LastMessage = string.IsNullOrWhiteSpace(definition.greetingDialogue)
+                    ? definition.dialogue
+                    : definition.greetingDialogue;
             }
 
             return true;

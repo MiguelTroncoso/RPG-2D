@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Mission_005
   m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11MissionDefinitionAsset
   missionId: alpha-mission-005
-  title: Main route 5
-  description: "Una tarea de la red de caminos de Lumbre de N\xE1car."
+  title: "Acto IV \u2014 El Resonante"
+  description: "El Resonante guarda el origen de la amenaza bajo la monta\xF1a."
   objectives:
-  - type: 4
-    targetId: npc-alpha-05
+  - type: 6
+    targetId: MiniBoss
     requiredAmount: 1
   experienceReward: 25
   goldReward: 15

@@ -18,11 +18,15 @@ MonoBehaviour:
   maxHealth: 115
   damage: 17
   movementSpeed: 1.2900001
-  detectionRange: 4.6
+  detectionRange: 4.3
   attackRange: 1.1
   attackCooldown: 1.26
-  experience: 35
+  experience: 43
   patrolRadius: 3.8500001
+  patrolInterval: 2.82
+  behaviorProfile: Patrol
+  abilityName: "Ataque b\xE1sico"
+  zoneId: Swamp
   defense: 0.185
   isBoss: 0
   lootTable: {fileID: 11400000, guid: 4eb38b49db5004871abea1a49f0c412e, type: 2}

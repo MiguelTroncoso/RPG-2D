@@ -13,15 +13,15 @@ MonoBehaviour:
   m_Name: Mission_031
   m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11MissionDefinitionAsset
   missionId: alpha-mission-031
-  title: Main route 31
-  description: "Una tarea de la red de caminos de Lumbre de N\xE1car."
+  title: La deuda del minero
+  description: Una tarea secundaria que ayuda a una persona concreta del primer continente.
   objectives:
-  - type: 2
-    targetId: alpha-item-031
+  - type: 3
+    targetId: Swamp
     requiredAmount: 1
   experienceReward: 51
   goldReward: 41
   rewardItemId: alpha-item-031
   category: Main
   repeatable: 0
-  prerequisiteMissionId: alpha-mission-030
+  prerequisiteMissionId: 

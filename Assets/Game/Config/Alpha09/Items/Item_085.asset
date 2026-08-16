@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Item_085
   m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11ItemDefinitionAsset
   itemId: alpha-item-085
-  displayName: "Objeto de N\xE1car 85"
-  category: 3
+  displayName: "Material de expansi\xF3n 085"
+  category: 4
   rarity: 0
-  maxStack: 3
+  maxStack: 20
   equipmentSlot: -1
   buyPrice: 93
   sellPrice: 45
-  description: "Un recurso preparado para las rutas de Lumbre de N\xE1car."
+  description: "Recurso \xFAtil para fabricar y comerciar."

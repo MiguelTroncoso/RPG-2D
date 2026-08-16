@@ -13,11 +13,18 @@ MonoBehaviour:
   m_Name: Mission_001
   m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11MissionDefinitionAsset
   missionId: alpha-mission-001
-  title: Main route 1
-  description: "Una tarea de la red de caminos de Lumbre de N\xE1car."
+  title: "Acto I \u2014 La luz del Basti\xF3n"
+  description: "Nara te pide reconocer el bosque y demostrar que puedes proteger
+    el Basti\xF3n."
   objectives:
   - type: 0
-    targetId: npc-alpha-01
+    targetId: npc-nara
+    requiredAmount: 1
+  - type: 3
+    targetId: Forest
+    requiredAmount: 1
+  - type: 1
+    targetId: Lobo
     requiredAmount: 1
   experienceReward: 21
   goldReward: 11

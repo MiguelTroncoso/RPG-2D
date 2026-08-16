@@ -14,7 +14,8 @@ namespace Lumbre.Game.Domain.Progression
         MissionCompleted = 2,
         Lobo = 3,
         Golem = 4,
-        MiniBoss = 5
+        MiniBoss = 5,
+        AlphaEnemy = 6
     }
 
     public enum ExperienceOperationCode
@@ -280,6 +281,15 @@ namespace Lumbre.Game.Domain.Progression
         {
             if (string.IsNullOrWhiteSpace(defeatedEvent.EntityId))
             {
+                return;
+            }
+
+            if (defeatedEvent.Experience > 0)
+            {
+                TryAwardExperience(
+                    ExperienceSource.AlphaEnemy,
+                    "xp:enemy:" + defeatedEvent.Kind + ":" + defeatedEvent.EntityId,
+                    defeatedEvent.Experience);
                 return;
             }
 

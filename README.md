@@ -2,7 +2,7 @@
 
 Documento de orientación inicial para un MMORPG 2D isométrico, original y orientado primero a Android.
 
-> Estado: v0.8.1 Alpha · Sprint 2 H11–H13 implementado técnicamente, pendiente de revisión física de los flujos RPG. H0–H10 estables.
+> Estado: v0.9.0 Alpha · Alpha 0.9 implementado técnicamente, pendiente de revisión física del propietario. H0–H10 estables.
 
 ## Resumen
 
@@ -35,7 +35,7 @@ La propuesta no intenta ganar por tamaño desde el primer día. El objetivo inic
 - [Architecture](docs/ARCHITECTURE.md): módulos, dependencias y frontera offline/online.
 - [Android build](docs/ANDROID_BUILD.md): configuración horizontal y procedimiento de build.
 - [Testing](docs/TESTING.md): estrategia y comandos de verificación.
-- [Changelog](docs/CHANGELOG.md): bitácora reproducible de H1–H9.2.
+- [Changelog](docs/CHANGELOG.md): bitácora reproducible de H1–Alpha 0.9.
 - [H2 greybox](docs/H2_GREYBOX.md): zonas, grid, colisiones, navegación y presupuesto estructural.
 - [H3 player control](docs/H3_PLAYER_CONTROL.md): Layers, Gizmos, input, movimiento, cámara, colisiones y respawn.
 - [H4 combat prototype](docs/H4_COMBAT_PROTOTYPE.md): Mordeluz, salud, daño, cooldown, IA, muerte y feedback.
@@ -54,11 +54,12 @@ La propuesta no intenta ganar por tamaño desde el primer día. El objetivo inic
 - [H11 living world](docs/H11_LIVING_WORLD.md): NPC escalables, misiones múltiples, enemigos, respawn y zonas.
 - [H12 inventory](docs/H12_INVENTORY.md): objetos configurables, stacks, loot, equipamiento y persistencia v2.
 - [H13 economy](docs/H13_ECONOMY.md): oro, comerciante, compras, ventas y recompensas integradas con XP.
+- [Alpha 0.9](docs/ALPHA_0_9.md): mundo ampliado, NPC, misiones, enemigos, inventario, crafting, loot, economía y checkpoints.
 
 ## Qué no se implementa todavía
 
-H10 queda cerrado salvo bugs críticos. Sprint 2 añade contenido local de demostración: NPC, misiones múltiples, enemigos Lobo/Gólem/Guardián, zonas, loot, inventario RPG, equipamiento, oro y comerciante. Todavía no implementa backend online, networking, multiplayer, crafting, mercado entre jugadores ni monetización. La presentación sigue siendo provisional y la revisión física debe comprobar los flujos RPG completos en el dispositivo.
+H10 queda cerrado salvo bugs críticos. Alpha 0.9 añade contenido local de demostración: mundo vivo, NPC, misiones múltiples, enemigos, zonas, loot, inventario RPG, equipamiento, crafting, oro, comerciante y checkpoints. Todavía no implementa backend online, networking, multiplayer, mercado entre jugadores ni monetización. La presentación sigue siendo provisional y la revisión física debe comprobar los flujos RPG completos en el dispositivo.
 
 ## Próximo paso propuesto
 
-El siguiente paso es la revisión técnica del Sprint 2 y la validación física de los flujos NPC → misión → combate → loot → inventario → comerciante → guardado. No se inicia H14 ni se cambia la versión v0.8.1 Alpha.
+El siguiente paso es la revisión técnica de Alpha 0.9 y la validación física de los flujos NPC → misión → combate → loot → inventario → crafting → comerciante → guardado. No se inicia otro hito ni se modifica `main`.

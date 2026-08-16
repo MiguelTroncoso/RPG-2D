@@ -28,3 +28,6 @@ MonoBehaviour:
   experienceReward: 45
   goldReward: 45
   rewardItemId: rusty-sword
+  category: Side
+  repeatable: 0
+  prerequisiteMissionId: 

@@ -22,4 +22,7 @@ MonoBehaviour:
   attackRange: 1.2
   attackCooldown: 1.5
   experience: 10
+  patrolRadius: 2.5
+  defense: 0.05
+  isBoss: 0
   lootTable: {fileID: 11400000, guid: 15a33f4693b864133b424e5ebfdc1f8f, type: 2}

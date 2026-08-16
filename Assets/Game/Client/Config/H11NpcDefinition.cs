@@ -9,7 +9,16 @@ namespace Lumbre.Game.Client.Config
         Merchant = 2,
         Healer = 3,
         Guard = 4,
-        Explorer = 5
+        Explorer = 5,
+        Innkeeper = 6,
+        Alchemist = 7,
+        Captain = 8,
+        Elder = 9,
+        Farmer = 10,
+        Miner = 11,
+        Fisher = 12,
+        Trainer = 13,
+        Priest = 14
     }
 
     [CreateAssetMenu(menuName = "Lumbre/NPC Definition", fileName = "NPC_")]
@@ -20,6 +29,7 @@ namespace Lumbre.Game.Client.Config
         public H11NpcRole role;
         [TextArea] public string dialogue = "Saludos, viajero.";
         public Sprite icon;
+        public string iconGlyph = "•";
         public string[] missionIds;
     }
 }

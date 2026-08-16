@@ -8,7 +8,7 @@ namespace Lumbre.Game.Domain.Persistence
 {
     public static class SaveSchema
     {
-        public const int CurrentVersion = 2;
+        public const int CurrentVersion = 3;
     }
 
     [DataContract]
@@ -25,6 +25,7 @@ namespace Lumbre.Game.Domain.Persistence
             Gold = new GoldPersistenceData();
             EquipmentLoadout = new EquipmentLoadoutPersistenceData();
             NpcProgress = new NpcProgressPersistenceData();
+            AlphaWorld = new AlphaWorldPersistenceData();
         }
 
         [DataMember(Order = 1)]
@@ -60,6 +61,9 @@ namespace Lumbre.Game.Domain.Persistence
         [DataMember(Order = 11)]
         public InventoryPersistenceData RpgInventory { get; set; }
 
+        [DataMember(Order = 12)]
+        public AlphaWorldPersistenceData AlphaWorld { get; set; }
+
         public static SaveGameData CreateNew()
         {
             return new SaveGameData
@@ -74,7 +78,8 @@ namespace Lumbre.Game.Domain.Persistence
                 Gold = new GoldPersistenceData(),
                 EquipmentLoadout = new EquipmentLoadoutPersistenceData(),
                 NpcProgress = new NpcProgressPersistenceData(),
-                RpgInventory = new InventoryPersistenceData { Capacity = 24 }
+                RpgInventory = new InventoryPersistenceData { Capacity = 24 },
+                AlphaWorld = new AlphaWorldPersistenceData()
             };
         }
     }
@@ -263,6 +268,30 @@ namespace Lumbre.Game.Domain.Persistence
 
         [DataMember(Order = 1)]
         public List<string> InteractedNpcIds { get; set; }
+    }
+
+    [DataContract]
+    public sealed class AlphaWorldPersistenceData
+    {
+        public AlphaWorldPersistenceData()
+        {
+            UnlockedMaps = new List<string>();
+        }
+
+        [DataMember(Order = 1)]
+        public string CurrentZoneId { get; set; }
+
+        [DataMember(Order = 2)]
+        public string CurrentClimate { get; set; }
+
+        [DataMember(Order = 3)]
+        public string CurrentCheckpointId { get; set; }
+
+        [DataMember(Order = 4)]
+        public float TimeOfDay { get; set; }
+
+        [DataMember(Order = 5)]
+        public List<string> UnlockedMaps { get; set; }
     }
 
     [DataContract]

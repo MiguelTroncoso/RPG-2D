@@ -10,7 +10,10 @@ namespace Lumbre.Game.Domain.World
         TalkToNpc = 0,
         DefeatEnemy = 1,
         CollectItem = 2,
-        VisitZone = 3
+        VisitZone = 3,
+        EscortNpc = 4,
+        DeliverItem = 5,
+        DefeatBoss = 6
     }
 
     public enum MissionLogState
@@ -351,6 +354,13 @@ namespace Lumbre.Game.Domain.World
             if (domainEvent is CombatantDefeatedEvent defeated)
             {
                 Advance(MissionObjectiveType.DefeatEnemy, defeated.Kind.ToString(), defeated.EntityId);
+                if (defeated.Kind == CombatantKind.MiniBoss
+                    || defeated.Kind == CombatantKind.Boss
+                    || defeated.Kind == CombatantKind.DarkKnight
+                    || defeated.Kind == CombatantKind.DarkMage)
+                {
+                    Advance(MissionObjectiveType.DefeatBoss, defeated.Kind.ToString(), defeated.EntityId);
+                }
             }
             else if (domainEvent is NpcInteractionEvent interaction)
             {
@@ -364,6 +374,15 @@ namespace Lumbre.Game.Domain.World
             else if (domainEvent is ZoneVisitedEvent visited)
             {
                 Advance(MissionObjectiveType.VisitZone, visited.ZoneId, visited.VisitId);
+            }
+            else if (domainEvent is EscortCompletedEvent escorted)
+            {
+                Advance(MissionObjectiveType.EscortNpc, escorted.NpcId, escorted.EventId);
+            }
+            else if (domainEvent is ItemDeliveredEvent delivered)
+            {
+                Advance(MissionObjectiveType.DeliverItem, delivered.ItemId, delivered.DeliveryId,
+                    delivered.Quantity);
             }
         }
 

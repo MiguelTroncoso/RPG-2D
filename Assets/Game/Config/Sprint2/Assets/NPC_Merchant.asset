@@ -16,5 +16,6 @@ MonoBehaviour:
   displayName: "L\xEDa Monedaclara"
   role: 2
   dialogue: Tengo suministros para cada viaje.
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 0f68580ef85d6420b8a81c8f89050a3f, type: 3}
+  iconGlyph: C
   missionIds: []

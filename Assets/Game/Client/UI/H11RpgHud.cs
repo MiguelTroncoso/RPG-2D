@@ -172,7 +172,7 @@ namespace Lumbre.Game.Client.UI
                     }
                 }
 
-                for (var slot = 0; slot <= 5; slot++)
+                for (var slot = 0; slot <= (int)Lumbre.Game.Domain.Inventory.EquipmentSlot.Amulet; slot++)
                 {
                     var equipped = worldRuntime.Loadout.Get((Lumbre.Game.Domain.Inventory.EquipmentSlot)slot);
                     if (equipped.HasValue)

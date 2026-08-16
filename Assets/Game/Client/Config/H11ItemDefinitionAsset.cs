@@ -20,7 +20,7 @@ namespace Lumbre.Game.Client.Config
 
         public ItemDefinitionModel ToModel()
         {
-            EquipmentSlot? slot = equipmentSlot >= 0 && equipmentSlot <= (int)EquipmentSlot.Boots
+            EquipmentSlot? slot = equipmentSlot >= 0 && equipmentSlot <= (int)EquipmentSlot.Amulet
                 ? (EquipmentSlot?)equipmentSlot
                 : null;
             return new ItemDefinitionModel(itemId, displayName, category, rarity, maxStack,

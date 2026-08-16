@@ -20,8 +20,8 @@ namespace Lumbre.Game.Tests.PlayMode
 
             var world = Object.FindFirstObjectByType<H11WorldRuntime>();
             Assert.IsNotNull(world);
-            Assert.AreEqual(25, world.Wallet.Balance);
-            Assert.AreEqual(24, world.Inventory.Capacity);
+            Assert.AreEqual(75, world.Wallet.Balance);
+            Assert.AreEqual(40, world.Inventory.Capacity);
             Assert.GreaterOrEqual(Object.FindObjectsByType<H11NpcController>(FindObjectsSortMode.None).Length, 6);
             Assert.GreaterOrEqual(Object.FindObjectsByType<H11EnemyController>(FindObjectsSortMode.None).Length, 3);
             Assert.GreaterOrEqual(Object.FindObjectsByType<H11ZoneTrigger>(FindObjectsSortMode.None).Length, 5);

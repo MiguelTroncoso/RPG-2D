@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Lumbre.Game.Domain.Crafting;
 using Lumbre.Game.Domain.Economy;
 using Lumbre.Game.Domain.Events;
 using Lumbre.Game.Domain.Inventory;
@@ -112,6 +113,60 @@ namespace Lumbre.Game.Tests.EditMode
                 Assert.AreEqual(35, progression.Snapshot.TotalExperience);
                 Assert.AreEqual(1, progression.Snapshot.Level);
             }
+        }
+
+        [Test]
+        public void Alpha09CraftingConsumesIngredientsAndCreatesOutput()
+        {
+            var inventory = new InventoryModel(4);
+            inventory.TryAdd(new InventoryItem("ore", "Mineral", null,
+                ItemCategory.Material, ItemRarity.Common, "", 3, 10));
+            var recipe = new CraftRecipeDefinition("forge", "Forja", "sword", 1,
+                new[] { new CraftingIngredient("ore", 2) });
+            var model = new CraftingModel();
+
+            var result = model.TryCraft(inventory, recipe,
+                (id, quantity) => new InventoryItem(id, "Espada", EquipmentSlot.Weapon,
+                    ItemCategory.Weapon, ItemRarity.Common, "", quantity, 1));
+
+            Assert.IsTrue(result.Succeeded);
+            Assert.AreEqual(1, inventory.GetAt(0).Value.Quantity);
+            Assert.AreEqual("sword", inventory.GetAt(1).Value.ItemId);
+        }
+
+        [Test]
+        public void Alpha09MissionLogSupportsBossEscortAndDeliveryEvents()
+        {
+            var bus = new DomainEventBus();
+            var definition = new MissionDefinition("alpha", "Alpha", "", new[]
+            {
+                new MissionObjectiveDefinition(MissionObjectiveType.DefeatBoss, "Boss"),
+                new MissionObjectiveDefinition(MissionObjectiveType.EscortNpc, "npc-alpha-01"),
+                new MissionObjectiveDefinition(MissionObjectiveType.DeliverItem, "alpha-item-001")
+            }, 10, 5);
+            using (var log = new MissionLogModel(bus, new[] { definition }))
+            {
+                Assert.IsTrue(log.TryAccept("alpha").Succeeded);
+                bus.Publish(new CombatantDefeatedEvent(CombatantKind.Boss, "boss", 25));
+                bus.Publish(new EscortCompletedEvent("npc-alpha-01", "escort"));
+                bus.Publish(new ItemDeliveredEvent("alpha-item-001", 1, "delivery"));
+                Assert.AreEqual(MissionLogState.ReadyToTurnIn, log.GetState("alpha"));
+            }
+        }
+
+        [Test]
+        public void Alpha09SaveContainsWorldProgressAndExtendedEquipmentSlots()
+        {
+            var data = SaveGameData.CreateNew();
+            data.AlphaWorld.CurrentZoneId = "DeepForest";
+            data.AlphaWorld.UnlockedMaps.Add("DeepForest");
+            var gloves = new InventoryItem("gloves", "Guantes", EquipmentSlot.Gloves,
+                ItemCategory.Armor, ItemRarity.Rare, "", 1, 1);
+            Assert.IsTrue(new InventoryModel(2).TryAdd(gloves).Succeeded);
+            Assert.AreEqual("DeepForest", data.AlphaWorld.CurrentZoneId);
+            Assert.Contains("DeepForest", data.AlphaWorld.UnlockedMaps);
+            Assert.AreEqual(SaveSchema.CurrentVersion, data.SchemaVersion);
+            Assert.AreEqual(EquipmentSlot.Gloves, gloves.EquipmentSlot.Value);
         }
     }
 }

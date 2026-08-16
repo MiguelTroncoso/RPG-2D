@@ -22,6 +22,9 @@ namespace Lumbre.Game.Client.Config
         public int experienceReward = 20;
         public int goldReward = 10;
         public string rewardItemId;
+        public string category = "Side";
+        public bool repeatable;
+        public string prerequisiteMissionId;
 
         public MissionDefinition ToModel()
         {

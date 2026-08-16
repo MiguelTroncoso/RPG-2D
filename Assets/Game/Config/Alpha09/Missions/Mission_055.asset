@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 468f7bddfe1774aacb57ff1cd7c1aded, type: 3}
+  m_Name: Mission_055
+  m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11MissionDefinitionAsset
+  missionId: alpha-mission-055
+  title: Side route 55
+  description: "Una tarea de la red de caminos de Lumbre de N\xE1car."
+  objectives:
+  - type: 5
+    targetId: alpha-item-055
+    requiredAmount: 1
+  experienceReward: 75
+  goldReward: 65
+  rewardItemId: alpha-item-055
+  category: Side
+  repeatable: 0
+  prerequisiteMissionId: alpha-mission-054

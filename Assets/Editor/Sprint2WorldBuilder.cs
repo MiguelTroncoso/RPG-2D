@@ -645,9 +645,12 @@ namespace Lumbre.Game.Editor
             visual.transform.localPosition = new Vector3(0f, 0f, -0.1f);
             visual.transform.localScale = new Vector3(size.x, size.y, 1f);
             var renderer = visual.GetComponent<MeshRenderer>();
-            if (renderer.sharedMaterial == null)
+            var safeShader = Shader.Find("Sprites/Default") ?? Shader.Find("Unlit/Color");
+            if (renderer.sharedMaterial == null
+                || renderer.sharedMaterial.shader == null
+                || renderer.sharedMaterial.shader.name != "Sprites/Default")
             {
-                renderer.sharedMaterial = new Material(Shader.Find("Unlit/Color") ?? Shader.Find("Sprites/Default"));
+                renderer.sharedMaterial = new Material(safeShader);
             }
 
             renderer.sharedMaterial.color = color;

@@ -28,3 +28,6 @@ MonoBehaviour:
   experienceReward: 80
   goldReward: 100
   rewardItemId: wooden-shield
+  category: Side
+  repeatable: 0
+  prerequisiteMissionId: 

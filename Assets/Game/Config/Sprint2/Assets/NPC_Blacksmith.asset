@@ -15,7 +15,8 @@ MonoBehaviour:
   npcId: npc-blacksmith
   displayName: Bruno Martillorojo
   role: 1
-  dialogue: "Si traes materiales, puedo convertirlos en algo \xFAtil."
-  icon: {fileID: 0}
+  dialogue: Puedo convertir materiales en equipo.
+  icon: {fileID: 21300000, guid: 0f68580ef85d6420b8a81c8f89050a3f, type: 3}
+  iconGlyph: H
   missionIds:
   - mission-forge

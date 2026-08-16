@@ -15,8 +15,9 @@ MonoBehaviour:
   npcId: npc-explorer
   displayName: Sira Cartalumbre
   role: 5
-  dialogue: He marcado nuevos caminos en el bosque.
-  icon: {fileID: 0}
+  dialogue: He marcado nuevos caminos.
+  icon: {fileID: 21300000, guid: 0f68580ef85d6420b8a81c8f89050a3f, type: 3}
+  iconGlyph: E
   missionIds:
   - mission-frontier
   - mission-mines

@@ -72,7 +72,7 @@ namespace Lumbre.Game.Tests
                 Assert.That(defense.GetComponent<RectTransform>().anchoredPosition.y, Is.LessThan(0f));
                 Assert.That(Mathf.Abs(attack.GetComponent<RectTransform>().anchoredPosition.x
                     - defense.GetComponent<RectTransform>().anchoredPosition.x), Is.GreaterThan(120f));
-                Assert.That(H8PauseController.VersionLabel, Is.EqualTo("v0.8.1 Alpha"));
+                Assert.That(H8PauseController.VersionLabel, Is.EqualTo("v0.9.0 Alpha"));
             }
             finally
             {

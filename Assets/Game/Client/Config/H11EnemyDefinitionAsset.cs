@@ -16,6 +16,9 @@ namespace Lumbre.Game.Client.Config
         public float attackRange = 1.1f;
         public float attackCooldown = 1.2f;
         public int experience = 10;
+        public float patrolRadius = 2.5f;
+        [Range(0f, 1f)] public float defense = 0.05f;
+        public bool isBoss;
         public H11LootTableAsset lootTable;
     }
 }

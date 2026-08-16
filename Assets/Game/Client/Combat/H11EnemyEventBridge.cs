@@ -52,7 +52,8 @@ namespace Lumbre.Game.Client.Combat
             _published = true;
             worldRuntime.Publish(new Lumbre.Game.Domain.Events.CombatantDefeatedEvent(
                 enemy.Definition != null ? enemy.Definition.combatantKind : Lumbre.Game.Domain.Events.CombatantKind.Lobo,
-                gameObject.name));
+                gameObject.name,
+                enemy.Definition != null ? enemy.Definition.experience : 0));
             worldRuntime.ApplyLoot(lootTable, "loot:" + gameObject.name, 0.1f);
         }
     }

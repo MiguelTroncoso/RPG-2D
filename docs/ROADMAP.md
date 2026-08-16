@@ -1,6 +1,6 @@
 # Lumbre de Nácar — Roadmap por hitos verificables
 
-> Versión: 2.1 · Estado: Sprint 2 H11–H13 implementado técnicamente, pendiente de revisión física RPG · Fecha: 2026-08-15
+> Versión: 2.2 · Estado: Alpha 0.9 implementado técnicamente, pendiente de revisión física del propietario · Fecha: 2026-08-16
 
 Este roadmap separa la primera demo de la producción online. Cada hito tiene un resultado pequeño y un criterio de salida. H0 y el vertical slice reducido están aprobados; H1 está autorizado con Unity 6.3 LTS, Input System multiplataforma y Cinemachine.
 
@@ -28,6 +28,24 @@ Un hito no se considera terminado porque exista una escena o una clase. Debe pod
 | H9.2 — Corrección de layout Android | Safe area, viewport, HUD, joystick, prompts y spawns | Media | H9.1 |
 | H10 — Control, locomoción y combate táctil | Input unificado, movimiento 8-direcciones, acciones táctiles y regresiones | Alta | H9.2 |
 | H10.3 — Locomoción corporal y combate visible | Rig corporal, ataque por fases y reacción de golpe | Media | H10 |
+
+## Alpha 0.9 — Primer ciclo RPG offline
+
+**Objetivo:** convertir el vertical slice en un pequeño ciclo RPG local,
+configurable y auditable sin introducir backend ni multiplayer.
+
+**Entregables:** NPC reutilizables, múltiples misiones, enemigos y respawn,
+zonas y checkpoints, objetos y equipamiento ampliados, loot, crafting, oro,
+comercio, recompensas y persistencia local schema v3.
+
+**Criterio de salida:** el builder crea el contenido sin duplicados, la escena
+carga con 14 o más NPC/enemigos/zonas, existen 100 objetos y 100 misiones, el
+jugador puede recorrer zonas, interactuar, combatir, recoger, fabricar,
+equipar, comerciar y guardar localmente; EditMode y PlayMode permanecen verdes.
+
+**Resultado técnico (2026-08-16):** Alpha09WorldBuilder completó ciclos
+Build → Validate. EditMode pasó 55/55 y PlayMode 50/50. La validación física
+Android queda para el propietario y no se inicia otro hito.
 
 ### H0 — Aprobación de alcance
 

@@ -11,7 +11,12 @@ namespace Lumbre.Game.Domain.Inventory
         Shield = 2,
         Helmet = 3,
         Armor = 4,
-        Boots = 5
+        Boots = 5,
+        Pants = 6,
+        Gloves = 7,
+        Ring = 8,
+        RingTwo = 9,
+        Amulet = 10
     }
 
     public enum ItemCategory
@@ -442,7 +447,8 @@ namespace Lumbre.Game.Domain.Inventory
 
     public sealed class EquipmentLoadoutModel
     {
-        private readonly InventoryItem?[] _slots = new InventoryItem?[6];
+        private const int SlotCount = 11;
+        private readonly InventoryItem?[] _slots = new InventoryItem?[SlotCount];
 
         public InventoryItem? Get(EquipmentSlot slot)
         {

@@ -1,5 +1,35 @@
 # Changelog técnico
 
+## 2026-08-16 — Alpha 0.9: mundo RPG offline ampliado — v0.9.0 Alpha
+
+### Incluido
+
+- `Alpha09WorldBuilder` idempotente sobre la base H3–H10 y Sprint 2.
+- Mundo ampliado con 15 NPC, 14 enemigos, 19 triggers de zona y 6 checkpoints,
+  con clima, día/noche y mapas desbloqueables locales.
+- 100 objetos, 100 misiones, 6 recetas de crafting y loot configurable mediante
+  ScriptableObjects; slots de equipamiento ampliados sin romper IDs existentes.
+- Eventos de dominio para jefes, escolta, entrega y crafting; persistencia local
+  schema v3 conserva inventario, oro, equipo y estado del mundo.
+- Visuales greybox preparados con shader compatible con Android.
+
+### Validación técnica
+
+- Unity 6000.3.20f1 compiló sin errores del proyecto.
+- Dos ciclos `Alpha09WorldBuilder.Build` → `Validate` terminaron con código 0;
+  la validación confirmó NPC=15, enemigos=14, zonas=19 y checkpoints=6.
+- EditMode: 55/55 pasados. PlayMode: 50/50 pasados.
+- APK `Builds/Android/LumbreDeNacar-v0.9.0-Alpha.apk` generada con ARM64,
+  OpenGLES3, landscape, Development Build, Allow Debugging y Clean Build Cache;
+  78,435,329 bytes; SHA-256
+  `aa2bc83dad67e0009c10b6f9b0f3959a93ef8434050da1f2c065f64f173da751`.
+- No se realiza validación física en esta entrega.
+
+### Estado
+
+**IMPLEMENTADO TÉCNICAMENTE CON OBSERVACIONES:** Alpha 0.9 queda listo para
+revisión técnica y validación manual del propietario. No se inicia otro hito.
+
 ## 2026-08-15 — Sprint 2: mundo vivo, inventario y economía — v0.8.1 Alpha
 
 ### Incluido

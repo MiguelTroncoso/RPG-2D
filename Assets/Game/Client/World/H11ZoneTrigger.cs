@@ -32,6 +32,7 @@ namespace Lumbre.Game.Client.World
 
             _visited = true;
             worldRuntime.Publish(new ZoneVisitedEvent(zoneId, zoneId + ":" + other.gameObject.GetInstanceID()));
+            FindFirstObjectByType<Alpha09WorldRuntime>()?.EnterZone(zoneId);
         }
 
         private void OnDrawGizmosSelected()

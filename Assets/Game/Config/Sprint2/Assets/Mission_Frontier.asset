@@ -28,3 +28,6 @@ MonoBehaviour:
   experienceReward: 35
   goldReward: 30
   rewardItemId: nara-fragment
+  category: Side
+  repeatable: 0
+  prerequisiteMissionId: 

@@ -1,5 +1,18 @@
 # Lumbre de Nácar — Android y build del vertical slice
 
+## Alpha 0.9
+
+El builder genera la APK de revisión local con ARM64, OpenGLES3, landscape,
+Development Build, Allow Debugging y Clean Build Cache:
+
+```text
+Builds/Android/LumbreDeNacar-v0.9.0-Alpha.apk
+```
+
+La APK no se versiona en Git. Esta etapa no ejecuta ADB ni declara estabilidad
+física Android; la instalación y comprobación táctil quedan a cargo del
+propietario.
+
 ## Requisitos locales
 
 - Unity 6.3 LTS instalado desde Unity Hub.

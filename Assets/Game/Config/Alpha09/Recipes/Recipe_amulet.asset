@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c0bebedb1fb841ffa26175f7eb69be3, type: 3}
+  m_Name: Recipe_amulet
+  m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.Alpha09CraftingRecipeAsset
+  recipeId: alpha-recipe-amulet
+  displayName: Amuleto de Brasa
+  outputItemId: nara-fragment
+  outputQuantity: 1
+  ingredients:
+  - itemId: alpha-item-006
+    quantity: 2
+  - itemId: blue-crystal
+    quantity: 2

@@ -54,6 +54,7 @@ namespace Lumbre.Game.Client.Progression
             if (_pendingSprint2Data != null && sprint2Runtime != null)
             {
                 sprint2Runtime.Restore(_pendingSprint2Data);
+                FindFirstObjectByType<Alpha09WorldRuntime>()?.Restore(_pendingSprint2Data);
                 _pendingSprint2Data = null;
             }
 
@@ -150,6 +151,7 @@ namespace Lumbre.Game.Client.Progression
             }
 
             FindFirstObjectByType<H11WorldRuntime>()?.Capture(data);
+            FindFirstObjectByType<Alpha09WorldRuntime>()?.Capture(data);
 
             LastSaveResult = _saveRepository.Save(data);
             if (!LastSaveResult.Succeeded)

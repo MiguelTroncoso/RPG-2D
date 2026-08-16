@@ -61,6 +61,17 @@ namespace Lumbre.Game.Client.World
             itemDefinitions = items;
         }
 
+        public void ConfigureInventory(int capacity, int gold)
+        {
+            if (_missionLog != null)
+            {
+                return;
+            }
+
+            inventoryCapacity = Mathf.Max(1, capacity);
+            startingGold = Mathf.Max(0, gold);
+        }
+
         public void Initialize()
         {
             if (_missionLog != null)

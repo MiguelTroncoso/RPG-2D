@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ac8c2dfcf80543efaa306200911daf1, type: 3}
+  m_Name: Enemy_09
+  m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11EnemyDefinitionAsset
+  enemyId: alpha-enemy-09
+  displayName: "Se\xF1or de la Frontera"
+  combatantKind: 13
+  maxHealth: 175
+  damage: 25
+  movementSpeed: 1.1300001
+  detectionRange: 5.2
+  attackRange: 1.1
+  attackCooldown: 1.4200001
+  experience: 55
+  patrolRadius: 4.4500003
+  defense: 0.24499999
+  isBoss: 1
+  lootTable: {fileID: 11400000, guid: 86f6f6f8e32e04dd79a965ff2cce947b, type: 2}

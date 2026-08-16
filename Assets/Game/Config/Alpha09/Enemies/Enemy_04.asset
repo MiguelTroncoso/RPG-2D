@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ac8c2dfcf80543efaa306200911daf1, type: 3}
+  m_Name: Enemy_04
+  m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11EnemyDefinitionAsset
+  enemyId: alpha-enemy-04
+  displayName: Esqueleto Errante
+  combatantKind: 8
+  maxHealth: 100
+  damage: 15
+  movementSpeed: 1.33
+  detectionRange: 4.45
+  attackRange: 1.1
+  attackCooldown: 1.22
+  experience: 30
+  patrolRadius: 3.7
+  defense: 0.17
+  isBoss: 0
+  lootTable: {fileID: 11400000, guid: 11954429230fe4b32a3bd6c9c859cb54, type: 2}

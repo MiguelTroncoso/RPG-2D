@@ -99,7 +99,9 @@ namespace Lumbre.Game.Client.Presentation
                 if (_stepTimer <= 0f)
                 {
                     PlayWalk();
-                    _stepTimer = 0.28f;
+                    var normalizedSpeed = Mathf.Clamp01(
+                        player.CurrentWorldVelocity.magnitude / Mathf.Max(0.01f, player.MaxSpeed));
+                    _stepTimer = Mathf.Lerp(0.34f, 0.22f, normalizedSpeed);
                 }
             }
             else

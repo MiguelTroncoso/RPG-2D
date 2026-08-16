@@ -10,19 +10,19 @@ namespace Lumbre.Game.Domain.Animation
     public static class PlayerAttackPoseCurve
     {
         private static readonly PlayerBodyPose Windup = new PlayerBodyPose(
-            torsoAngle: 5.5f, headAngle: 2.5f, armAngle: 22f, shieldAngle: -2f,
+            torsoAngle: 7f, headAngle: 3f, armAngle: 32f, shieldAngle: -3f,
             frontLegAngle: 1.5f, backLegAngle: -1.5f, capeAngle: -5f,
-            hipOffsetX: -5f, hipOffsetY: -3f, frontLegLift: 0f, backLegLift: 0f);
+            hipOffsetX: -7f, hipOffsetY: -4f, frontLegLift: 0f, backLegLift: 0f);
 
         private static readonly PlayerBodyPose Strike = new PlayerBodyPose(
-            torsoAngle: -8f, headAngle: -3.5f, armAngle: -52f, shieldAngle: 3f,
+            torsoAngle: -11f, headAngle: -4.5f, armAngle: -70f, shieldAngle: 4f,
             frontLegAngle: -2f, backLegAngle: 2f, capeAngle: 10f,
-            hipOffsetX: 14f, hipOffsetY: 5f, frontLegLift: 0f, backLegLift: 0f);
+            hipOffsetX: 18f, hipOffsetY: 6f, frontLegLift: 0f, backLegLift: 0f);
 
         private static readonly PlayerBodyPose Impact = new PlayerBodyPose(
-            torsoAngle: -9f, headAngle: -4f, armAngle: -58f, shieldAngle: 3.5f,
-            frontLegAngle: -2f, backLegAngle: 2f, capeAngle: 12f,
-            hipOffsetX: 17f, hipOffsetY: 6f, frontLegLift: 0f, backLegLift: 0f);
+            torsoAngle: -13f, headAngle: -5f, armAngle: -78f, shieldAngle: 5f,
+            frontLegAngle: -3f, backLegAngle: 3f, capeAngle: 15f,
+            hipOffsetX: 22f, hipOffsetY: 7f, frontLegLift: 0f, backLegLift: 0f);
 
         /// <summary>
         /// Samples the additive attack pose for a phase at normalized progress

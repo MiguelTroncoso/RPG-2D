@@ -5985,7 +5985,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineFollow
   TrackerSettings:
     BindingMode: 4
-    PositionDamping: {x: 0.35, y: 0.35, z: 0.35}
+    PositionDamping: {x: 0.42, y: 0.42, z: 0.42}
     AngularDampingMode: 0
     RotationDamping: {x: 1, y: 1, z: 1}
     QuaternionDamping: 1
@@ -6020,7 +6020,7 @@ MonoBehaviour:
   follow: {fileID: 1150227940}
   shakeDuration: 0.12
   baseZoom: 8.2
-  followDamping: 0.35
+  followDamping: 0.42
   compositionOffset: {x: 0, y: 0.65, z: -20}
 --- !u!114 &1150227943
 MonoBehaviour:
@@ -6035,8 +6035,8 @@ MonoBehaviour:
   m_Name: H9_CameraConfiner
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineConfiner2D
   BoundingShape2D: {fileID: 1143713258}
-  Damping: 0.35
-  SlowingDistance: 0.8
+  Damping: 0.45
+  SlowingDistance: 0.85
   OversizeWindow:
     Enabled: 0
     MaxWindowSize: 0

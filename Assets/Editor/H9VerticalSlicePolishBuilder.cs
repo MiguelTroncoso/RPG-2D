@@ -546,7 +546,10 @@ namespace Lumbre.Game.Editor
             cmCamera.Lens = lens;
             var compositionOffset = new Vector3(0f, 0.65f, -20f);
             follow.FollowOffset = compositionOffset;
-            follow.TrackerSettings.PositionDamping = new Vector3(0.35f, 0.35f, 0.35f);
+            follow.TrackerSettings.PositionDamping = new Vector3(
+                ProjectConstants.CameraFollowDamping,
+                ProjectConstants.CameraFollowDamping,
+                ProjectConstants.CameraFollowDamping);
             var followTarget = cameraObject.GetComponent<H3CinemachineFollowTarget>();
             if (followTarget != null)
             {
@@ -574,8 +577,8 @@ namespace Lumbre.Game.Editor
             bounds.size = new Vector2(40f, 24f);
             var confiner = GetOrAdd<CinemachineConfiner2D>(cameraObject);
             confiner.BoundingShape2D = bounds;
-            confiner.Damping = 0.35f;
-            confiner.SlowingDistance = 0.8f;
+            confiner.Damping = ProjectConstants.CameraConfinerDamping;
+            confiner.SlowingDistance = ProjectConstants.CameraConfinerSlowingDistance;
             confiner.InvalidateBoundingShapeCache();
 
             var realCamera = Camera.main;

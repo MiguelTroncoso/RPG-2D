@@ -28,6 +28,7 @@ namespace Lumbre.Game.Client.Presentation
         private readonly Dictionary<H4CombatHealth, System.Action> _deathHandlers =
             new Dictionary<H4CombatHealth, System.Action>();
         private string _lastEquippedItem;
+        [System.NonSerialized] private Transform _playerTransform;
         private bool _initialized;
 
         public H7VfxPool VfxPool => vfxPool;
@@ -50,6 +51,7 @@ namespace Lumbre.Game.Client.Presentation
             playerCombat = combat;
             playerAbilities = abilities;
             playerHealth = health;
+            _playerTransform = health != null ? health.transform : null;
         }
 
         private void Awake()
@@ -63,6 +65,8 @@ namespace Lumbre.Game.Client.Presentation
             playerCombat ??= FindFirstObjectByType<H4PlayerCombatController>();
             playerAbilities ??= FindFirstObjectByType<H4BPlayerAbilityController>();
             playerHealth ??= GameObject.FindWithTag("Player")?.GetComponent<H4CombatHealth>();
+            _playerTransform = playerHealth != null ? playerHealth.transform
+                : GameObject.FindWithTag("Player")?.transform;
         }
 
         private void Start()
@@ -96,8 +100,8 @@ namespace Lumbre.Game.Client.Presentation
                 _lastEquippedItem = equipped;
                 if (!string.IsNullOrWhiteSpace(equipped))
                 {
-                    vfxPool?.Play(H7VfxKind.Equip, GameObject.FindWithTag("Player")?.transform.position
-                        ?? transform.position, new Color(0.55f, 0.9f, 1f, 1f));
+                    vfxPool?.Play(H7VfxKind.Equip, PlayerPosition(),
+                        new Color(0.55f, 0.9f, 1f, 1f));
                     audioFeedback?.PlayEquip();
                     statusHud?.Pulse();
                 }
@@ -147,7 +151,7 @@ namespace Lumbre.Game.Client.Presentation
                 return;
             }
 
-            var position = GameObject.FindWithTag("Player")?.transform.position ?? transform.position;
+            var position = PlayerPosition();
             vfxPool?.Play(H7VfxKind.Attack, position, new Color(1f, 0.55f, 0.18f, 1f));
             audioFeedback?.PlayAttack();
             cameraPolish?.Shake(0.06f);
@@ -160,7 +164,7 @@ namespace Lumbre.Game.Client.Presentation
                 return;
             }
 
-            var position = GameObject.FindWithTag("Player")?.transform.position ?? transform.position;
+            var position = PlayerPosition();
             vfxPool?.Play(H7VfxKind.Defense, position, new Color(0.25f, 0.85f, 1f, 1f));
             cameraPolish?.Shake(0.025f);
         }
@@ -172,7 +176,7 @@ namespace Lumbre.Game.Client.Presentation
                 return;
             }
 
-            var position = GameObject.FindWithTag("Player")?.transform.position ?? transform.position;
+            var position = PlayerPosition();
             vfxPool?.Play(H7VfxKind.Area, position, new Color(1f, 0.28f, 0.8f, 1f));
             cameraPolish?.Shake(0.1f);
         }
@@ -185,6 +189,10 @@ namespace Lumbre.Game.Client.Presentation
                 vfxPool?.Play(H7VfxKind.Impact, combatant.transform.position,
                     new Color(1f, 0.35f, 0.25f, 1f));
                 audioFeedback?.PlayImpact();
+                if (combatant == playerHealth)
+                {
+                    statusHud?.Pulse();
+                }
             }
         }
 
@@ -221,6 +229,16 @@ namespace Lumbre.Game.Client.Presentation
                     statusHud?.Pulse();
                     break;
             }
+        }
+
+        private Vector3 PlayerPosition()
+        {
+            if (_playerTransform == null)
+            {
+                _playerTransform = GameObject.FindWithTag("Player")?.transform;
+            }
+
+            return _playerTransform != null ? _playerTransform.position : transform.position;
         }
 
         private void OnDestroy()

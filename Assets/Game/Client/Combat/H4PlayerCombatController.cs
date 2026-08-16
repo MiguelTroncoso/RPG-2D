@@ -18,6 +18,7 @@ namespace Lumbre.Game.Client.Combat
         [NonSerialized] private H10PlayerActionStateController actionState;
         [NonSerialized] private H4CombatHealth recentAttackTarget;
         [NonSerialized] private float recentAttackTargetAt = float.NegativeInfinity;
+        [NonSerialized] private Collider2D[] targetBuffer = new Collider2D[16];
         private const float RecentTargetContinuitySeconds = 0.75f;
         [NonSerialized] private AttackSequenceModel _sequence;
 
@@ -203,15 +204,27 @@ namespace Lumbre.Game.Client.Combat
                 return recentAttackTarget;
             }
 
-            var colliders = Physics2D.OverlapCircleAll(transform.position, attackRange, targetLayers);
+            if (targetBuffer == null || targetBuffer.Length == 0)
+            {
+                targetBuffer = new Collider2D[16];
+            }
+
+            var colliderCount = Physics2D.OverlapCircleNonAlloc(
+                transform.position, attackRange, targetBuffer, targetLayers);
             ITargetable nearestFacing = null;
             ITargetable nearestFallback = null;
             var nearestFacingDistance = float.PositiveInfinity;
             var nearestFallbackDistance = float.PositiveInfinity;
             var direction = GetComponent<H3PlayerController>()?.CurrentLookDirection
                 ?? Vector2.right;
-            foreach (var collider in colliders)
+            for (var index = 0; index < colliderCount; index++)
             {
+                var collider = targetBuffer[index];
+                if (collider == null)
+                {
+                    continue;
+                }
+
                 var target = collider.GetComponentInParent<H4CombatHealth>();
                 if (target == null || target == health || !target.IsTargetable)
                 {

@@ -2,7 +2,7 @@
 
 Documento de orientación inicial para un MMORPG 2D isométrico, original y orientado primero a Android.
 
-> Estado: v0.8.1 Alpha · H10.3 — crash de arranque corregido y validado físicamente con observaciones; acciones táctiles pendientes de comprobación manual. H0–H9.2 estables.
+> Estado: v0.8.1 Alpha · H10 FINALIZADO — gameplay polish validado con observaciones de inyección táctil ADB. H0–H9.2 estables.
 
 ## Resumen
 
@@ -50,11 +50,12 @@ La propuesta no intenta ganar por tamaño desde el primer día. El objetivo inic
 - [H9.2 Android layout fix](docs/H9_2_ANDROID_LAYOUT_FIX.md): correcciones de safe area, viewport, HUD, joystick y prompts táctiles.
 - [H10 player control and touch combat](docs/H10_PLAYER_CONTROL_AND_COMBAT.md): locomoción 8-direcciones, input unificado, acciones táctiles y regresiones.
 - [H10.3 validation](Docs/Validation/H10.3/acceptance-matrix.md): locomoción corporal, ataque visible por fases, reacción de golpe y evidencia Android.
+- [H10 final validation](Docs/Validation/H10-Final/physical-validation.md): cierre de gameplay polish, pruebas, APK y arranque físico Android.
 
 ## Qué no se implementa todavía
 
-H10.3 conserva el alcance del vertical slice y añade únicamente presentación corporal, ataque visible por fases y reacción de golpe sobre las reglas existentes. Todavía no implementa crafting, tienda, economía, monedas, profesiones, atributos avanzados, más niveles, varias partidas, nube, cuentas, login, backend online, networking, servidor, multiplayer, nuevos enemigos, mapas, misiones, habilidades ni arte final de producción. El crash nativo de arranque está corregido y la estabilidad física fue validada; ATK/DEF/AOE quedan pendientes de comprobación manual por la política de inyección ADB del dispositivo. No se inicia H11.
+H10 conserva el alcance del vertical slice y cierra con una única pasada de polish: locomoción con aceleración/desaceleración calibrada, cuerpo y ataque legibles, reacción de impacto, cámara amortiguada, HUD, audio y optimizaciones puntuales. No implementa crafting, tienda, economía, monedas, profesiones, atributos avanzados, más niveles, varias partidas, nube, cuentas, login, backend online, networking, servidor, multiplayer, nuevos enemigos, mapas, misiones, habilidades ni arte final de producción. El APK inicia correctamente y la validación visual física está confirmada; Android 16 bloquea la inyección ADB de toques, por lo que ATK/DEF/AOE requieren comprobación manual. H10 queda cerrado y no se reabre salvo bugs críticos. H11 todavía no se inicia.
 
 ## Próximo paso propuesto
 
-La siguiente acción es realizar manualmente en el Android de referencia la comprobación táctil de ATK, DEF y AOE y completar la revisión técnica del repositorio; H10.3 no se declara aprobado, no se inicia H11 y se mantiene la versión v0.8.1 Alpha.
+La siguiente acción queda fuera de H10: revisión técnica del repositorio y, posteriormente, planificación de H11. No se reabre H10 salvo bugs críticos y se mantiene la versión v0.8.1 Alpha.

@@ -51,6 +51,13 @@ namespace Lumbre.Game.Domain.Constants
         public const int PlayerBasicAttackDamage = 20;
         public const float PlayerBasicAttackCooldown = 0.6f;
         public const float PlayerBasicAttackRange = 1.45f;
+        public const float PlayerMovementAcceleration = 24f;
+        public const float PlayerMovementDeceleration = 48f;
+        public const float PlayerMovementAnalogResponse = 0.95f;
+
+        public const float CameraFollowDamping = 0.42f;
+        public const float CameraConfinerDamping = 0.45f;
+        public const float CameraConfinerSlowingDistance = 0.85f;
 
         public const int MordeluzMaxHealth = 60;
         public const int MordeluzBasicAttackDamage = 10;

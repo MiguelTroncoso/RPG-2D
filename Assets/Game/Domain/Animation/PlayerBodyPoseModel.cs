@@ -29,13 +29,13 @@ namespace Lumbre.Game.Domain.Animation
 
         public PlayerBodyPoseModel(
             float strideLength = 0.92f,
-            float maxLegSwingDegrees = 10f,
-            float maxArmSwingDegrees = 6.5f,
-            float maxTorsoSwayDegrees = 2.2f,
-            float maxLeanDegrees = 2.5f,
-            float maxBobPixels = 7f,
-            float maxStepLiftPixels = 6f,
-            float breathCycleSeconds = 3.4f)
+            float maxLegSwingDegrees = 13f,
+            float maxArmSwingDegrees = 8f,
+            float maxTorsoSwayDegrees = 3f,
+            float maxLeanDegrees = 3.2f,
+            float maxBobPixels = 8f,
+            float maxStepLiftPixels = 7f,
+            float breathCycleSeconds = 3.2f)
         {
             _strideLength = Math.Max(0.05f, strideLength);
             _maxLegSwingDegrees = maxLegSwingDegrees;

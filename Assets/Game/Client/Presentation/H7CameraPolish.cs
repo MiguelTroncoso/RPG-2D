@@ -84,8 +84,10 @@ namespace Lumbre.Game.Client.Presentation
                 if (_shakeRemaining > 0f)
                 {
                     var phase = Time.time * 80f;
-                    offset.x += Mathf.Sin(phase) * _shakeMagnitude;
-                    offset.y += Mathf.Cos(phase * 1.13f) * _shakeMagnitude * 0.65f;
+                    var falloff = Mathf.SmoothStep(0f, 1f,
+                        Mathf.Clamp01(_shakeRemaining / Mathf.Max(0.01f, shakeDuration)));
+                    offset.x += Mathf.Sin(phase) * _shakeMagnitude * falloff;
+                    offset.y += Mathf.Cos(phase * 1.13f) * _shakeMagnitude * 0.65f * falloff;
                     _shakeRemaining -= Time.deltaTime;
                 }
 

@@ -1,6 +1,6 @@
 # Lumbre de Nácar — Roadmap por hitos verificables
 
-> Versión: 2.0 · Estado: H10.3 — CANDIDATO A APROBACIÓN CON OBSERVACIONES; revisión táctil manual pendiente · Fecha: 2026-08-15
+> Versión: 2.0 · Estado: H10 FINALIZADO CON OBSERVACIONES; H11 no iniciado · Fecha: 2026-08-15
 
 Este roadmap separa la primera demo de la producción online. Cada hito tiene un resultado pequeño y un criterio de salida. H0 y el vertical slice reducido están aprobados; H1 está autorizado con Unity 6.3 LTS, Input System multiplataforma y Cinemachine.
 
@@ -156,6 +156,31 @@ Un hito no se considera terminado porque exista una escena o una clase. Debe pod
 **Resultado técnico actualizado (2026-08-15):** Unity 6000.3.20f1 compiló sin errores del proyecto. Dos ciclos finales Build → Validate terminaron con código 0 y sin duplicaciones. EditMode pasó 46/46 y PlayMode 46/46. La causa raíz quedó demostrada en el campo serializado `facingFlipThreshold` de `H103BodyRigView`, junto con una `Library` obsoleta que conservaba TypeDB duplicado; el campo se volvió constante y la caché se regeneró. El APK `Builds/Android/LumbreDeNacar-v0.8.1-H10.3.apk` tiene 77,867,305 bytes y SHA-256 `aaecff7b13a4d8e0b4cc74d7b79b05a0665a19573ee22ed164ffd88046bbd6a0`; usa ARM64, OpenGLES3, landscape, Development Build y Allow Debugging. Tres arranques físicos y cinco minutos de estabilidad fueron correctos. La inyección ADB de toques fue bloqueada por Android 16, por lo que ATK/DEF/AOE quedan pendientes de comprobación manual.
 
 **Estado:** **CANDIDATO A APROBACIÓN CON OBSERVACIONES**, no aprobado todavía. El crash de arranque está corregido y demostrado en hardware; la comprobación manual de ATK/DEF/AOE y la revisión técnica siguen pendientes. No se inicia H11 y se mantiene v0.8.1 Alpha.
+
+### Cierre H10 — Gameplay polish final
+
+**Objetivo:** cerrar H10 con una única iteración de sensación y estabilidad sin
+crear H10.4 ni añadir sistemas nuevos.
+
+**Resultado:** completado. La locomoción conserva aceleración y desaceleración
+progresivas, el cuerpo diferencia idle/walk, el ataque tiene anticipación,
+swing, impacto y reacción enemiga legibles, y la cámara/HUD/audio/feedback
+reciben ajustes puntuales. Se eliminaron allocations evitables del ataque, del
+feedback de habilidades y del HUD sin cambiar contratos de dominio ni reglas
+de gameplay. La arquitectura queda lista para futuras extensiones de H11 sin
+implementarlas.
+
+**Validación:** dos ciclos `H103BodyCombatBuilder.Build` → `Validate` con código
+0; EditMode 46/46; PlayMode 46/46; APK ARM64/OpenGLES3 de desarrollo generado
+con caché limpio; instalación y dos arranques físicos correctos en Redmi
+24090RA29G con Android 16. El proceso llegó a `VerticalSlice`, mantuvo jugador,
+cámara y HUD activos y no registró crash nativo. La captura física confirma
+safe area, HUD y controles visibles. `adb shell input tap` fue rechazado por
+`INJECT_EVENTS`, así que ATK/DEF/AOE requieren comprobación manual y quedan
+como observación de validación, no como fallo del código.
+
+**Estado:** **H10 FINALIZADO CON OBSERVACIONES.** H10 queda bloqueado para nuevo
+trabajo salvo bugs críticos. H11 no se inicia y se mantiene `v0.8.1 Alpha`.
 
 ## Puerta posterior a la demo
 

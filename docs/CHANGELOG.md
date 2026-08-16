@@ -1,5 +1,43 @@
 # Changelog técnico
 
+## 2026-08-15 — H10 cierre final de gameplay polish — v0.8.1 Alpha
+
+### Incluido
+
+- Una única iteración final de polish sobre locomoción, cuerpo, ataque, cámara,
+  HUD, audio y feedback existentes; no se añadieron sistemas ni contenido.
+- Aceleración y desaceleración calibradas para conservar respuesta natural sin
+  romper el recorrido H3 plaza ↔ cueva.
+- `H4PlayerCombatController` usa un buffer reutilizable para evitar allocations
+  por ataque; feedback de habilidades y HUD reutilizan recursos temporales.
+- Cámara, zancada, anticipación de ataque, impacto y reacción enemiga reciben
+  ajustes de lectura sin cambiar daño, cooldown, misión, XP o persistencia.
+
+### Validación
+
+- Unity `6000.3.20f1`: compilación del proyecto sin errores.
+- `H103BodyCombatBuilder.Build` + `Validate`: dos ciclos completos, código 0,
+  sin duplicaciones; Validate confirmó H9, H10 y H10.3.
+- EditMode: 46/46 pasados; PlayMode: 46/46 pasados; código de salida 0.
+- APK `Builds/Android/LumbreDeNacar-v0.8.1-H10.3.apk`: 77,871,057 bytes,
+  SHA-256 `9f42b39b348fef6f8c5381d74230126c3b78c1d28a302213628e32d7f852f2e3`.
+- Configuración: ARM64, OpenGLES3, landscape, Development Build, Allow
+  Debugging y Clean Build Cache.
+- Redmi `24090RA29G`, Android 16: instalación y dos arranques físicos
+  correctos; Bootstrap cargó VerticalSlice, jugador, cámara y HUD; proceso
+  estable durante la observación y sin FATAL EXCEPTION, SIGSEGV, ANR ni
+  excepción Unity del proceso.
+- La captura física confirma composición, safe area, HUD y controles visibles.
+  Android 16 rechaza `adb shell input tap` por `INJECT_EVENTS`; ATK/DEF/AOE no
+  se presentan como acciones táctiles automatizadas y requieren comprobación
+  manual en el teléfono.
+
+### Estado H10
+
+**H10 FINALIZADO CON OBSERVACIONES:** el vertical slice inicia, las regresiones
+automáticas están verdes y el polish fue validado en Android. H10 queda cerrado
+y no se reabre salvo bugs críticos. H11 no se inicia todavía.
+
 ## 2026-08-15 — H10.3 cierre de crash Android y validación física — v0.8.1 Alpha
 
 ### Incluido

@@ -35,7 +35,11 @@ namespace Lumbre.Game.Editor
                 throw new InvalidOperationException("H10 requires the existing H3 player.");
             }
 
-            controller.ConfigureLocomotion(2.4f, 64f, 128f, 0.12f, 1f);
+            controller.ConfigureLocomotion(2.4f,
+                ProjectConstants.PlayerMovementAcceleration,
+                ProjectConstants.PlayerMovementDeceleration,
+                0.12f,
+                ProjectConstants.PlayerMovementAnalogResponse);
             GetOrAdd<H10PlayerActionStateController>(player);
 
             var safeRoot = GameObject.Find("H9_SafeAreaRoot")?.transform;

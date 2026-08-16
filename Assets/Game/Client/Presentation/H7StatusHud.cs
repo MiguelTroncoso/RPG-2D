@@ -24,6 +24,8 @@ namespace Lumbre.Game.Client.Presentation
 
         private float _pulseRemaining;
         private float _refreshRemaining;
+        private readonly StringBuilder _statusBuilder = new StringBuilder(160);
+        private readonly StringBuilder _missionBuilder = new StringBuilder(128);
 
         public bool IsConfigured => health != null && abilities != null && mission != null
             && progression != null && statusLabel != null && missionLabel != null
@@ -106,16 +108,21 @@ namespace Lumbre.Game.Client.Presentation
             var experience = progression.Progression;
             experienceBar.value = experience == null ? 0f : experience.Snapshot.NormalizedProgress;
 
-            statusLabel.text = $"BASTIÓN  ·  VIDA {health.CurrentHealth}/{health.MaxHealth}  ·  "
-                + $"CALOR {abilities.CurrentHeat}/{abilities.MaxHeat}\n"
-                + $"NIVEL {experience?.Snapshot.Level ?? 1}  ·  "
-                + $"INVENTARIO {mission.Inventory.Count}/{mission.Inventory.Capacity}  ·  "
-                + $"RELIQUIA {(mission.Equipment.EquippedItem.HasValue ? "EQUIPADA" : "VACÍA")}";
+            _statusBuilder.Clear();
+            _statusBuilder.Append("BASTIÓN  ·  VIDA ")
+                .Append(health.CurrentHealth).Append('/').Append(health.MaxHealth)
+                .Append("  ·  CALOR ").Append(abilities.CurrentHeat).Append('/')
+                .Append(abilities.MaxHeat).Append('\n')
+                .Append("NIVEL ").Append(experience?.Snapshot.Level ?? 1)
+                .Append("  ·  INVENTARIO ").Append(mission.Inventory.Count).Append('/')
+                .Append(mission.Inventory.Capacity).Append("  ·  RELIQUIA ")
+                .Append(mission.Equipment.EquippedItem.HasValue ? "EQUIPADA" : "VACÍA");
+            statusLabel.text = _statusBuilder.ToString();
 
             var snapshot = mission.Mission.Snapshot;
-            var progress = new StringBuilder();
-            progress.Append("NARA VELAQUIETA  •  ");
-            progress.Append(snapshot.State switch
+            _missionBuilder.Clear();
+            _missionBuilder.Append("NARA VELAQUIETA  •  ");
+            _missionBuilder.Append(snapshot.State switch
             {
                 MissionState.Available => "MISIÓN DISPONIBLE",
                 MissionState.Active => "MISIÓN ACTIVA",
@@ -123,10 +130,12 @@ namespace Lumbre.Game.Client.Presentation
                 MissionState.Completed => "MISIÓN COMPLETADA",
                 _ => "MISIÓN"
             });
-            progress.Append('\n');
-            progress.Append($"MORDELUZ  {snapshot.MordeluzDefeated}/{snapshot.MordeluzRequired}   •   ");
-            progress.Append($"RESONANTE  {snapshot.ResonantDefeated}/{snapshot.ResonantRequired}");
-            missionLabel.text = progress.ToString();
+            _missionBuilder.Append('\n');
+            _missionBuilder.Append("MORDELUZ  ").Append(snapshot.MordeluzDefeated).Append('/')
+                .Append(snapshot.MordeluzRequired).Append("   •   RESONANTE  ")
+                .Append(snapshot.ResonantDefeated).Append('/')
+                .Append(snapshot.ResonantRequired);
+            missionLabel.text = _missionBuilder.ToString();
         }
 
         private bool TryResolveReferences()

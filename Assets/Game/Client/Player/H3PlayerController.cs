@@ -13,14 +13,28 @@ namespace Lumbre.Game.Client.Player
     {
         private static readonly Vector2 LogicalXAxis = new Vector2(0.8944272f, 0.4472136f);
         private static readonly Vector2 LogicalYAxis = new Vector2(-0.8944272f, 0.4472136f);
+        private static readonly Vector2[] GreyboxCorners =
+        {
+            GreyboxWorldCoordinates.ToWorld(new GridPosition(0, 0)),
+            GreyboxWorldCoordinates.ToWorld(new GridPosition(
+                ProjectConstants.GreyboxGridWidth - 1, 0)),
+            GreyboxWorldCoordinates.ToWorld(new GridPosition(
+                0, ProjectConstants.GreyboxGridHeight - 1)),
+            GreyboxWorldCoordinates.ToWorld(new GridPosition(
+                ProjectConstants.GreyboxGridWidth - 1,
+                ProjectConstants.GreyboxGridHeight - 1))
+        };
 
         [SerializeField] private H3PlayerInputReader inputReader;
         [SerializeField] private Transform respawnPoint;
         [SerializeField, Min(0.1f)] private float movementSpeed = 2.4f;
-        [System.NonSerialized] private float acceleration = 64f;
-        [System.NonSerialized] private float deceleration = 128f;
+        [System.NonSerialized] private float acceleration =
+            ProjectConstants.PlayerMovementAcceleration;
+        [System.NonSerialized] private float deceleration =
+            ProjectConstants.PlayerMovementDeceleration;
         [System.NonSerialized] private float inputDeadZone = 0.12f;
-        [System.NonSerialized] private float analogResponse = 1f;
+        [System.NonSerialized] private float analogResponse =
+            ProjectConstants.PlayerMovementAnalogResponse;
         [SerializeField, Min(0f)] private float outOfBoundsMargin = 1.5f;
 
         private Rigidbody2D _body;
@@ -171,25 +185,17 @@ namespace Lumbre.Game.Client.Player
 
         private bool IsOutsideGreybox(Vector3 position)
         {
-            var corners = new[]
-            {
-                GreyboxWorldCoordinates.ToWorld(new GridPosition(0, 0)),
-                GreyboxWorldCoordinates.ToWorld(new GridPosition(
-                    ProjectConstants.GreyboxGridWidth - 1, 0)),
-                GreyboxWorldCoordinates.ToWorld(new GridPosition(
-                    0, ProjectConstants.GreyboxGridHeight - 1)),
-                GreyboxWorldCoordinates.ToWorld(new GridPosition(
-                    ProjectConstants.GreyboxGridWidth - 1,
-                    ProjectConstants.GreyboxGridHeight - 1))
-            };
-
-            var minX = Mathf.Min(corners[0].x, corners[1].x, corners[2].x, corners[3].x)
+            var minX = Mathf.Min(GreyboxCorners[0].x, GreyboxCorners[1].x,
+                    GreyboxCorners[2].x, GreyboxCorners[3].x)
                 - ProjectConstants.IsometricTileWidth * 0.5f - outOfBoundsMargin;
-            var maxX = Mathf.Max(corners[0].x, corners[1].x, corners[2].x, corners[3].x)
+            var maxX = Mathf.Max(GreyboxCorners[0].x, GreyboxCorners[1].x,
+                    GreyboxCorners[2].x, GreyboxCorners[3].x)
                 + ProjectConstants.IsometricTileWidth * 0.5f + outOfBoundsMargin;
-            var minY = Mathf.Min(corners[0].y, corners[1].y, corners[2].y, corners[3].y)
+            var minY = Mathf.Min(GreyboxCorners[0].y, GreyboxCorners[1].y,
+                    GreyboxCorners[2].y, GreyboxCorners[3].y)
                 - ProjectConstants.IsometricTileHeight * 0.5f - outOfBoundsMargin;
-            var maxY = Mathf.Max(corners[0].y, corners[1].y, corners[2].y, corners[3].y)
+            var maxY = Mathf.Max(GreyboxCorners[0].y, GreyboxCorners[1].y,
+                    GreyboxCorners[2].y, GreyboxCorners[3].y)
                 + ProjectConstants.IsometricTileHeight * 0.5f + outOfBoundsMargin;
 
             return position.x < minX || position.x > maxX

@@ -11,9 +11,16 @@ namespace Lumbre.Game.Client.Combat
         [SerializeField, Min(0.05f)] private float ringDuration = 0.25f;
 
         private AudioSource _audioSource;
-        private AudioClip _abilityClip;
+        private AudioClip _defenseClip;
+        private AudioClip _areaClip;
+        private AudioClip _heatClip;
+        private AudioClip _rejectedClip;
+        private AudioClip _waveWarningClip;
+        private AudioClip _waveImpactClip;
         private LineRenderer _ring;
         private Coroutine _ringRoutine;
+        private Renderer[] _renderers;
+        private Color[] _baseColors;
 
         private void Awake()
         {
@@ -25,6 +32,19 @@ namespace Lumbre.Game.Client.Combat
 
             _audioSource.playOnAwake = false;
             _audioSource.spatialBlend = 0f;
+            _renderers = GetComponentsInChildren<Renderer>(true);
+            _baseColors = new Color[_renderers.Length];
+            for (var index = 0; index < _renderers.Length; index++)
+            {
+                _baseColors[index] = _renderers[index].material.color;
+            }
+
+            _defenseClip = CreateTone("H4B_Defense", 420f, 0.14f);
+            _areaClip = CreateTone("H4B_Area", 760f, 0.18f);
+            _heatClip = CreateTone("H4B_Heat", 520f, 0.04f);
+            _rejectedClip = CreateTone("H4B_Rejected", 120f, 0.05f);
+            _waveWarningClip = CreateTone("H4B_WaveWarning", 180f, 0.22f);
+            _waveImpactClip = CreateTone("H4B_WaveImpact", 90f, 0.3f);
             _ring = GetComponent<LineRenderer>();
             if (_ring == null)
             {
@@ -47,13 +67,13 @@ namespace Lumbre.Game.Client.Combat
 
         public void PlayDefense(float duration)
         {
-            PlayTone(420f, 0.14f, 0.22f);
+            PlayTone(_defenseClip, 0.22f);
             StartCoroutine(DefensePulse(duration));
         }
 
         public void PlayArea(float radius)
         {
-            PlayTone(760f, 0.18f, 0.24f);
+            PlayTone(_areaClip, 0.24f);
             if (_ringRoutine != null)
             {
                 StopCoroutine(_ringRoutine);
@@ -66,39 +86,36 @@ namespace Lumbre.Game.Client.Combat
         {
             if (amount > 0)
             {
-                PlayTone(520f, 0.04f, 0.08f);
+                PlayTone(_heatClip, 0.08f);
             }
         }
 
         public void PlayRejected(AbilityResultCode code)
         {
-            PlayTone(120f, 0.05f, 0.1f);
+            PlayTone(_rejectedClip, 0.1f);
         }
 
         public void PlayWaveWarning()
         {
-            PlayTone(180f, 0.22f, 0.18f);
+            PlayTone(_waveWarningClip, 0.18f);
         }
 
         public void PlayWaveImpact()
         {
-            PlayTone(90f, 0.3f, 0.28f);
+            PlayTone(_waveImpactClip, 0.28f);
         }
 
         private IEnumerator DefensePulse(float duration)
         {
-            var renderers = GetComponentsInChildren<Renderer>(true);
-            var original = new Color[renderers.Length];
-            for (var index = 0; index < renderers.Length; index++)
+            for (var index = 0; index < _renderers.Length; index++)
             {
-                original[index] = renderers[index].material.color;
-                renderers[index].material.color = defenseColor;
+                _renderers[index].material.color = defenseColor;
             }
 
             yield return new WaitForSeconds(Mathf.Min(0.2f, Mathf.Max(0.05f, duration)));
-            for (var index = 0; index < renderers.Length; index++)
+            for (var index = 0; index < _renderers.Length; index++)
             {
-                renderers[index].material.color = original[index];
+                _renderers[index].material.color = _baseColors[index];
             }
         }
 
@@ -133,18 +150,17 @@ namespace Lumbre.Game.Client.Combat
             }
         }
 
-        private void PlayTone(float frequency, float duration, float volume)
+        private void PlayTone(AudioClip clip, float volume)
         {
-            if (_audioSource == null)
+            if (_audioSource == null || clip == null)
             {
                 return;
             }
 
-            _abilityClip = CreateTone(frequency, duration);
-            _audioSource.PlayOneShot(_abilityClip, volume);
+            _audioSource.PlayOneShot(clip, volume);
         }
 
-        private static AudioClip CreateTone(float frequency, float duration)
+        private static AudioClip CreateTone(string name, float frequency, float duration)
         {
             const int sampleRate = 22050;
             var sampleCount = Mathf.Max(1, Mathf.CeilToInt(sampleRate * duration));
@@ -156,7 +172,7 @@ namespace Lumbre.Game.Client.Combat
                     * envelope;
             }
 
-            var clip = AudioClip.Create("H4B_AbilityTone", sampleCount, 1, sampleRate, false);
+            var clip = AudioClip.Create(name, sampleCount, 1, sampleRate, false);
             clip.SetData(samples, 0);
             return clip;
         }

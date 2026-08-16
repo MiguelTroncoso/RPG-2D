@@ -109,5 +109,26 @@ namespace Lumbre.Game.Domain.Constants
         public const int MordeluzExperience = 10;
         public const int MordeluzResonanteExperience = 30;
         public const int PlayerMissionExperience = 40;
+
+        public const int H11MaxActiveMissions = 8;
+        public const float H11NpcInteractionRange = 1.8f;
+        public const float H11EnemyRespawnSeconds = 18f;
+        public const int LoboMaxHealth = 45;
+        public const int LoboBasicAttackDamage = 8;
+        public const float LoboMovementSpeed = 1.7f;
+        public const float LoboDetectionRange = 5f;
+        public const int LoboExperience = 12;
+        public const int GolemMaxHealth = 150;
+        public const int GolemBasicAttackDamage = 22;
+        public const float GolemMovementSpeed = 0.65f;
+        public const float GolemDetectionRange = 3.75f;
+        public const int GolemExperience = 35;
+        public const int H11MiniBossMaxHealth = 260;
+        public const int H11MiniBossBasicAttackDamage = 30;
+        public const float H11MiniBossMovementSpeed = 0.9f;
+        public const float H11MiniBossDetectionRange = 6.5f;
+        public const int H11MiniBossExperience = 70;
+        public const int H12InventoryCapacity = 24;
+        public const int H13StartingGold = 25;
     }
 }

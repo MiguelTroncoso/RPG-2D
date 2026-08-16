@@ -18,9 +18,11 @@ namespace Lumbre.Game.Client.Combat
         private AudioClip _hitClip;
         private AudioClip _deathClip;
         private bool _dead;
+        private Vector3 _baseScale;
 
         private void Awake()
         {
+            _baseScale = transform.localScale;
             _health = GetComponent<H4CombatHealth>();
             _renderers = GetComponentsInChildren<Renderer>(true);
             _baseColors = new Color[_renderers.Length];
@@ -69,6 +71,24 @@ namespace Lumbre.Game.Client.Combat
 
             StartCoroutine(AttackPulse());
             PlayTone(ref _hitClip, 620f, 0.06f, 0.18f);
+        }
+
+        public void ResetForRespawn()
+        {
+            StopAllCoroutines();
+            _dead = false;
+            transform.localScale = _baseScale;
+            RestoreRendererColors();
+            for (var index = 0; index < _renderers.Length; index++)
+            {
+                _renderers[index].enabled = true;
+            }
+
+            var collider = GetComponent<Collider2D>();
+            if (collider != null)
+            {
+                collider.enabled = true;
+            }
         }
 
         private void HandleDamage(DamageResult result)

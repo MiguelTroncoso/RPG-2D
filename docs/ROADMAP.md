@@ -1,6 +1,6 @@
 # Lumbre de Nácar — Roadmap por hitos verificables
 
-> Versión: 2.0 · Estado: H10 FINALIZADO CON OBSERVACIONES; H11 no iniciado · Fecha: 2026-08-15
+> Versión: 2.1 · Estado: Sprint 2 H11–H13 implementado técnicamente, pendiente de revisión física RPG · Fecha: 2026-08-15
 
 Este roadmap separa la primera demo de la producción online. Cada hito tiene un resultado pequeño y un criterio de salida. H0 y el vertical slice reducido están aprobados; H1 está autorizado con Unity 6.3 LTS, Input System multiplataforma y Cinemachine.
 
@@ -181,6 +181,52 @@ como observación de validación, no como fallo del código.
 
 **Estado:** **H10 FINALIZADO CON OBSERVACIONES.** H10 queda bloqueado para nuevo
 trabajo salvo bugs críticos. H11 no se inicia y se mantiene `v0.8.1 Alpha`.
+
+## Sprint 2 — Mundo, inventario y economía
+
+### H11 — Mundo vivo
+
+**Entregables:** seis NPC reutilizables, múltiples misiones activas con cuatro
+tipos de objetivo, Lobo/Gólem/Guardián de las minas, pool de respawn configurable
+y cinco zonas nuevas.
+
+**Resultado técnico:** implementado en `Game.Domain`, `Game.Client` y
+`Assets/Game/Config/Sprint2`. `Sprint2WorldBuilder.Build` → `Validate` pasó dos
+ciclos sin duplicaciones. EditMode pasó 52/52 y PlayMode 48/48. La presentación
+es provisional y falta revisar en hardware cada interacción táctil.
+
+### H12 — Inventario RPG
+
+**Entregables:** objetos ScriptableObject, categorías, rarezas, stacks,
+descripciones, loot configurable, 24 espacios y seis slots de equipamiento.
+
+**Resultado técnico:** implementado con migración de `SaveGameData` v1 → v2.
+La escena muestra inventario, rareza, descripción y equipa objetos mediante el
+HUD. No se añaden crafting ni sistemas online.
+
+### H13 — Economía
+
+**Entregables:** oro, HUD de saldo, comerciante, compra/venta, recompensas de
+misión en XP/oro/objeto y persistencia local compatible.
+
+**Resultado técnico:** implementado con `GoldWalletModel`, eventos de dominio y
+la integración existente de H6. La economía es local y de demostración; no
+incluye mercado entre jugadores, monetización ni backend.
+
+### Validación Sprint 2
+
+La validación local final registra EditMode 52/52, PlayMode 48/48, dos ciclos
+del builder y un APK Android ARM64/OpenGLES3. El APK final tiene 78,453,853 bytes
+y SHA-256 `6d3a47d9b505a318c2ec26d28f95fbf59db5241268d996605286043ea8e0c28b`.
+El Redmi `24090RA29G`, Android 16, instala y arranca el APK sin crash; el
+logcat confirma Bootstrap, VerticalSlice, jugador, cámara y HUD. La revisión
+física completa de NPC, misiones, loot, inventario, comerciante y guardado queda
+como observación antes de declarar el sprint aprobado.
+
+La causa raíz del crash anterior fue un `MonoScript` embebido de
+`H11EnemyEventBridge` en `VerticalSlice.unity`, con referencias locales sin GUID.
+El puente ahora vive en un archivo independiente y la auditoría final de la
+escena no detecta scripts embebidos ni IDs locales sin resolver.
 
 ## Puerta posterior a la demo
 

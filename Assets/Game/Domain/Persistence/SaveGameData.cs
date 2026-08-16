@@ -2,12 +2,13 @@ using System.Collections.Generic;
 using System.Runtime.Serialization;
 using Lumbre.Game.Domain.Inventory;
 using Lumbre.Game.Domain.Missions;
+using Lumbre.Game.Domain.World;
 
 namespace Lumbre.Game.Domain.Persistence
 {
     public static class SaveSchema
     {
-        public const int CurrentVersion = 1;
+        public const int CurrentVersion = 2;
     }
 
     [DataContract]
@@ -20,6 +21,10 @@ namespace Lumbre.Game.Domain.Persistence
             Mission = new MissionPersistenceData();
             Inventory = new InventoryPersistenceData();
             SafePosition = new SafePositionData();
+            MissionLog = new MissionLogPersistenceData();
+            Gold = new GoldPersistenceData();
+            EquipmentLoadout = new EquipmentLoadoutPersistenceData();
+            NpcProgress = new NpcProgressPersistenceData();
         }
 
         [DataMember(Order = 1)]
@@ -40,6 +45,21 @@ namespace Lumbre.Game.Domain.Persistence
         [DataMember(Order = 6)]
         public SafePositionData SafePosition { get; set; }
 
+        [DataMember(Order = 7)]
+        public MissionLogPersistenceData MissionLog { get; set; }
+
+        [DataMember(Order = 8)]
+        public GoldPersistenceData Gold { get; set; }
+
+        [DataMember(Order = 9)]
+        public EquipmentLoadoutPersistenceData EquipmentLoadout { get; set; }
+
+        [DataMember(Order = 10)]
+        public NpcProgressPersistenceData NpcProgress { get; set; }
+
+        [DataMember(Order = 11)]
+        public InventoryPersistenceData RpgInventory { get; set; }
+
         public static SaveGameData CreateNew()
         {
             return new SaveGameData
@@ -49,7 +69,12 @@ namespace Lumbre.Game.Domain.Persistence
                 Mission = MissionPersistenceData.CreateNew(),
                 Inventory = InventoryPersistenceData.CreateNew(),
                 EquippedItemId = string.Empty,
-                SafePosition = new SafePositionData()
+                SafePosition = new SafePositionData(),
+                MissionLog = new MissionLogPersistenceData(),
+                Gold = new GoldPersistenceData(),
+                EquipmentLoadout = new EquipmentLoadoutPersistenceData(),
+                NpcProgress = new NpcProgressPersistenceData(),
+                RpgInventory = new InventoryPersistenceData { Capacity = 24 }
             };
         }
     }
@@ -162,6 +187,82 @@ namespace Lumbre.Game.Domain.Persistence
 
         [DataMember(Order = 3)]
         public EquipmentSlot? EquipmentSlot { get; set; }
+
+        [DataMember(Order = 4)]
+        public ItemCategory Category { get; set; }
+
+        [DataMember(Order = 5)]
+        public ItemRarity Rarity { get; set; }
+
+        [DataMember(Order = 6)]
+        public string Description { get; set; }
+
+        [DataMember(Order = 7)]
+        public int Quantity { get; set; }
+
+        [DataMember(Order = 8)]
+        public int MaxStack { get; set; }
+    }
+
+    [DataContract]
+    public sealed class MissionLogPersistenceData
+    {
+        public MissionLogPersistenceData()
+        {
+            Entries = new List<MissionEntryPersistenceData>();
+        }
+
+        [DataMember(Order = 1)]
+        public List<MissionEntryPersistenceData> Entries { get; set; }
+    }
+
+    [DataContract]
+    public sealed class MissionEntryPersistenceData
+    {
+        public MissionEntryPersistenceData()
+        {
+            Progress = new List<int>();
+        }
+
+        [DataMember(Order = 1)]
+        public string MissionId { get; set; }
+
+        [DataMember(Order = 2)]
+        public MissionLogState State { get; set; }
+
+        [DataMember(Order = 3)]
+        public List<int> Progress { get; set; }
+    }
+
+    [DataContract]
+    public sealed class GoldPersistenceData
+    {
+        [DataMember(Order = 1)]
+        public int Balance { get; set; }
+    }
+
+    [DataContract]
+    public sealed class EquipmentLoadoutPersistenceData
+    {
+        public EquipmentLoadoutPersistenceData()
+        {
+            Items = new List<InventoryItemPersistenceData>();
+        }
+
+        [DataMember(Order = 1)]
+        public List<InventoryItemPersistenceData> Items { get; set; }
+    }
+
+    [DataContract]
+    public sealed class NpcProgressPersistenceData
+    {
+        public NpcProgressPersistenceData()
+        {
+            InteractedNpcIds = new List<string>();
+        }
+
+        [DataMember(Order = 1)]
+        public List<string> InteractedNpcIds { get; set; }
     }
 
     [DataContract]

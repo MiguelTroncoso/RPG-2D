@@ -2,7 +2,9 @@ using System.IO;
 using Lumbre.Game.Application.Persistence;
 using Lumbre.Game.Client.Missions;
 using Lumbre.Game.Client.Player;
+using Lumbre.Game.Client.World;
 using Lumbre.Game.Domain.Constants;
+using Lumbre.Game.Domain.Economy;
 using Lumbre.Game.Domain.Events;
 using Lumbre.Game.Domain.Missions;
 using Lumbre.Game.Domain.Persistence;
@@ -30,6 +32,7 @@ namespace Lumbre.Game.Client.Progression
         private bool _initialized;
         private bool _hasPendingPosition;
         private Vector3 _pendingPosition;
+        private SaveGameData _pendingSprint2Data;
 
         public H5MissionRuntime MissionRuntime => missionRuntime;
         public H6ProgressionModel Progression => _progression;
@@ -47,6 +50,13 @@ namespace Lumbre.Game.Client.Progression
 
         private void Start()
         {
+            var sprint2Runtime = FindFirstObjectByType<H11WorldRuntime>();
+            if (_pendingSprint2Data != null && sprint2Runtime != null)
+            {
+                sprint2Runtime.Restore(_pendingSprint2Data);
+                _pendingSprint2Data = null;
+            }
+
             if (_hasPendingPosition && playerController != null)
             {
                 playerController.RestoreSafePosition(_pendingPosition);
@@ -139,6 +149,8 @@ namespace Lumbre.Game.Client.Progression
                 data.SafePosition = new SafePositionData(position.x, position.y, position.z);
             }
 
+            FindFirstObjectByType<H11WorldRuntime>()?.Capture(data);
+
             LastSaveResult = _saveRepository.Save(data);
             if (!LastSaveResult.Succeeded)
             {
@@ -201,6 +213,11 @@ namespace Lumbre.Game.Client.Progression
                 missionRuntime.Inventory,
                 data.EquippedItemId);
 
+            if (LastLoadStatus == SaveLoadStatus.Loaded)
+            {
+                _pendingSprint2Data = data;
+            }
+
             if (LastLoadStatus == SaveLoadStatus.Loaded
                 && data.SafePosition != null
                 && IsFinite(data.SafePosition.X)
@@ -231,8 +248,11 @@ namespace Lumbre.Game.Client.Progression
                 || domainEvent is MissionProgressChangedEvent
                 || domainEvent is MissionStateChangedEvent
                 || domainEvent is MissionRewardGrantedEvent
+                || domainEvent is Lumbre.Game.Domain.World.MissionRewardGrantedEvent
                 || domainEvent is ExperienceGainedEvent
-                || domainEvent is LevelUpEvent)
+                || domainEvent is LevelUpEvent
+                || domainEvent is Lumbre.Game.Domain.World.MissionLogChangedEvent
+                || domainEvent is GoldChangedEvent)
             {
                 _saveRequested = true;
             }

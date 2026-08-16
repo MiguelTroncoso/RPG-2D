@@ -1,27 +1,77 @@
 using System;
+using System.Collections.Generic;
 using Lumbre.Game.Domain.Persistence;
 
 namespace Lumbre.Game.Domain.Inventory
 {
     public enum EquipmentSlot
     {
-        Relic = 0
+        Relic = 0,
+        Weapon = 1,
+        Shield = 2,
+        Helmet = 3,
+        Armor = 4,
+        Boots = 5
+    }
+
+    public enum ItemCategory
+    {
+        Misc = 0,
+        Weapon = 1,
+        Armor = 2,
+        Consumable = 3,
+        Material = 4,
+        Food = 5,
+        Currency = 6
+    }
+
+    public enum ItemRarity
+    {
+        Common = 0,
+        Uncommon = 1,
+        Rare = 2,
+        Epic = 3,
+        Legendary = 4
     }
 
     public readonly struct InventoryItem : IEquatable<InventoryItem>
     {
         public InventoryItem(string itemId, string displayName, EquipmentSlot? equipmentSlot = null)
+            : this(itemId, displayName, equipmentSlot, ItemCategory.Misc, ItemRarity.Common,
+                string.Empty, 1, 1)
+        {
+        }
+
+        public InventoryItem(string itemId, string displayName, EquipmentSlot? equipmentSlot,
+            ItemCategory category, ItemRarity rarity, string description, int quantity,
+            int maxStack)
         {
             ItemId = itemId ?? string.Empty;
             DisplayName = displayName ?? string.Empty;
             EquipmentSlot = equipmentSlot;
+            Category = category;
+            Rarity = rarity;
+            Description = description ?? string.Empty;
+            Quantity = Math.Max(1, quantity);
+            MaxStack = Math.Max(1, maxStack);
         }
 
         public string ItemId { get; }
         public string DisplayName { get; }
         public EquipmentSlot? EquipmentSlot { get; }
+        public ItemCategory Category { get; }
+        public ItemRarity Rarity { get; }
+        public string Description { get; }
+        public int Quantity { get; }
+        public int MaxStack { get; }
         public bool IsValid => !string.IsNullOrWhiteSpace(ItemId);
         public bool IsEquippable => EquipmentSlot.HasValue;
+
+        public InventoryItem WithQuantity(int quantity)
+        {
+            return new InventoryItem(ItemId, DisplayName, EquipmentSlot, Category, Rarity,
+                Description, Math.Max(1, Math.Min(MaxStack, quantity)), MaxStack);
+        }
 
         public bool Equals(InventoryItem other)
         {
@@ -44,7 +94,10 @@ namespace Lumbre.Game.Domain.Inventory
         Added = 0,
         Duplicate = 1,
         Full = 2,
-        InvalidItem = 3
+        InvalidItem = 3,
+        Stacked = 4,
+        InvalidQuantity = 5,
+        MissingItem = 6
     }
 
     public readonly struct InventoryOperationResult
@@ -57,11 +110,17 @@ namespace Lumbre.Game.Domain.Inventory
 
         public InventoryOperationCode Code { get; }
         public int SlotIndex { get; }
-        public bool Succeeded => Code == InventoryOperationCode.Added;
+        public bool Succeeded => Code == InventoryOperationCode.Added
+            || Code == InventoryOperationCode.Stacked;
 
         public static InventoryOperationResult Added(int slotIndex)
         {
             return new InventoryOperationResult(InventoryOperationCode.Added, slotIndex);
+        }
+
+        public static InventoryOperationResult Stacked(int slotIndex)
+        {
+            return new InventoryOperationResult(InventoryOperationCode.Stacked, slotIndex);
         }
 
         public static InventoryOperationResult Failure(InventoryOperationCode code)
@@ -82,6 +141,22 @@ namespace Lumbre.Game.Domain.Inventory
 
         public int Capacity { get; }
         public int Count { get; private set; }
+        public int TotalQuantity
+        {
+            get
+            {
+                var total = 0;
+                for (var index = 0; index < _slots.Length; index++)
+                {
+                    if (_slots[index].HasValue)
+                    {
+                        total += _slots[index].Value.Quantity;
+                    }
+                }
+
+                return total;
+            }
+        }
 
         public InventoryItem? GetAt(int slotIndex)
         {
@@ -117,7 +192,12 @@ namespace Lumbre.Game.Domain.Inventory
                 {
                     ItemId = item.ItemId,
                     DisplayName = item.DisplayName,
-                    EquipmentSlot = item.EquipmentSlot
+                    EquipmentSlot = item.EquipmentSlot,
+                    Category = item.Category,
+                    Rarity = item.Rarity,
+                    Description = item.Description,
+                    Quantity = item.Quantity,
+                    MaxStack = item.MaxStack
                 });
             }
 
@@ -142,7 +222,12 @@ namespace Lumbre.Game.Domain.Inventory
                 TryAdd(new InventoryItem(
                     savedItem.ItemId,
                     savedItem.DisplayName,
-                    savedItem.EquipmentSlot));
+                    savedItem.EquipmentSlot,
+                    savedItem.Category,
+                    savedItem.Rarity,
+                    savedItem.Description,
+                    savedItem.Quantity <= 0 ? 1 : savedItem.Quantity,
+                    savedItem.MaxStack <= 0 ? 1 : savedItem.MaxStack));
             }
 
             return Count;
@@ -174,9 +259,28 @@ namespace Lumbre.Game.Domain.Inventory
                 return InventoryOperationResult.Failure(InventoryOperationCode.InvalidItem);
             }
 
-            if (Contains(item.ItemId))
+            if (item.Quantity <= 0)
             {
-                return InventoryOperationResult.Failure(InventoryOperationCode.Duplicate);
+                return InventoryOperationResult.Failure(InventoryOperationCode.InvalidQuantity);
+            }
+
+            var existingSlot = FindSlot(item.ItemId);
+            if (existingSlot >= 0)
+            {
+                var existing = _slots[existingSlot].Value;
+                if (existing.MaxStack <= 1 || item.MaxStack <= 1)
+                {
+                    return InventoryOperationResult.Failure(InventoryOperationCode.Duplicate);
+                }
+
+                var combined = Math.Min(existing.MaxStack, existing.Quantity + item.Quantity);
+                if (combined == existing.Quantity)
+                {
+                    return InventoryOperationResult.Failure(InventoryOperationCode.Full);
+                }
+
+                _slots[existingSlot] = existing.WithQuantity(combined);
+                return InventoryOperationResult.Stacked(existingSlot);
             }
 
             for (var index = 0; index < _slots.Length; index++)
@@ -192,6 +296,38 @@ namespace Lumbre.Game.Domain.Inventory
             }
 
             return InventoryOperationResult.Failure(InventoryOperationCode.Full);
+        }
+
+        public InventoryOperationResult TryRemove(string itemId, int quantity = 1)
+        {
+            if (quantity <= 0)
+            {
+                return InventoryOperationResult.Failure(InventoryOperationCode.InvalidQuantity);
+            }
+
+            var slot = FindSlot(itemId);
+            if (slot < 0)
+            {
+                return InventoryOperationResult.Failure(InventoryOperationCode.MissingItem);
+            }
+
+            var item = _slots[slot].Value;
+            if (quantity > item.Quantity)
+            {
+                return InventoryOperationResult.Failure(InventoryOperationCode.MissingItem);
+            }
+
+            if (quantity == item.Quantity)
+            {
+                _slots[slot] = null;
+                Count--;
+            }
+            else
+            {
+                _slots[slot] = item.WithQuantity(item.Quantity - quantity);
+            }
+
+            return InventoryOperationResult.Added(slot);
         }
 
         private int FindSlot(string itemId)
@@ -301,6 +437,88 @@ namespace Lumbre.Game.Domain.Inventory
         public void Clear()
         {
             _equippedItem = null;
+        }
+    }
+
+    public sealed class EquipmentLoadoutModel
+    {
+        private readonly InventoryItem?[] _slots = new InventoryItem?[6];
+
+        public InventoryItem? Get(EquipmentSlot slot)
+        {
+            var index = (int)slot;
+            return index >= 0 && index < _slots.Length ? _slots[index] : null;
+        }
+
+        public EquipmentOperationResult TryEquip(InventoryModel inventory, string itemId)
+        {
+            if (inventory == null || !inventory.TryGet(itemId, out var item))
+            {
+                return EquipmentOperationResult.Failure(EquipmentOperationCode.MissingItem);
+            }
+
+            if (!item.IsEquippable)
+            {
+                return EquipmentOperationResult.Failure(EquipmentOperationCode.NotEquippable);
+            }
+
+            var slot = (int)item.EquipmentSlot.Value;
+            if (slot < 0 || slot >= _slots.Length)
+            {
+                return EquipmentOperationResult.Failure(EquipmentOperationCode.WrongSlot);
+            }
+
+            _slots[slot] = item;
+            return EquipmentOperationResult.Success();
+        }
+
+        public IReadOnlyList<InventoryItemPersistenceData> Capture()
+        {
+            var result = new List<InventoryItemPersistenceData>();
+            for (var index = 0; index < _slots.Length; index++)
+            {
+                if (!_slots[index].HasValue)
+                {
+                    continue;
+                }
+
+                var item = _slots[index].Value;
+                result.Add(new InventoryItemPersistenceData
+                {
+                    ItemId = item.ItemId,
+                    DisplayName = item.DisplayName,
+                    EquipmentSlot = item.EquipmentSlot,
+                    Category = item.Category,
+                    Rarity = item.Rarity,
+                    Description = item.Description,
+                    Quantity = item.Quantity,
+                    MaxStack = item.MaxStack
+                });
+            }
+
+            return result;
+        }
+
+        public void Restore(InventoryModel inventory, IEnumerable<InventoryItemPersistenceData> data)
+        {
+            Clear();
+            if (inventory == null || data == null)
+            {
+                return;
+            }
+
+            foreach (var item in data)
+            {
+                if (item != null && !string.IsNullOrWhiteSpace(item.ItemId))
+                {
+                    TryEquip(inventory, item.ItemId);
+                }
+            }
+        }
+
+        public void Clear()
+        {
+            Array.Clear(_slots, 0, _slots.Length);
         }
     }
 }

@@ -11,7 +11,10 @@ namespace Lumbre.Game.Domain.Progression
     {
         Mordeluz = 0,
         MordeluzResonante = 1,
-        MissionCompleted = 2
+        MissionCompleted = 2,
+        Lobo = 3,
+        Golem = 4,
+        MiniBoss = 5
     }
 
     public enum ExperienceOperationCode
@@ -261,6 +264,15 @@ namespace Lumbre.Game.Domain.Progression
                     ExperienceSource.MissionCompleted,
                     "xp:mission:" + H5MissionModel.MissionId,
                     ProjectConstants.PlayerMissionExperience);
+                return;
+            }
+
+            if (domainEvent is Lumbre.Game.Domain.World.MissionRewardGrantedEvent sprint2Reward)
+            {
+                TryAwardExperience(
+                    ExperienceSource.MissionCompleted,
+                    "xp:mission:" + sprint2Reward.MissionId,
+                    sprint2Reward.Experience);
             }
         }
 
@@ -284,6 +296,24 @@ namespace Lumbre.Game.Domain.Progression
                         ExperienceSource.MordeluzResonante,
                         "xp:mordeluz-resonante:" + defeatedEvent.EntityId,
                         ProjectConstants.MordeluzResonanteExperience);
+                    break;
+                case CombatantKind.Lobo:
+                    TryAwardExperience(
+                        ExperienceSource.Lobo,
+                        "xp:lobo:" + defeatedEvent.EntityId,
+                        ProjectConstants.LoboExperience);
+                    break;
+                case CombatantKind.Golem:
+                    TryAwardExperience(
+                        ExperienceSource.Golem,
+                        "xp:golem:" + defeatedEvent.EntityId,
+                        ProjectConstants.GolemExperience);
+                    break;
+                case CombatantKind.MiniBoss:
+                    TryAwardExperience(
+                        ExperienceSource.MiniBoss,
+                        "xp:miniboss:" + defeatedEvent.EntityId,
+                        ProjectConstants.H11MiniBossExperience);
                     break;
             }
         }

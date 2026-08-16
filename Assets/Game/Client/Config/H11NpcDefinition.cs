@@ -1,0 +1,25 @@
+using UnityEngine;
+
+namespace Lumbre.Game.Client.Config
+{
+    public enum H11NpcRole
+    {
+        QuestGiver = 0,
+        Blacksmith = 1,
+        Merchant = 2,
+        Healer = 3,
+        Guard = 4,
+        Explorer = 5
+    }
+
+    [CreateAssetMenu(menuName = "Lumbre/NPC Definition", fileName = "NPC_")]
+    public sealed class H11NpcDefinition : ScriptableObject
+    {
+        public string npcId = "npc";
+        public string displayName = "NPC";
+        public H11NpcRole role;
+        [TextArea] public string dialogue = "Saludos, viajero.";
+        public Sprite icon;
+        public string[] missionIds;
+    }
+}

@@ -1,0 +1,218 @@
+using System.Text;
+using Lumbre.Game.Client.NPC;
+using Lumbre.Game.Client.World;
+using Lumbre.Game.Domain.World;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Lumbre.Game.Client.UI
+{
+    public sealed class H11RpgHud : MonoBehaviour
+    {
+        [SerializeField] private H11WorldRuntime worldRuntime;
+        [SerializeField] private H11PlayerInteractionController interactionController;
+        [SerializeField] private Text goldText;
+        [SerializeField] private Text missionText;
+        [SerializeField] private Text inventoryText;
+        [SerializeField] private Text statusText;
+        [SerializeField] private GameObject inventoryPanel;
+        private float _nextRefresh;
+
+        public void Configure(H11WorldRuntime runtime, H11PlayerInteractionController interaction,
+            Text gold, Text missions, Text inventory, Text status, GameObject inventoryRoot)
+        {
+            worldRuntime = runtime;
+            interactionController = interaction;
+            goldText = gold;
+            missionText = missions;
+            inventoryText = inventory;
+            statusText = status;
+            inventoryPanel = inventoryRoot;
+            if (UnityEngine.Application.isPlaying)
+            {
+                Refresh();
+            }
+        }
+
+        public void ToggleInventory()
+        {
+            if (inventoryPanel != null)
+            {
+                inventoryPanel.SetActive(!inventoryPanel.activeSelf);
+                Refresh();
+            }
+        }
+
+        public void TryBuyNearby()
+        {
+            var merchant = FindNearestMerchant();
+            SetStatus(merchant != null && merchant.BuyFirstAvailable()
+                ? "Compra realizada"
+                : "Acércate a un comerciante");
+            Refresh();
+        }
+
+        public void TrySellNearby()
+        {
+            var merchant = FindNearestMerchant();
+            if (merchant == null || worldRuntime == null)
+            {
+                SetStatus("Acércate a un comerciante");
+                return;
+            }
+
+            var item = worldRuntime.Inventory.GetAt(0);
+            SetStatus(item.HasValue && merchant.Sell(item.Value.ItemId)
+                ? "Venta realizada"
+                : "No hay objetos para vender");
+            Refresh();
+        }
+
+        public void TryEquipFirstAvailable()
+        {
+            if (worldRuntime == null)
+            {
+                SetStatus("Inventario no disponible");
+                return;
+            }
+
+            for (var index = 0; index < worldRuntime.Inventory.Capacity; index++)
+            {
+                var item = worldRuntime.Inventory.GetAt(index);
+                if (item.HasValue && item.Value.IsEquippable
+                    && worldRuntime.TryEquip(item.Value.ItemId))
+                {
+                    SetStatus("Objeto equipado: " + item.Value.DisplayName);
+                    Refresh();
+                    return;
+                }
+            }
+
+            SetStatus("No hay objetos equipables");
+        }
+
+        public void SetStatus(string message)
+        {
+            if (statusText != null)
+            {
+                statusText.text = message ?? string.Empty;
+            }
+        }
+
+        private void Update()
+        {
+            if (Time.unscaledTime < _nextRefresh)
+            {
+                return;
+            }
+
+            _nextRefresh = Time.unscaledTime + 0.25f;
+            Refresh();
+        }
+
+        private void Refresh()
+        {
+            if (worldRuntime == null)
+            {
+                return;
+            }
+
+            worldRuntime.Initialize();
+            if (worldRuntime.Wallet == null || worldRuntime.Inventory == null
+                || worldRuntime.MissionLog == null)
+            {
+                return;
+            }
+
+            if (goldText != null)
+            {
+                goldText.text = $"Oro  {worldRuntime.Wallet.Balance}";
+            }
+
+            if (missionText != null)
+            {
+                var missions = new StringBuilder("MISIONES\n");
+                foreach (var mission in worldRuntime.MissionLog.Snapshots)
+                {
+                    missions.Append(mission.State == MissionLogState.ReadyToTurnIn ? "✓ " : "• ")
+                        .Append(mission.Title).Append("\n");
+                    foreach (var objective in mission.Objectives)
+                    {
+                        missions.Append("  ")
+                            .Append(objective.Current).Append("/").Append(objective.Required)
+                            .Append(" ").Append(objective.TargetId).Append("\n");
+                    }
+                }
+
+                missionText.text = missions.ToString();
+            }
+
+            if (inventoryText != null)
+            {
+                var inventory = new StringBuilder("INVENTARIO\n");
+                for (var index = 0; index < worldRuntime.Inventory.Capacity; index++)
+                {
+                    var item = worldRuntime.Inventory.GetAt(index);
+                    if (!item.HasValue)
+                    {
+                        continue;
+                    }
+
+                    inventory.Append("• ").Append(item.Value.DisplayName)
+                        .Append(" [").Append(item.Value.Rarity).Append("]");
+                    if (item.Value.Quantity > 1)
+                    {
+                        inventory.Append(" x").Append(item.Value.Quantity);
+                    }
+
+                    inventory.Append("\n");
+                    if (!string.IsNullOrWhiteSpace(item.Value.Description))
+                    {
+                        inventory.Append("  ").Append(item.Value.Description).Append("\n");
+                    }
+                }
+
+                for (var slot = 0; slot <= 5; slot++)
+                {
+                    var equipped = worldRuntime.Loadout.Get((Lumbre.Game.Domain.Inventory.EquipmentSlot)slot);
+                    if (equipped.HasValue)
+                    {
+                        inventory.Append("EQUIPADO: ").Append(equipped.Value.DisplayName).Append("\n");
+                    }
+                }
+
+                inventoryText.text = inventory.ToString();
+            }
+
+            if (interactionController?.LastNpc != null && statusText != null
+                && !string.IsNullOrWhiteSpace(interactionController.LastNpc.LastMessage))
+            {
+                statusText.text = interactionController.LastNpc.LastMessage;
+            }
+        }
+
+        private H11MerchantController FindNearestMerchant()
+        {
+            if (interactionController == null)
+            {
+                return null;
+            }
+
+            var merchants = FindObjectsByType<H11MerchantController>(FindObjectsSortMode.None);
+            H11MerchantController nearest = null;
+            var distance = 2.5f;
+            foreach (var merchant in merchants)
+            {
+                var candidate = Vector2.Distance(interactionController.transform.position,
+                    merchant.transform.position);
+                if (candidate <= distance)
+                {
+                    nearest = merchant;
+                    distance = candidate;
+                }
+            }
+
+            return nearest;
+        }
+    }
+}

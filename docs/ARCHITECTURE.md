@@ -115,6 +115,34 @@ H10 conserva la separación de capas y añade solo adaptadores del cliente:
 
 La causa raíz de H10 fue el muestreo directo de `WasPressedThisFrame` en varios controladores, que podía perder la transición entregada por `OnScreenButton` en el siguiente update y no compartía la política de pausa/foco. El latch por acción y la puerta de estado corrigen ese borde sin introducir una autoridad paralela. La simulación sigue local/offline; una futura sesión autoritativa podrá validar las mismas intenciones y resultados en servidor.
 
+## Sprint 2 — mundo, inventario y economía
+
+H11–H13 mantienen la misma frontera. `Game.Domain/World` contiene el registro
+de misiones y sus objetivos; `Game.Domain/Inventory` contiene stacks y slots;
+`Game.Domain/Loot` resuelve tablas deterministas; y
+`Game.Domain/Economy` contiene el monedero y sus operaciones. Los ScriptableObjects
+de `Assets/Game/Config/Sprint2` son configuración, no autoridad: se convierten a
+modelos puros al inicializar `H11WorldRuntime`.
+
+Los NPC (`H11NpcController`) comparten interacción por proximidad y publican
+eventos. `H11EnemyController` adapta estadísticas configurables a la base de
+combate H4; `H11EnemyRespawnPool` controla el ciclo de reaparición. El HUD H11
+solo llama casos de uso del runtime para comprar, vender o equipar y muestra
+snapshots de misión, inventario y oro.
+
+La persistencia amplía los DTOs de `SaveGameData` a schema v2 con migración en
+memoria para v1. El repositorio JSON sigue siendo local y reemplazable por una
+sesión remota futura. XP de las recompensas H11 vuelve a entrar por
+`H6ProgressionModel`, evitando una segunda autoridad de progresión.
+
+La escena no debe contener scripts serializados como `MonoScript` embebidos ni
+referencias locales sin GUID. Esta regla quedó reforzada durante Sprint 2:
+`H11EnemyEventBridge` se mantiene como archivo independiente con GUID externo,
+porque el formato embebido provocó el crash nativo
+`CachedReader::OutOfBoundsError` al cargar `VerticalSlice` en Android. Los
+builders deben auditar esta condición junto con IDs locales sin resolver antes
+de generar un APK.
+
 ## Riesgos pendientes
 
 La interfaz de sesión no define aún serialización, autenticación, reconciliación, tick rate ni transporte. Es intencional: esas decisiones pertenecen al spike online posterior a la demo y no deben simularse en H9. Los modelos de combate, habilidades, misión, inventario y progresión son puros y el cliente solo los adapta; una futura sesión autoritativa deberá recalcular Calor, cooldown, duración, daño, salud, muerte, progreso, XP, nivel, entrega y equipamiento en servidor. El save local y las preferencias H8 quedan como formatos locales de transición controlada, no como autoridad online.

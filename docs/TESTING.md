@@ -475,3 +475,60 @@ física de ATK/DEF/AOE por ADB queda pendiente porque Android 16 bloquea
 - no se introducen tienda, economía, monedas, crafting, profesiones, más niveles, nube, cuentas, multiplayer ni networking.
 
 El paquete oficial Cinemachine 3.1.7 puede emitir un warning de referencia de una muestra HDRP opcional (`ExposeHDRPInternals`) al importar sus archivos de editor; no corresponde a código del proyecto, no bloquea la compilación ni aparece como error de script. Se conserva visible para no ocultar señales del entorno.
+
+## Sprint 2 — H11/H12/H13
+
+El builder completo se ejecuta con:
+
+```bash
+UNITY="/Applications/Unity/Hub/Editor/6000.3.20f1/Unity.app/Contents/MacOS/Unity"
+PROJECT="/Users/migueltroncoso/Documents/Juego 2D"
+
+"$UNITY" -batchmode -nographics -quit -projectPath "$PROJECT" \
+  -executeMethod Lumbre.Game.Editor.Sprint2WorldBuilder.Build \
+  -logFile /tmp/lumbre-sprint2-build.log
+
+"$UNITY" -batchmode -nographics -quit -projectPath "$PROJECT" \
+  -executeMethod Lumbre.Game.Editor.Sprint2WorldBuilder.Validate \
+  -logFile /tmp/lumbre-sprint2-validate.log
+```
+
+`Build` y `Validate` deben repetirse una segunda vez. La validación revisa seis
+NPC, tres enemigos Sprint 2, cinco zonas, el pool de respawn, ScriptableObjects
+y la compatibilidad de la escena H3–H10.
+
+Para las suites completas se debe omitir `-quit`: Unity Test Framework cierra el
+proceso al escribir el XML. Los XML finales deben registrar total, pasados,
+fallidos, ignorados y código de salida. Los APK y logs permanecen fuera del
+repositorio.
+
+Resultado final verificado en Unity 6000.3.20f1:
+
+- dos ciclos `Build` → `Validate`, ambos con código de salida 0;
+- EditMode: 52/52 pasados, 0 fallidos, 0 ignorados, código 0;
+- PlayMode: 48/48 pasados, 0 fallidos, 0 ignorados, código 0;
+- XML: `/tmp/lumbre-sprint2-final-editmode.xml` y
+  `/tmp/lumbre-sprint2-final-playmode.xml`;
+- el entorno aún puede mostrar el warning de `build-server` por ausencia del
+  .NET SDK, pero no impidió generar XML ni ejecutar las suites.
+
+## Sprint 2 — validación Android y crash de serialización
+
+El APK final `Builds/Android/LumbreDeNacar-v0.8.1-Sprint2.apk` tiene 78,453,853
+bytes y SHA-256
+`6d3a47d9b505a318c2ec26d28f95fbf59db5241268d996605286043ea8e0c28b`. Se instaló
+por USB en el Xiaomi Redmi `24090RA29G`, Android 16, y se inició con el package
+`com.LumbredeNacarStudio.LumbredeNcar`. El proceso permaneció activo durante la
+observación y llegó a VerticalSlice con jugador, cámara y HUD inicializados.
+
+El logcat previo demostró `CachedReader::OutOfBoundsError` en
+`LoadSceneOperation::Perform`: la escena contenía un `MonoScript` embebido de
+`H11EnemyEventBridge` con referencias locales sin GUID. Tras mover el puente a
+un archivo independiente, la auditoría de `VerticalSlice.unity` quedó sin
+scripts embebidos ni IDs locales sin resolver y el logcat posterior no contiene
+marcadores fatales. El logcat completo está fuera del repositorio en
+`/tmp/lumbre-sprint2-final-android-logcat.txt`.
+
+La evidencia cubre instalación y arranque físico. La interacción manual de
+todos los NPC, misiones, loot, inventario, comercio y guardado, junto con
+Profiler/ADB prolongado, queda pendiente de revisión del propietario.

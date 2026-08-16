@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 468f7bddfe1774aacb57ff1cd7c1aded, type: 3}
+  m_Name: Mission_Mines
+  m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11MissionDefinitionAsset
+  missionId: mission-mines
+  title: Eco de las minas
+  description: "Explora la entrada de la cueva y derrota al guardi\xE1n."
+  objectives:
+  - type: 0
+    targetId: npc-explorer
+    requiredAmount: 1
+  - type: 3
+    targetId: CaveEntrance
+    requiredAmount: 1
+  - type: 1
+    targetId: MiniBoss
+    requiredAmount: 1
+  experienceReward: 80
+  goldReward: 100
+  rewardItemId: wooden-shield

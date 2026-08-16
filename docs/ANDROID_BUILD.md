@@ -199,3 +199,45 @@ durante cinco minutos sin crash nativo. Android 16 bloqueó la inyección ADB de
 toques, por lo que ATK/DEF/AOE aún requieren comprobación manual. El detalle
 está en `Docs/Validation/H10.3/physical-validation.md`; H10.3 no se declara
 aprobado.
+
+## Sprint 2 — APK Android
+
+`Sprint2WorldBuilder.BuildAndroidDevelopment` ejecuta Build y Validate, habilita
+ARM64, OpenGLES3, Development Build, Allow Debugging y Clean Build Cache, y
+genera el artefacto local ignorado:
+
+```bash
+"/Applications/Unity/Hub/Editor/6000.3.20f1/Unity.app/Contents/MacOS/Unity" \
+  -batchmode -nographics -quit \
+  -projectPath "/Users/migueltroncoso/Documents/Juego 2D" \
+  -executeMethod Lumbre.Game.Editor.Sprint2WorldBuilder.BuildAndroidDevelopment \
+  -logFile /tmp/lumbre-sprint2-android-build.log
+```
+
+Salida verificada en la estación de desarrollo:
+
+```text
+Builds/Android/LumbreDeNacar-v0.8.1-Sprint2.apk
+Size: 78,453,853 bytes
+SHA-256: 6d3a47d9b505a318c2ec26d28f95fbf59db5241268d996605286043ea8e0c28b
+```
+
+El APK final se instaló por USB en Xiaomi Redmi `24090RA29G`, Android 16
+(1220×2712 físico; ejecución landscape 2712×1220). El proceso permaneció activo
+después del arranque y el logcat confirmó:
+
+- `[BOOT] Bootstrap Awake` y `[BOOT] Bootstrap Start`;
+- `[BOOT] Loading VerticalSlice` y `[BOOT] VerticalSlice activated`;
+- jugador, cámara y HUD inicializados;
+- ausencia de `CachedReader::OutOfBoundsError`, `SIGTRAP`, `Fatal signal`,
+  `FATAL EXCEPTION` y `Missing script`.
+
+El crash previo provenía de un `MonoScript` embebido de `H11EnemyEventBridge`
+en `VerticalSlice.unity`, referenciado mediante IDs locales sin GUID. El puente
+ahora es un script independiente con GUID externo; la escena final no contiene
+`MonoScript` embebidos ni IDs locales sin resolver. El logcat completo se
+conserva fuera del repositorio en `/tmp/lumbre-sprint2-final-android-logcat.txt`.
+
+La validación física de los flujos RPG completos y el perfilado prolongado de
+rendimiento aún deben registrarse por separado. El APK permanece ignorado por
+Git y no se publica en GitHub.

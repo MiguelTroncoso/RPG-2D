@@ -2,7 +2,7 @@
 
 Documento de orientación inicial para un MMORPG 2D isométrico, original y orientado primero a Android.
 
-> Estado: v0.8.1 Alpha · H10 FINALIZADO — gameplay polish validado con observaciones de inyección táctil ADB. H0–H9.2 estables.
+> Estado: v0.8.1 Alpha · Sprint 2 H11–H13 implementado técnicamente, pendiente de revisión física de los flujos RPG. H0–H10 estables.
 
 ## Resumen
 
@@ -51,11 +51,14 @@ La propuesta no intenta ganar por tamaño desde el primer día. El objetivo inic
 - [H10 player control and touch combat](docs/H10_PLAYER_CONTROL_AND_COMBAT.md): locomoción 8-direcciones, input unificado, acciones táctiles y regresiones.
 - [H10.3 validation](Docs/Validation/H10.3/acceptance-matrix.md): locomoción corporal, ataque visible por fases, reacción de golpe y evidencia Android.
 - [H10 final validation](Docs/Validation/H10-Final/physical-validation.md): cierre de gameplay polish, pruebas, APK y arranque físico Android.
+- [H11 living world](docs/H11_LIVING_WORLD.md): NPC escalables, misiones múltiples, enemigos, respawn y zonas.
+- [H12 inventory](docs/H12_INVENTORY.md): objetos configurables, stacks, loot, equipamiento y persistencia v2.
+- [H13 economy](docs/H13_ECONOMY.md): oro, comerciante, compras, ventas y recompensas integradas con XP.
 
 ## Qué no se implementa todavía
 
-H10 conserva el alcance del vertical slice y cierra con una única pasada de polish: locomoción con aceleración/desaceleración calibrada, cuerpo y ataque legibles, reacción de impacto, cámara amortiguada, HUD, audio y optimizaciones puntuales. No implementa crafting, tienda, economía, monedas, profesiones, atributos avanzados, más niveles, varias partidas, nube, cuentas, login, backend online, networking, servidor, multiplayer, nuevos enemigos, mapas, misiones, habilidades ni arte final de producción. El APK inicia correctamente y la validación visual física está confirmada; Android 16 bloquea la inyección ADB de toques, por lo que ATK/DEF/AOE requieren comprobación manual. H10 queda cerrado y no se reabre salvo bugs críticos. H11 todavía no se inicia.
+H10 queda cerrado salvo bugs críticos. Sprint 2 añade contenido local de demostración: NPC, misiones múltiples, enemigos Lobo/Gólem/Guardián, zonas, loot, inventario RPG, equipamiento, oro y comerciante. Todavía no implementa backend online, networking, multiplayer, crafting, mercado entre jugadores ni monetización. La presentación sigue siendo provisional y la revisión física debe comprobar los flujos RPG completos en el dispositivo.
 
 ## Próximo paso propuesto
 
-La siguiente acción queda fuera de H10: revisión técnica del repositorio y, posteriormente, planificación de H11. No se reabre H10 salvo bugs críticos y se mantiene la versión v0.8.1 Alpha.
+El siguiente paso es la revisión técnica del Sprint 2 y la validación física de los flujos NPC → misión → combate → loot → inventario → comerciante → guardado. No se inicia H14 ni se cambia la versión v0.8.1 Alpha.

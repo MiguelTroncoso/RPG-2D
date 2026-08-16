@@ -51,6 +51,15 @@ namespace Lumbre.Game.Infrastructure.Local
                     return Corrupt("Save file did not contain a save object.");
                 }
 
+                if (data.SchemaVersion == 1)
+                {
+                    UpgradeFromVersion1(data);
+                    return new SaveLoadResult(
+                        SaveLoadStatus.Loaded,
+                        data,
+                        "Save schema v1 migrated in memory to v2.");
+                }
+
                 if (data.SchemaVersion != SaveSchema.CurrentVersion)
                 {
                     return new SaveLoadResult(
@@ -60,6 +69,7 @@ namespace Lumbre.Game.Infrastructure.Local
                         + $"expected {SaveSchema.CurrentVersion}.");
                 }
 
+                EnsureOptionalData(data);
                 return new SaveLoadResult(SaveLoadStatus.Loaded, data, string.Empty);
             }
             catch (Exception exception) when (exception is IOException
@@ -126,6 +136,40 @@ namespace Lumbre.Game.Infrastructure.Local
             using (var stream = new MemoryStream(Encoding.UTF8.GetBytes(json)))
             {
                 return serializer.ReadObject(stream) as SaveGameData;
+            }
+        }
+
+        private static void UpgradeFromVersion1(SaveGameData data)
+        {
+            EnsureOptionalData(data);
+            data.SchemaVersion = SaveSchema.CurrentVersion;
+        }
+
+        private static void EnsureOptionalData(SaveGameData data)
+        {
+            if (data.MissionLog == null)
+            {
+                data.MissionLog = new MissionLogPersistenceData();
+            }
+
+            if (data.Gold == null)
+            {
+                data.Gold = new GoldPersistenceData();
+            }
+
+            if (data.EquipmentLoadout == null)
+            {
+                data.EquipmentLoadout = new EquipmentLoadoutPersistenceData();
+            }
+
+            if (data.NpcProgress == null)
+            {
+                data.NpcProgress = new NpcProgressPersistenceData();
+            }
+
+            if (data.RpgInventory == null)
+            {
+                data.RpgInventory = new InventoryPersistenceData { Capacity = 24 };
             }
         }
 

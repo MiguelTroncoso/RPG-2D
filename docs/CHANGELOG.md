@@ -1,5 +1,57 @@
 # Changelog técnico
 
+## 2026-08-15 — Sprint 2: mundo vivo, inventario y economía — v0.8.1 Alpha
+
+### Incluido
+
+- H11: seis NPC escalables, conversaciones por proximidad, múltiples misiones
+  con objetivos de hablar, derrotar, recoger y visitar, tres enemigos nuevos,
+  cinco zonas y pool configurable de respawn.
+- H12: ScriptableObjects para objetos y loot, categorías, rarezas, stacks,
+  descripciones, inventario de 24 espacios y seis slots de equipamiento.
+- H13: oro, comerciante con compra/venta, recompensas de misión en XP/oro/item
+  y guardado local integrado con schema v2 y migración desde v1.
+- Builder `Sprint2WorldBuilder` idempotente y configuración Android de desarrollo.
+
+### Validación técnica
+
+- Dos ciclos `Sprint2WorldBuilder.Build` → `Validate` completados sin duplicar
+  HUD, NPC, enemigos, zonas ni pool.
+- EditMode: 52/52 pasados, 0 fallidos, 0 ignorados; XML final fuera del
+  repositorio: `/tmp/lumbre-sprint2-final-editmode.xml`.
+- PlayMode: 48/48 pasados, 0 fallidos, 0 ignorados; XML final fuera del
+  repositorio: `/tmp/lumbre-sprint2-final-playmode.xml`.
+- APK `Builds/Android/LumbreDeNacar-v0.8.1-Sprint2.apk` generado para ARM64,
+  OpenGLES3, Development Build, Allow Debugging y Clean Build Cache.
+- Artefacto final: 78,453,853 bytes; SHA-256
+  `6d3a47d9b505a318c2ec26d28f95fbf59db5241268d996605286043ea8e0c28b`.
+- Instalación y arranque físico verificados por USB en Xiaomi Redmi `24090RA29G`,
+  Android 16, pantalla física 1220×2712 y ejecución landscape 2712×1220.
+  El logcat final confirmó Bootstrap, carga y activación de VerticalSlice,
+  jugador, cámara y HUD, sin `CachedReader`, `OutOfBounds`, `SIGTRAP`, `Fatal
+  signal`, `FATAL EXCEPTION` ni `Missing script`.
+
+### Causa raíz del crash Android previo
+
+- El APK anterior serializaba un `MonoScript` embebido de `H11EnemyEventBridge`
+  dentro de `VerticalSlice.unity`, con referencias locales sin GUID. Unity
+  fallaba en `CachedReader::OutOfBoundsError` durante
+  `LoadSceneOperation::Perform`.
+- El puente se movió a `H11EnemyEventBridge.cs` como script independiente con
+  GUID externo. La auditoría final de la escena encontró 816 objetos únicos,
+  cero IDs locales sin resolver y ningún `MonoScript` embebido.
+- La captura física se conserva como evidencia de arranque y composición
+  provisional; todavía falta completar manualmente cada flujo RPG y el
+  perfilado prolongado.
+
+### Estado
+
+**SPRINT 2 IMPLEMENTADO TÉCNICAMENTE CON OBSERVACIONES:** H11, H12 y H13 están
+implementados y sus regresiones automáticas están verdes. La revisión física
+completa de NPC → misión → combate → loot → inventario → comerciante → guardado
+y el perfilado prolongado siguen pendientes. Se mantiene `v0.8.1 Alpha`; no se
+inicia un sprint posterior.
+
 ## 2026-08-15 — H10 cierre final de gameplay polish — v0.8.1 Alpha
 
 ### Incluido

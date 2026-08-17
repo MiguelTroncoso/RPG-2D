@@ -1,0 +1,329 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4613372537318375807
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4772720164124520915}
+  - component: {fileID: 2700320950035838513}
+  - component: {fileID: 8983854204111457123}
+  - component: {fileID: 4277825849965663574}
+  - component: {fileID: 173506443375560077}
+  - component: {fileID: 4013385086293483197}
+  - component: {fileID: 2211091005013686776}
+  - component: {fileID: 8877645813320939641}
+  - component: {fileID: 4363152222520606852}
+  - component: {fileID: 3659171133383848787}
+  - component: {fileID: 7913422777756833032}
+  - component: {fileID: 6089573764930805115}
+  - component: {fileID: 3957871772984334770}
+  - component: {fileID: 4463362779910187954}
+  m_Layer: 10
+  m_Name: Player
+  m_TagString: Player
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4772720164124520915
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4613372537318375807}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!50 &2700320950035838513
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4613372537318375807}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 0
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 1
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 4
+--- !u!58 &8983854204111457123
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4613372537318375807}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_Radius: 0.24
+--- !u!114 &4277825849965663574
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4613372537318375807}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1f92592827ac458ca86677b67e71a8b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Player.H3PlayerInputReader
+  actionsAsset: {fileID: 0}
+  actionMapName: Player
+  moveActionName: Move
+  attackActionName: Attack
+  defenseActionName: Defense
+  areaAttackActionName: AreaAttack
+  interactActionName: Interact
+  equipActionName: Equip
+--- !u!114 &173506443375560077
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4613372537318375807}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 158c1e92f6725447bb44455cf89c8d1f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.AlphaOne.AlphaOnePlayerController
+  movementSpeed: 3.2
+  acceleration: 18
+  deceleration: 24
+  respawnPoint: {fileID: 0}
+  worldMargin: 1.25
+--- !u!114 &4013385086293483197
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4613372537318375807}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da68f753e8757481abee65a1b2d2d55c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Combat.H4CombatHealth
+  maxHealth: 160
+--- !u!114 &2211091005013686776
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4613372537318375807}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 134c462399c86401baee349ee8f260a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Combat.H4BasicAttacker
+  damage: 25
+  cooldownSeconds: 0.55
+  sourceId: alpha-one-basic
+--- !u!114 &8877645813320939641
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4613372537318375807}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 28a155614b57c4d0c86bb50004405333, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Combat.H4PlayerCombatController
+  targetLayers:
+    serializedVersion: 2
+    m_Bits: 16384
+  attackRange: 1.6
+--- !u!114 &4363152222520606852
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4613372537318375807}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68fe81ebf30cb462886ff9583e9cc52e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Combat.H4BAbilityFeedback
+  defenseColor: {r: 0.25, g: 0.85, b: 1, a: 1}
+  areaColor: {r: 1, g: 0.28, b: 0.85, a: 1}
+  ringDuration: 0.25
+--- !u!114 &3659171133383848787
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4613372537318375807}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b0ff47f93a3846429938307d510d7a4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Combat.H4BPlayerAbilityController
+  targetLayers:
+    serializedVersion: 2
+    m_Bits: 16384
+  maxHeat: 100
+  initialHeat: 0
+  heatPerBasicAttack: 25
+  defenseDuration: 1.5
+  defenseCooldown: 4
+  defenseDamageReduction: 0.65
+  areaHeatCost: 50
+  areaDamage: 45
+  areaRadius: 2.2
+  areaCooldown: 2.5
+--- !u!114 &7913422777756833032
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4613372537318375807}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 757799146675b451e8fbebddd2987ca1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Player.H10PlayerActionStateController
+--- !u!114 &6089573764930805115
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4613372537318375807}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3327adc2ea0c7492aa48d5a9ec274baf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.AlphaOne.AlphaOneInteractionController
+--- !u!212 &3957871772984334770
+SpriteRenderer:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4613372537318375807}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 20
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 1, y: 1}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 0
+  m_SpriteSortPoint: 0
+--- !u!114 &4463362779910187954
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4613372537318375807}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90143790171cc40b7bb0d8745d0bd30a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.AlphaOne.AlphaOneClassVisual
+  guardian: {fileID: 0}
+  ranger: {fileID: 0}
+  arcanist: {fileID: 0}
+  stalker: {fileID: 0}

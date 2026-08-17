@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 468f7bddfe1774aacb57ff1cd7c1aded, type: 3}
+  m_Name: side-18
+  m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11MissionDefinitionAsset
+  missionId: side_18
+  title: Un mensaje en la mina
+  description: 'Una tarea con consecuencias visibles para la comunidad: Un mensaje
+    en la mina.'
+  objectives:
+  - type: 3
+    targetId: World_Cemetery
+    requiredAmount: 1
+  experienceReward: 120
+  goldReward: 63
+  rewardItemId: consumable_pocion_menor
+  category: Side
+  repeatable: 0
+  prerequisiteMissionId: 

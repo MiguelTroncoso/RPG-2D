@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ac8c2dfcf80543efaa306200911daf1, type: 3}
+  m_Name: enemy-15
+  m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11EnemyDefinitionAsset
+  enemyId: enemy_arana_humeda
+  displayName: "Ara\xF1a H\xFAmeda"
+  combatantKind: 5
+  maxHealth: 171
+  damage: 35
+  movementSpeed: 1.55
+  detectionRange: 5.7
+  attackRange: 1.6
+  attackCooldown: 1.4
+  experience: 68
+  patrolRadius: 4
+  patrolInterval: 3.8
+  behaviorProfile: Swarm
+  abilityName: Pulso elemental
+  zoneId: World_Swamp
+  defense: 0.25
+  isBoss: 0
+  lootTable: {fileID: 11400000, guid: 500f0c71835ef4d38be76b17356adc25, type: 2}

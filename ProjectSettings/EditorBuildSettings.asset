@@ -11,5 +11,56 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Game/Scenes/VerticalSlice.unity
     guid: 1672ef125e0d4416c81734ed854a0f29
+  - enabled: 1
+    path: Assets/Game/Scenes/MainMenu.unity
+    guid: 443337c8bda1e479d9a1bb19942ec87d
+  - enabled: 1
+    path: Assets/Game/Scenes/CharacterSelect.unity
+    guid: a52e2f3e8a7854418915b34b80d059c6
+  - enabled: 1
+    path: Assets/Game/Scenes/AlphaOne/World_Bastion.unity
+    guid: 00000000000000000000000000000000
+  - enabled: 1
+    path: Assets/Game/Scenes/AlphaOne/World_Forest.unity
+    guid: 00000000000000000000000000000000
+  - enabled: 1
+    path: Assets/Game/Scenes/AlphaOne/World_DeepForest.unity
+    guid: 00000000000000000000000000000000
+  - enabled: 1
+    path: Assets/Game/Scenes/AlphaOne/World_Road.unity
+    guid: 00000000000000000000000000000000
+  - enabled: 1
+    path: Assets/Game/Scenes/AlphaOne/World_Swamp.unity
+    guid: 00000000000000000000000000000000
+  - enabled: 1
+    path: Assets/Game/Scenes/AlphaOne/World_Mines.unity
+    guid: 00000000000000000000000000000000
+  - enabled: 1
+    path: Assets/Game/Scenes/AlphaOne/World_Caves.unity
+    guid: 00000000000000000000000000000000
+  - enabled: 1
+    path: Assets/Game/Scenes/AlphaOne/World_Cemetery.unity
+    guid: 00000000000000000000000000000000
+  - enabled: 1
+    path: Assets/Game/Scenes/AlphaOne/World_Port.unity
+    guid: 00000000000000000000000000000000
+  - enabled: 1
+    path: Assets/Game/Scenes/AlphaOne/World_MainCity.unity
+    guid: 00000000000000000000000000000000
+  - enabled: 1
+    path: Assets/Game/Scenes/AlphaOne/World_Fortress.unity
+    guid: 00000000000000000000000000000000
+  - enabled: 1
+    path: Assets/Game/Scenes/AlphaOne/World_Arena.unity
+    guid: 00000000000000000000000000000000
+  - enabled: 1
+    path: Assets/Game/Scenes/AlphaOne/Dungeon_ResonantDepths.unity
+    guid: 00000000000000000000000000000000
+  - enabled: 1
+    path: Assets/Game/Scenes/AlphaOne/Dungeon_ForgottenCrypt.unity
+    guid: 00000000000000000000000000000000
+  - enabled: 1
+    path: Assets/Game/Scenes/AlphaOne/Dungeon_NacreTemple.unity
+    guid: 00000000000000000000000000000000
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

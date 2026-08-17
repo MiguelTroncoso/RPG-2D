@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94f45f62f8d484f99b3fc2d51639fe46, type: 3}
+  m_Name: npc-19
+  m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11NpcDefinition
+  npcId: npc_mila_la_sacerdotisa
+  displayName: Mila la Sacerdotisa
+  role: 14
+  dialogue: "Saludos, viajero. Soy Mila la Sacerdotisa; este lugar es peque\xF1o,
+    pero sus problemas no lo son."
+  greetingDialogue: "Saludos, viajero. Soy Mila la Sacerdotisa; este lugar es peque\xF1o,
+    pero sus problemas no lo son."
+  activeMissionDialogue: El encargo sigue abierto. La frontera necesita pasos firmes.
+  completedMissionDialogue: Tu ayuda cambia este lugar. Recibe lo que ganaste.
+  icon: {fileID: 0}
+  iconGlyph: "\u2726"
+  missionIds:
+  - main_19

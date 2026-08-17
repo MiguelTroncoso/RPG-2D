@@ -119,6 +119,47 @@ completa de NPC → misión → combate → loot → inventario → comerciante 
 y el perfilado prolongado siguen pendientes. Se mantiene `v0.8.1 Alpha`; no se
 inicia un sprint posterior.
 
+## 2026-08-16 — Alpha 1.0: reconstrucción completa offline — v1.0.0 Alpha
+
+### Incluido
+
+- Nueva rama de producción offline con menú principal, selección de personaje y
+  15 escenas de mundo/mazmorra conectadas por portales y checkpoints.
+- Composición isométrica con Grid/Tilemap, TilemapCollider2D, CompositeCollider2D,
+  cámara Cinemachine con confiner, navegación física y zonas mayores que una
+  pantalla.
+- Arte original procedural de estilo pixel-fantasy para terreno, props, actores,
+  clases, enemigos, jefes, loot y señalización; se mantiene como arte base de
+  Alpha, no como pack final.
+- Catálogo generado de 150 objetos, 90 misiones, 30 NPC, 33 definiciones de
+  enemigos/jefes, 33 tablas de loot, 30 recetas y 11 prefabs reutilizables.
+- Flujo local de personaje, combate H3–H10, diálogo, misiones, inventario de 24
+  espacios, equipamiento, loot, oro, tienda, crafting, guardado JSON y carga.
+- `AndroidSerializationGuard` aplicado también a los componentes Alpha 1.0; el
+  estado runtime se reconstruye y la escena persiste solamente configuración.
+
+### Validación técnica
+
+- Unity 6000.3.20f1 compiló sin errores de código del proyecto.
+- `AlphaOneBuilder.Build` y `Validate` completados; la validación confirmó 17
+  escenas, 150 objetos, 90 misiones, 30 NPC, 33 enemigos, 30 recetas y 11
+  prefabs.
+- EditMode: 58/58 pasados, 0 fallidos, 0 ignorados; XML fuera del repositorio:
+  `/tmp/lumbre-alpha1-editmode-final3.xml`.
+- PlayMode: 53/53 pasados, 0 fallidos, 0 ignorados; XML fuera del repositorio:
+  `/tmp/lumbre-alpha1-playmode-final3.xml`.
+- APK local `Builds/Android/LumbreDeNacar-v1.0.0-Alpha.apk`, ARM64, OpenGLES3,
+  landscape, Development Build, Allow Debugging y Clean Build Cache; 79,387,101
+  bytes; SHA-256 `ae40fcd794a9e5270f19dfef18de24573d4216676c22d537dd8aba03f8941891`.
+- No se usó ADB ni se realizó instalación o prueba física Android en esta
+  entrega; queda pendiente para el propietario.
+
+### Estado
+
+**LISTO PARA REVISIÓN TÉCNICA Y PRUEBA FÍSICA:** la Alpha 1.0 queda construida
+en la rama de reconstrucción. Los límites conocidos están en
+`docs/KNOWN_LIMITATIONS.md`; no se modificó `main`.
+
 ## 2026-08-15 — H10 cierre final de gameplay polish — v0.8.1 Alpha
 
 ### Incluido

@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ac8c2dfcf80543efaa306200911daf1, type: 3}
+  m_Name: enemy-08
+  m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11EnemyDefinitionAsset
+  enemyId: enemy_espiritu_verde
+  displayName: "Esp\xEDritu Verde"
+  combatantKind: 9
+  maxHealth: 108
+  damage: 21
+  movementSpeed: 1.15
+  detectionRange: 6.3
+  attackRange: 1.6
+  attackCooldown: 1.65
+  experience: 40
+  patrolRadius: 5
+  patrolInterval: 2.8
+  behaviorProfile: Patrol
+  abilityName: Mordida
+  zoneId: World_DeepForest
+  defense: 0.145
+  isBoss: 0
+  lootTable: {fileID: 11400000, guid: 0a69af75438ca4db0a6b6914b4f76791, type: 2}

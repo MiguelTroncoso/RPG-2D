@@ -5,8 +5,14 @@ namespace Lumbre.Game.Domain.Constants
         public const string ProductName = "Lumbre de Nácar";
         public const string BootstrapScenePath = "Assets/Game/Scenes/Bootstrap.unity";
         public const string VerticalSliceScenePath = "Assets/Game/Scenes/VerticalSlice.unity";
+        public const string MainMenuScenePath = "Assets/Game/Scenes/MainMenu.unity";
+        public const string CharacterSelectScenePath = "Assets/Game/Scenes/CharacterSelect.unity";
+        public const string AlphaOneSceneFolder = "Assets/Game/Scenes/AlphaOne";
         public const string BootstrapSceneName = "Bootstrap";
         public const string VerticalSliceSceneName = "VerticalSlice";
+        public const string MainMenuSceneName = "MainMenu";
+        public const string CharacterSelectSceneName = "CharacterSelect";
+        public const string AlphaOneStartingSceneName = "World_Bastion";
 
         public const int GreyboxGridWidth = 32;
         public const int GreyboxGridHeight = 20;

@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ac8c2dfcf80543efaa306200911daf1, type: 3}
+  m_Name: boss-01
+  m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11EnemyDefinitionAsset
+  enemyId: boss_matriarca_de_seda
+  displayName: Matriarca de Seda
+  combatantKind: 13
+  maxHealth: 550
+  damage: 28
+  movementSpeed: 0.55
+  detectionRange: 8
+  attackRange: 2.2
+  attackCooldown: 1.4
+  experience: 300
+  patrolRadius: 1
+  patrolInterval: 4
+  behaviorProfile: BossTelegraphPhase
+  abilityName: "Golpe de \xE1rea telegrafiado"
+  zoneId: World_Forest
+  defense: 0.25
+  isBoss: 1
+  lootTable: {fileID: 11400000, guid: a404efac65a794c9db5edce44930a4cf, type: 2}

@@ -582,3 +582,24 @@ marcadores fatales. El logcat completo está fuera del repositorio en
 La evidencia cubre instalación y arranque físico. La interacción manual de
 todos los NPC, misiones, loot, inventario, comercio y guardado, junto con
 Profiler/ADB prolongado, queda pendiente de revisión del propietario.
+
+## Alpha 1.0 — regresión final de reconstrucción
+
+Unity 6000.3.20f1 ejecutó `AlphaOneBuilder.Build` y `AlphaOneBuilder.Validate`
+con código de salida 0. La validación final comprobó 17 escenas, 150 objetos,
+90 misiones, 30 NPC, 33 enemigos, 30 recetas y 11 prefabs. Los warnings de
+licencia y del proceso `build-server` no alteraron el resultado y no fueron
+errores del proyecto.
+
+Resultados verificables:
+
+- EditMode: 58 total, 58 pasados, 0 fallidos, 0 inconclusos, 0 ignorados,
+  código de salida 0. XML: `/tmp/lumbre-alpha1-editmode-final3.xml`.
+- PlayMode: 53 total, 53 pasados, 0 fallidos, 0 inconclusos, 0 ignorados,
+  código de salida 0. XML: `/tmp/lumbre-alpha1-playmode-final3.xml`.
+- El test PlayMode cargó la escena de menú y `World_Bastion`, comprobando
+  composición, Canvas, jugador, salud, Grid/Tilemap y NPC.
+
+El APK fue generado y validado por el pipeline local. Esta entrega no incluye
+ADB, instalación ni prueba física; no se infiere compatibilidad Android real a
+partir de EditMode/PlayMode.

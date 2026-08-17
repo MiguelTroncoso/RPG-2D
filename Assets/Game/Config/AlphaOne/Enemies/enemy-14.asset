@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ac8c2dfcf80543efaa306200911daf1, type: 3}
+  m_Name: enemy-14
+  m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11EnemyDefinitionAsset
+  enemyId: enemy_cadaver_del_pantano
+  displayName: "Cad\xE1ver del Pantano"
+  combatantKind: 9
+  maxHealth: 162
+  damage: 33
+  movementSpeed: 1.35
+  detectionRange: 5.1
+  attackRange: 1.6
+  attackCooldown: 1.15
+  experience: 64
+  patrolRadius: 3
+  patrolInterval: 2.8
+  behaviorProfile: Tank
+  abilityName: Mordida
+  zoneId: World_Swamp
+  defense: 0.235
+  isBoss: 0
+  lootTable: {fileID: 11400000, guid: 964c1bec24e454f0f848bd79d9790572, type: 2}

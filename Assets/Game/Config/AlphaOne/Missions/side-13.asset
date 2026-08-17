@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 468f7bddfe1774aacb57ff1cd7c1aded, type: 3}
+  m_Name: side-13
+  m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11MissionDefinitionAsset
+  missionId: side_13
+  title: El campamento abandonado
+  description: 'Una tarea con consecuencias visibles para la comunidad: El campamento
+    abandonado.'
+  objectives:
+  - type: 0
+    targetId: npc_nara_velaquieta
+    requiredAmount: 1
+  experienceReward: 95
+  goldReward: 48
+  rewardItemId: consumable_pocion_menor
+  category: Side
+  repeatable: 0
+  prerequisiteMissionId: 

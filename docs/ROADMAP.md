@@ -290,3 +290,25 @@ Cada etapa posterior requiere una nueva revisión de alcance. No es un compromis
 4. Legibilidad móvil y rendimiento.
 5. Arte y audio.
 6. Cualquier sistema adicional.
+
+## Alpha 1.0 — reconstrucción completa offline
+
+**Rama:** `codex/alpha-1.0-production-rebuild`
+
+**Objetivo:** convertir el conjunto H3–H13 en un recorrido offline continuo y
+reproducible, con presentación original base y contenido suficiente para una
+revisión de Alpha.
+
+**Resultado verificable:** 17 escenas construidas, 150 objetos, 90 misiones,
+30 NPC, 33 definiciones de enemigos/jefes, 33 tablas de loot, 30 recetas y 11
+prefabs reutilizables. Las escenas incluyen menú, selección, bastión, bosque,
+camino, pantano, minas, cuevas, cementerio, puerto, ciudad, fortaleza, arena y
+dos mazmorras adicionales.
+
+**Validación:** `AlphaOneBuilder.Build` y `Validate` completados; EditMode
+58/58 y PlayMode 53/53. APK ARM64/OpenGLES3 de desarrollo generada con
+79,387,101 bytes y SHA-256
+`ae40fcd794a9e5270f19dfef18de24573d4216676c22d537dd8aba03f8941891`.
+
+**Estado:** listo para revisión técnica y prueba física. No se declara
+validación Android física, no se inicia networking y no se altera `main`.

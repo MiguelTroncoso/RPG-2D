@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ac8c2dfcf80543efaa306200911daf1, type: 3}
+  m_Name: enemy-06
+  m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11EnemyDefinitionAsset
+  enemyId: enemy_mordeluz
+  displayName: Mordeluz
+  combatantKind: 2
+  maxHealth: 90
+  damage: 17
+  movementSpeed: 0.75
+  detectionRange: 5.1
+  attackRange: 1.6
+  attackCooldown: 1.15
+  experience: 32
+  patrolRadius: 3
+  patrolInterval: 3.8
+  behaviorProfile: Swarm
+  abilityName: Pulso elemental
+  zoneId: World_DeepForest
+  defense: 0.114999995
+  isBoss: 0
+  lootTable: {fileID: 11400000, guid: eb0218402aaed4f449ee8073ebde9a43, type: 2}

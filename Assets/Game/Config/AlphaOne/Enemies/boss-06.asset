@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ac8c2dfcf80543efaa306200911daf1, type: 3}
+  m_Name: boss-06
+  m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11EnemyDefinitionAsset
+  enemyId: boss_reina_de_los_muertos
+  displayName: Reina de los Muertos
+  combatantKind: 13
+  maxHealth: 1200
+  damage: 63
+  movementSpeed: 0.75
+  detectionRange: 8
+  attackRange: 2.2
+  attackCooldown: 1.4
+  experience: 700
+  patrolRadius: 1
+  patrolInterval: 4
+  behaviorProfile: BossTelegraphPhase
+  abilityName: Onda de resonancia
+  zoneId: Dungeon_ForgottenCrypt
+  defense: 0.35
+  isBoss: 1
+  lootTable: {fileID: 11400000, guid: 958e09d1f36f64c7288ff77882135d34, type: 2}

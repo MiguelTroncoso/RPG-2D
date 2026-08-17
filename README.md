@@ -2,7 +2,7 @@
 
 Documento de orientación inicial para un MMORPG 2D isométrico, original y orientado primero a Android.
 
-> Estado: v0.9.2 Alpha · serialización Android endurecida, lista para revisión física del propietario. H0–H10 estables.
+> Estado: v1.0.0 Alpha · reconstrucción offline jugable para revisión técnica. La APK queda pendiente de prueba física del propietario.
 
 ## Resumen
 
@@ -56,11 +56,17 @@ La propuesta no intenta ganar por tamaño desde el primer día. El objetivo inic
 - [H13 economy](docs/H13_ECONOMY.md): oro, comerciante, compras, ventas y recompensas integradas con XP.
 - [Alpha 0.9](docs/ALPHA_0_9.md): mundo ampliado, NPC, misiones, enemigos, inventario, crafting, loot, economía y checkpoints.
 - [Android serialization audit](docs/ANDROID_SERIALIZATION_AUDIT.md): auditoría de `VerticalSlice`, guard permanente y validación Alpha 0.9.2.
+- [Alpha 1.0](docs/ALPHA_1_0.md): alcance, estado verificable, build y limitaciones de la reconstrucción completa.
+- [World design](docs/WORLD_DESIGN.md): regiones, conexiones, checkpoints, portales y composición del mundo.
+- [Content catalog](docs/CONTENT_CATALOG.md): conteo y organización de objetos, NPC, enemigos, loot y recetas.
+- [Quest catalog](docs/QUEST_CATALOG.md): campaña, misiones secundarias y repetibles.
+- [Boss catalog](docs/BOSS_CATALOG.md): jefes y variantes de combate configurables.
+- [Known limitations](docs/KNOWN_LIMITATIONS.md): límites honestos de esta Alpha antes de una revisión física.
 
 ## Qué no se implementa todavía
 
-H10 queda cerrado salvo bugs críticos. Alpha 0.9.1 consolida contenido local de demostración: mundo vivo, NPC, campaña por actos, misiones múltiples, enemigos variados, zonas, loot, inventario RPG, equipamiento, crafting, oro, comerciante y checkpoints. Todavía no implementa backend online, networking, multiplayer, mercado entre jugadores ni monetización. La presentación sigue siendo provisional y la revisión física debe comprobar los flujos RPG completos en el dispositivo.
+H10 queda cerrado salvo bugs críticos. Alpha 1.0 reconstruye el recorrido offline completo con menú, selección de personaje, mundo conectado, combate, NPC, misiones, loot, inventario, equipamiento, crafting, oro, comercio, checkpoints y guardado local. Todavía no implementa backend online, networking, multiplayer, mercado entre jugadores ni monetización. La presentación usa arte original procedural y feedback provisional; la APK debe probarse físicamente antes de declarar la Alpha lista.
 
 ## Próximo paso propuesto
 
-El siguiente paso es la revisión física de Alpha 0.9.2 y la validación de los flujos NPC → misión → combate → loot → inventario → crafting → comerciante → guardado. No se inicia Alpha 1.0 ni se modifica `main`.
+El siguiente paso es la revisión técnica y física de la APK Alpha 1.0. No se modifica `main` desde esta rama.

@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using Lumbre.Game.Client.Camera;
+using Lumbre.Game.Client.AlphaOne;
 using Lumbre.Game.Client.Combat;
 using Lumbre.Game.Client.Missions;
 using Lumbre.Game.Client.NPC;
@@ -50,7 +51,18 @@ namespace Lumbre.Game.Editor
             Rule<Alpha09ZoneArea>("runtime"),
             Rule<Alpha09WorldRuntime>("worldRuntime"),
             Rule<H11WorldRuntime>("legacyMissionRuntime"),
-            Rule<H11ZoneTrigger>("worldRuntime")
+            Rule<H11ZoneTrigger>("worldRuntime"),
+            Rule<AlphaOneWorldCompositionRoot>("worldRuntime", "sceneRuntime"),
+            Rule<AlphaOnePlayerController>("inputReader", "body", "currentVelocity", "lookDirection", "sceneRuntime"),
+            Rule<AlphaOneClassVisual>("target"),
+            Rule<AlphaOnePortal>("travelStarted"),
+            Rule<AlphaOneNpcActor>("legacyController", "worldRuntime"),
+            Rule<AlphaOneInteractionController>("inputReader", "lastNpc"),
+            Rule<AlphaOneWorldHud>("statusText", "questText", "bossText", "overlay", "overlayText", "catalog", "shopNpc"),
+            Rule<AlphaOneDialogueController>("panel", "speakerText", "bodyText", "continueButton", "acceptButton", "rejectButton", "currentNpc", "currentInteractor"),
+            Rule<AlphaOneCheckpointActor>("activated")
+            ,Rule<AlphaOneEnemyRewardBridge>("enemy", "published"),
+            Rule<AlphaOneSafeArea>("rect", "lastSafeArea", "lastScreenSize")
         };
 
         public static string LastReport { get; private set; } = string.Empty;

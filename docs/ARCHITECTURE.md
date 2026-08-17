@@ -184,3 +184,28 @@ de generar un APK.
 ## Riesgos pendientes
 
 La interfaz de sesión no define aún serialización, autenticación, reconciliación, tick rate ni transporte. Es intencional: esas decisiones pertenecen al spike online posterior a la demo y no deben simularse en H9. Los modelos de combate, habilidades, misión, inventario y progresión son puros y el cliente solo los adapta; una futura sesión autoritativa deberá recalcular Calor, cooldown, duración, daño, salud, muerte, progreso, XP, nivel, entrega y equipamiento en servidor. El save local y las preferencias H8 quedan como formatos locales de transición controlada, no como autoridad online.
+
+## Alpha 1.0 — composición de producción offline
+
+`AlphaOneWorldCompositionRoot` es el punto de composición de cada escena. Carga
+el catálogo de configuración, inicializa `AlphaOneSessionRuntime` y conecta los
+adaptadores de jugador, NPC, interacción, HUD, portales, checkpoints y
+recompensas. Los modelos de dominio H3–H13 no reciben referencias a Unity.
+
+Los builders son herramientas Editor, no dependencias runtime: generan arte,
+ScriptableObjects, escenas y prefabs de forma determinista. El runtime guarda
+IDs, cantidades y nombres de escena en JSON local; no serializa snapshots de
+Rigidbody, timers, targets, caches ni controladores dentro de las escenas.
+`AndroidSerializationGuard` inspecciona los componentes Alpha 1.0 además de
+las capas anteriores y bloquea managed references runtime, Missing Scripts y
+duplicados.
+
+La transición de zona es una intención local (`AlphaOnePortal`) que actualiza
+la sesión y carga una escena configurada. El mismo contrato puede sustituirse
+por un comando remoto en una fase online: autoridad de movimiento, combate,
+loot, misiones, XP, oro e inventario no se mueve al HUD ni a los prefabs.
+
+La cámara es Cinemachine y la presentación consume estado; `AlphaOneClassVisual`
+elige una vista de Guardian, Ranger, Arcanist o Stalker sin convertir sprites
+en autoridad de clase. Esta separación permite reemplazar el arte procedural
+por arte final sin reescribir reglas ni save.

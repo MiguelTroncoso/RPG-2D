@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ac8c2dfcf80543efaa306200911daf1, type: 3}
+  m_Name: enemy-10
+  m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11EnemyDefinitionAsset
+  enemyId: enemy_trepador_de_nacar
+  displayName: "Trepador de N\xE1car"
+  combatantKind: 9
+  maxHealth: 126
+  damage: 25
+  movementSpeed: 1.55
+  detectionRange: 5.1
+  attackRange: 1.1
+  attackCooldown: 1.15
+  experience: 48
+  patrolRadius: 3
+  patrolInterval: 1.8
+  behaviorProfile: MeleeChase
+  abilityName: Embate
+  zoneId: World_DeepForest
+  defense: 0.175
+  isBoss: 0
+  lootTable: {fileID: 11400000, guid: b6ea17e908be44b51b5815d569f2842c, type: 2}

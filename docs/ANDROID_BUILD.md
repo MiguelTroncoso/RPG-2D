@@ -273,3 +273,25 @@ conserva fuera del repositorio en `/tmp/lumbre-sprint2-final-android-logcat.txt`
 La validación física de los flujos RPG completos y el perfilado prolongado de
 rendimiento aún deben registrarse por separado. El APK permanece ignorado por
 Git y no se publica en GitHub.
+
+## Alpha 1.0 — APK de revisión técnica
+
+`AlphaOneBuilder.BuildAndroidDevelopment` ejecuta la construcción de contenido,
+la validación de escenas y el empaquetado Android. La salida local es:
+
+```text
+Builds/Android/LumbreDeNacar-v1.0.0-Alpha.apk
+```
+
+Configuración verificada: ARM64, OpenGLES3, Landscape, Development Build,
+Allow Debugging y Clean Build Cache. Resultado de la estación de desarrollo:
+
+```text
+Size: 79,387,101 bytes
+SHA-256: ae40fcd794a9e5270f19dfef18de24573d4216676c22d537dd8aba03f8941891
+```
+
+La APK está ignorada por Git y no se publica en el repositorio. No se utilizó
+ADB, no se instaló en un teléfono y no se declara una validación física en esta
+Alpha; el propietario debe probar arranque, safe area, controles, transiciones,
+combate, guardado y memoria en hardware.

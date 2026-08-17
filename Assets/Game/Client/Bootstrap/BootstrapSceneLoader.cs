@@ -7,7 +7,7 @@ namespace Lumbre.Game.Client.Bootstrap
 {
     public sealed class BootstrapSceneLoader : MonoBehaviour
     {
-        public const string DiagnosticVersion = "v0.9.2 Alpha-debug";
+        public const string DiagnosticVersion = "v1.0.0 Alpha";
 
         private bool _loadStarted;
 
@@ -28,17 +28,23 @@ namespace Lumbre.Game.Client.Bootstrap
 
             _loadStarted = true;
             Debug.Log("[BOOT] Bootstrap Start");
-            StartCoroutine(LoadVerticalSlice());
+            StartCoroutine(LoadInitialScene());
         }
 
-        private System.Collections.IEnumerator LoadVerticalSlice()
+        private System.Collections.IEnumerator LoadInitialScene()
         {
-            Debug.Log("[BOOT] Loading VerticalSlice");
-            var operation = SceneManager.LoadSceneAsync(ProjectConstants.VerticalSliceSceneName,
+            // Editor regression tests intentionally keep the historical VerticalSlice
+            // path. Player builds enter the production menu so a new game starts from
+            // the Alpha 1.0 character flow instead of the old QA slice.
+            var targetScene = UnityEngine.Application.platform == RuntimePlatform.Android
+                ? ProjectConstants.MainMenuSceneName
+                : ProjectConstants.VerticalSliceSceneName;
+            Debug.Log($"[BOOT] Loading {targetScene}");
+            var operation = SceneManager.LoadSceneAsync(targetScene,
                 LoadSceneMode.Single);
             if (operation == null)
             {
-                Debug.LogError("[BOOT] VerticalSlice load operation was null.");
+                Debug.LogError($"[BOOT] {targetScene} load operation was null.");
                 yield break;
             }
 
@@ -49,22 +55,25 @@ namespace Lumbre.Game.Client.Bootstrap
                 if (Mathf.Abs(operation.progress - lastProgress) >= 0.1f)
                 {
                     lastProgress = operation.progress;
-                    Debug.Log($"[BOOT] VerticalSlice progress {operation.progress:0.00}");
+                    Debug.Log($"[BOOT] {targetScene} progress {operation.progress:0.00}");
                 }
 
                 yield return null;
             }
 
             yield return null;
-            var verticalSlice = SceneManager.GetSceneByName(ProjectConstants.VerticalSliceSceneName);
-            if (verticalSlice.IsValid() && verticalSlice.isLoaded)
+            var loadedScene = SceneManager.GetSceneByName(targetScene);
+            if (loadedScene.IsValid() && loadedScene.isLoaded)
             {
-                SceneManager.SetActiveScene(verticalSlice);
+                SceneManager.SetActiveScene(loadedScene);
             }
 
-            Debug.Log($"[BOOT] VerticalSlice activated (active={SceneManager.GetActiveScene().name})");
+            Debug.Log($"[BOOT] {targetScene} activated (active={SceneManager.GetActiveScene().name})");
             yield return null;
-            ValidateVerticalSlice();
+            if (targetScene == ProjectConstants.VerticalSliceSceneName)
+            {
+                ValidateVerticalSlice();
+            }
             Destroy(gameObject);
         }
 

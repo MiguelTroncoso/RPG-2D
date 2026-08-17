@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94f45f62f8d484f99b3fc2d51639fe46, type: 3}
+  m_Name: npc-18
+  m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.Config.H11NpcDefinition
+  npcId: npc_yago_cartografo
+  displayName: "Yago Cart\xF3grafo"
+  role: 5
+  dialogue: "Yago Cart\xF3grafo ha recorrido senderos que todav\xEDa no tienen nombre.
+    Pregunta y te se\xF1alar\xE9 una ruta segura."
+  greetingDialogue: "Yago Cart\xF3grafo ha recorrido senderos que todav\xEDa no tienen
+    nombre. Pregunta y te se\xF1alar\xE9 una ruta segura."
+  activeMissionDialogue: El encargo sigue abierto. La frontera necesita pasos firmes.
+  completedMissionDialogue: Tu ayuda cambia este lugar. Recibe lo que ganaste.
+  icon: {fileID: 0}
+  iconGlyph: "\u271A"
+  missionIds:
+  - main_18

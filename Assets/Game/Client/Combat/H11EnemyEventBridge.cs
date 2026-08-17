@@ -6,8 +6,8 @@ namespace Lumbre.Game.Client.Combat
 {
     public sealed class H11EnemyEventBridge : MonoBehaviour
     {
-        [SerializeField] private H11EnemyController enemy;
-        [SerializeField] private H11WorldRuntime worldRuntime;
+        [System.NonSerialized] private H11EnemyController enemy;
+        [System.NonSerialized] private H11WorldRuntime worldRuntime;
         [SerializeField] private H11LootTableAsset lootTable;
         private bool _published;
 

@@ -5,7 +5,7 @@ namespace Lumbre.Game.Client.World
     public sealed class Alpha09Checkpoint : MonoBehaviour
     {
         [SerializeField] private string checkpointId;
-        [SerializeField] private Alpha09WorldRuntime runtime;
+        [System.NonSerialized] private Alpha09WorldRuntime runtime;
 
         public string CheckpointId => checkpointId;
 

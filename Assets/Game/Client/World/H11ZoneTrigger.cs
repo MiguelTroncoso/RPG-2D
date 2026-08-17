@@ -8,7 +8,7 @@ namespace Lumbre.Game.Client.World
     {
         [SerializeField] private string zoneId;
         [SerializeField] private string displayName;
-        [SerializeField] private H11WorldRuntime worldRuntime;
+        [System.NonSerialized] private H11WorldRuntime worldRuntime;
         private bool _visited;
 
         public string ZoneId => zoneId;

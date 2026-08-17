@@ -6,7 +6,7 @@ namespace Lumbre.Game.Client.NPC
 {
     public sealed class H11PlayerInteractionController : MonoBehaviour
     {
-        [SerializeField] private H3PlayerInputReader inputReader;
+        [System.NonSerialized] private H3PlayerInputReader inputReader;
         [SerializeField, Min(0.1f)] private float searchRadius = 2.1f;
 
         public H11NpcController LastNpc { get; private set; }

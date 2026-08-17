@@ -1,5 +1,34 @@
 # Changelog técnico
 
+## 2026-08-16 — Alpha 0.9.2: hardening de serialización Android — v0.9.2 Alpha
+
+### Incluido
+
+- Auditoría completa de los `MonoBehaviour` presentes en `VerticalSlice`.
+- Estado runtime separado de la configuración persistente en componentes de
+  cámara, jugador, combate, misión, mundo, NPC, progresión y HUD.
+- `AndroidSerializationGuard` integrado en `Alpha09WorldBuilder.Build` y
+  `Validate`; bloquea managed references, Missing Scripts y duplicados.
+- Reconstrucción de `Library/` y `Temp/` y regeneración idempotente de la escena.
+
+### Validación técnica
+
+- Dos ciclos `Alpha09WorldBuilder.Build` → `Validate` y un `Validate` después de
+  reabrir Unity pasaron sin cambios adicionales en la escena.
+- Guard: 334 GameObjects, 230 MonoBehaviours, 41 campos runtime protegidos,
+  0 managed references, 0 Missing Scripts y 0 componentes duplicados.
+- EditMode: 56/56 pasados; PlayMode: 51/51 pasados; código de salida 0.
+- APK `Builds/Android/LumbreDeNacar-v0.9.2-Alpha.apk`, ARM64, OpenGLES3,
+  Development, Allow Debugging y Clean Build Cache; 78,471,657 bytes; SHA-256
+  `a200c3cd128c79f060be0e0f26cf4620257dd22fc6dac9b52dd53ea11c155530`.
+- No se usó ADB ni se realizó instalación o prueba física.
+
+### Estado
+
+**LISTO PARA PRUEBA FÍSICA:** el cierre nativo estructural queda mitigado y
+protegido por validación previa al build. La confirmación final en dispositivo
+Android queda pendiente; no se inicia Alpha 1.0.
+
 ## 2026-08-16 — Alpha 0.9.1: consolidación pre-física — v0.9.1 Alpha
 
 ### Incluido

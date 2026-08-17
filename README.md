@@ -2,7 +2,7 @@
 
 Documento de orientación inicial para un MMORPG 2D isométrico, original y orientado primero a Android.
 
-> Estado: v0.9.1 Alpha · Alpha 0.9 consolidado técnicamente, listo para revisión física del propietario. H0–H10 estables.
+> Estado: v0.9.2 Alpha · serialización Android endurecida, lista para revisión física del propietario. H0–H10 estables.
 
 ## Resumen
 
@@ -55,6 +55,7 @@ La propuesta no intenta ganar por tamaño desde el primer día. El objetivo inic
 - [H12 inventory](docs/H12_INVENTORY.md): objetos configurables, stacks, loot, equipamiento y persistencia v2.
 - [H13 economy](docs/H13_ECONOMY.md): oro, comerciante, compras, ventas y recompensas integradas con XP.
 - [Alpha 0.9](docs/ALPHA_0_9.md): mundo ampliado, NPC, misiones, enemigos, inventario, crafting, loot, economía y checkpoints.
+- [Android serialization audit](docs/ANDROID_SERIALIZATION_AUDIT.md): auditoría de `VerticalSlice`, guard permanente y validación Alpha 0.9.2.
 
 ## Qué no se implementa todavía
 
@@ -62,4 +63,4 @@ H10 queda cerrado salvo bugs críticos. Alpha 0.9.1 consolida contenido local de
 
 ## Próximo paso propuesto
 
-El siguiente paso es la revisión física de Alpha 0.9.1 y la validación de los flujos NPC → misión → combate → loot → inventario → crafting → comerciante → guardado. No se inicia Alpha 1.0 ni se modifica `main`.
+El siguiente paso es la revisión física de Alpha 0.9.2 y la validación de los flujos NPC → misión → combate → loot → inventario → crafting → comerciante → guardado. No se inicia Alpha 1.0 ni se modifica `main`.

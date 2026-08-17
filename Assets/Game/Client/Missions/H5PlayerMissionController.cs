@@ -8,9 +8,9 @@ namespace Lumbre.Game.Client.Missions
 {
     public sealed class H5PlayerMissionController : MonoBehaviour
     {
-        [SerializeField] private H3PlayerInputReader inputReader;
-        [SerializeField] private H5MissionRuntime runtime;
-        [SerializeField] private H5NaraController nara;
+        [System.NonSerialized] private H3PlayerInputReader inputReader;
+        [System.NonSerialized] private H5MissionRuntime runtime;
+        [System.NonSerialized] private H5NaraController nara;
         [System.NonSerialized] private H10PlayerActionStateController actionState;
 
         public MissionOperationResult LastInteractionResult { get; private set; }

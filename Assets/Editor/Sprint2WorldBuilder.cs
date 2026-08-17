@@ -381,22 +381,16 @@ namespace Lumbre.Game.Editor
         private static H11EnemyController BuildEnemy(string name, GridPosition position, H11EnemyDefinitionAsset definition,
             H11WorldRuntime world, Transform player)
         {
-            var existing = GameObject.Find(name);
-            if (existing != null)
-            {
-                UnityEngine.Object.DestroyImmediate(existing);
-            }
-
-            var enemy = new GameObject(name);
+            var enemy = GameObject.Find(name) ?? new GameObject(name);
             enemy.layer = ProjectLayers.Enemy;
             enemy.transform.position = GreyboxWorldCoordinates.ToWorld(position, -0.35f);
-            var body = enemy.AddComponent<Rigidbody2D>();
+            var body = GetOrAdd<Rigidbody2D>(enemy);
             body.bodyType = RigidbodyType2D.Dynamic;
             body.gravityScale = 0f;
             body.freezeRotation = true;
             body.interpolation = RigidbodyInterpolation2D.Interpolate;
             body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
-            var collider = enemy.AddComponent<CircleCollider2D>();
+            var collider = GetOrAdd<CircleCollider2D>(enemy);
             collider.radius = 0.3f;
             collider.isTrigger = false;
             BuildColoredVisual(enemy.transform, "Enemy_Visual", definition.combatantKind == Lumbre.Game.Domain.Events.CombatantKind.Golem

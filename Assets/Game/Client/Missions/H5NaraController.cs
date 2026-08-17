@@ -5,7 +5,7 @@ namespace Lumbre.Game.Client.Missions
 {
     public sealed class H5NaraController : MonoBehaviour
     {
-        [SerializeField] private H5MissionRuntime runtime;
+        [System.NonSerialized] private H5MissionRuntime runtime;
         [SerializeField, Min(0.1f)] private float interactionRange = 1.65f;
 
         public H5MissionRuntime Runtime => runtime;
@@ -15,6 +15,11 @@ namespace Lumbre.Game.Client.Missions
         {
             runtime = missionRuntime;
             interactionRange = Mathf.Max(0.1f, range);
+        }
+
+        private void Awake()
+        {
+            runtime ??= FindFirstObjectByType<H5MissionRuntime>();
         }
 
         public bool IsInRange(Transform interactor)

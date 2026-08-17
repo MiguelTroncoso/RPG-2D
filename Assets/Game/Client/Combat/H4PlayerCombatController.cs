@@ -9,9 +9,9 @@ namespace Lumbre.Game.Client.Combat
 {
     public sealed class H4PlayerCombatController : MonoBehaviour
     {
-        [SerializeField] private H3PlayerInputReader inputReader;
-        [SerializeField] private H4BasicAttacker attacker;
-        [SerializeField] private H4CombatHealth health;
+        [System.NonSerialized] private H3PlayerInputReader inputReader;
+        [System.NonSerialized] private H4BasicAttacker attacker;
+        [System.NonSerialized] private H4CombatHealth health;
         [SerializeField] private LayerMask targetLayers;
         [SerializeField, Min(0.1f)] private float attackRange = 1.45f;
 

@@ -13,7 +13,7 @@ namespace Lumbre.Game.Client.World
     [DefaultExecutionOrder(-80)]
     public sealed class H11WorldRuntime : MonoBehaviour
     {
-        [SerializeField] private H5MissionRuntime legacyMissionRuntime;
+        [System.NonSerialized] private H5MissionRuntime legacyMissionRuntime;
         [SerializeField] private H11MissionDefinitionAsset[] missionDefinitions;
         [SerializeField] private H11ItemDefinitionAsset[] itemDefinitions;
         [SerializeField] private int inventoryCapacity = 24;

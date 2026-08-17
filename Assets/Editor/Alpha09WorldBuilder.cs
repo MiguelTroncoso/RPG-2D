@@ -36,7 +36,7 @@ namespace Lumbre.Game.Editor
         private const string NaraSpritePath =
             "Assets/Game/Presentation/Art/Characters/nara-velaquieta.png";
 
-        public const string AndroidOutput = "Builds/Android/LumbreDeNacar-v0.9.1-Alpha.apk";
+        public const string AndroidOutput = "Builds/Android/LumbreDeNacar-v0.9.2-Alpha.apk";
 
         public static void Build()
         {
@@ -76,12 +76,14 @@ namespace Lumbre.Game.Editor
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
             EditorSceneManager.SaveScene(scene, ScenePath);
+            AndroidSerializationGuard.ValidateScene(ScenePath);
         }
 
         public static void Validate()
         {
             Sprint2WorldBuilder.Validate();
             var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+            AndroidSerializationGuard.ValidateScene(ScenePath);
             if (GameObject.Find("Alpha09_WorldRuntime")?.GetComponent<Alpha09WorldRuntime>() == null)
             {
                 throw new InvalidOperationException("Alpha 0.9 world runtime is missing.");
@@ -162,7 +164,7 @@ namespace Lumbre.Game.Editor
             Build();
             Validate();
             Directory.CreateDirectory("Builds/Android");
-            PlayerSettings.bundleVersion = "0.9.1 Alpha";
+            PlayerSettings.bundleVersion = "0.9.2 Alpha";
             PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
             PlayerSettings.SetGraphicsAPIs(BuildTarget.Android,
                 new[] { UnityEngine.Rendering.GraphicsDeviceType.OpenGLES3 });
@@ -479,22 +481,16 @@ namespace Lumbre.Game.Editor
         private static H11EnemyController BuildEnemy(string name, GridPosition position,
             H11EnemyDefinitionAsset definition, H11WorldRuntime world, Transform player)
         {
-            var existing = GameObject.Find(name);
-            if (existing != null)
-            {
-                UnityEngine.Object.DestroyImmediate(existing);
-            }
-
-            var enemy = new GameObject(name);
+            var enemy = GameObject.Find(name) ?? new GameObject(name);
             enemy.layer = ProjectLayers.Enemy;
             enemy.transform.position = GreyboxWorldCoordinates.ToWorld(position, -0.35f);
-            var body = enemy.AddComponent<Rigidbody2D>();
+            var body = GetOrAdd<Rigidbody2D>(enemy);
             body.bodyType = RigidbodyType2D.Dynamic;
             body.gravityScale = 0f;
             body.freezeRotation = true;
             body.interpolation = RigidbodyInterpolation2D.Interpolate;
             body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
-            var collider = enemy.AddComponent<CircleCollider2D>();
+            var collider = GetOrAdd<CircleCollider2D>(enemy);
             collider.radius = 0.3f;
             BuildSpriteVisual(enemy.transform, "Alpha09_EnemyVisual",
                 definition.isBoss ? LoadSprite(BossSpritePath) : LoadSprite(CharacterSpritePath),
@@ -1059,15 +1055,8 @@ namespace Lumbre.Game.Editor
         private static void BuildSpriteVisual(Transform parent, string name, Sprite sprite,
             Color color, Vector2 size, int layer)
         {
-            var existing = parent.Find(name);
-            if (existing != null)
-            {
-                UnityEngine.Object.DestroyImmediate(existing.gameObject);
-            }
-
-            var child = new GameObject(name, typeof(SpriteRenderer));
-            child.transform.SetParent(parent, false);
-            var renderer = child.GetComponent<SpriteRenderer>();
+            var child = FindOrCreateChild(parent, name);
+            var renderer = GetOrAdd<SpriteRenderer>(child);
             renderer.sprite = sprite;
             renderer.color = color;
             renderer.sortingOrder = 3;

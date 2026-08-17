@@ -7,10 +7,10 @@ namespace Lumbre.Game.Client.Combat
 {
     public class MordeluzController : MonoBehaviour
     {
-        [SerializeField] private Transform target;
+        [System.NonSerialized] private Transform target;
         [SerializeField] private Transform spawnPoint;
-        [SerializeField] private H4CombatHealth health;
-        [SerializeField] private H4BasicAttacker attacker;
+        [System.NonSerialized] private H4CombatHealth health;
+        [System.NonSerialized] private H4BasicAttacker attacker;
         [SerializeField, Min(0.1f)] private float detectionRange = 4.5f;
         [SerializeField, Min(0.1f)] private float attackRange = 1.05f;
         [SerializeField, Min(0.1f)] private float leashRange = 6.5f;

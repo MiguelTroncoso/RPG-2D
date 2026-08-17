@@ -6,7 +6,7 @@ namespace Lumbre.Game.Client.World
     {
         [SerializeField] private string zoneId;
         [SerializeField] private string climate = "Brasa";
-        [SerializeField] private Alpha09WorldRuntime runtime;
+        [System.NonSerialized] private Alpha09WorldRuntime runtime;
 
         public string ZoneId => zoneId;
         public string Climate => climate;

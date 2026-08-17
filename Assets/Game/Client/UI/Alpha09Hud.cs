@@ -7,7 +7,7 @@ namespace Lumbre.Game.Client.UI
 {
     public sealed class Alpha09Hud : MonoBehaviour
     {
-        [SerializeField] private Alpha09WorldRuntime runtime;
+        [System.NonSerialized] private Alpha09WorldRuntime runtime;
         [SerializeField] private Text worldText;
         [SerializeField] private Text craftText;
         [SerializeField] private Button craftButton;

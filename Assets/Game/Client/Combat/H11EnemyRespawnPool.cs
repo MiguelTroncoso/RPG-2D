@@ -8,14 +8,21 @@ namespace Lumbre.Game.Client.Combat
     {
         [SerializeField, Min(0.1f)] private float respawnSeconds = ProjectConstants.H11EnemyRespawnSeconds;
         [SerializeField, Min(1)] private int maxAlive = 3;
-        [SerializeField] private H11EnemyController[] members;
+        [System.NonSerialized] private H11EnemyController[] members;
 
         private readonly Dictionary<H11EnemyController, float> _deadSince =
             new Dictionary<H11EnemyController, float>();
 
         public float RespawnSeconds => respawnSeconds;
         public int MaxAlive => maxAlive;
-        public IReadOnlyList<H11EnemyController> Members => members;
+        public IReadOnlyList<H11EnemyController> Members
+        {
+            get
+            {
+                ResolveMembers();
+                return members;
+            }
+        }
 
         public void Configure(float delay, int aliveLimit, H11EnemyController[] controllers)
         {
@@ -23,6 +30,20 @@ namespace Lumbre.Game.Client.Combat
             maxAlive = Mathf.Max(1, aliveLimit);
             members = controllers ?? new H11EnemyController[0];
             _deadSince.Clear();
+        }
+
+        private void Awake()
+        {
+            ResolveMembers();
+        }
+
+        private void ResolveMembers()
+        {
+            if (members == null || members.Length == 0)
+            {
+                members = FindObjectsByType<H11EnemyController>(
+                    FindObjectsInactive.Include, FindObjectsSortMode.None);
+            }
         }
 
         private void Update()

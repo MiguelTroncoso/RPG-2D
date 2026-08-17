@@ -1,5 +1,24 @@
 # Lumbre de Nácar — Estrategia de pruebas
 
+## Alpha 0.9.2 — serialización Android
+
+La validación estructural usa Unity `6000.3.20f1` con `Library/` y `Temp/`
+reconstruidos. `Alpha09WorldBuilder.Build` y `Validate` se ejecutaron en dos
+ciclos y se repitió `Validate` después de cerrar y volver a abrir Unity. El
+`AndroidSerializationGuard` reportó 334 GameObjects, 230 MonoBehaviours, 41
+campos runtime protegidos, 0 managed references, 0 Missing Scripts y 0
+duplicados. La escena no cambió entre el último cierre y la validación de
+reapertura.
+
+Resultados de regresión: EditMode `56/56` pasados, `0` fallidos, `0`
+ignorados, código `0`; PlayMode `51/51` pasados, `0` fallidos, `0` ignorados,
+código `0`. XML fuera del repositorio:
+`/tmp/lumbre-alpha09-serialization-editmode.xml` y
+`/tmp/lumbre-alpha09-serialization-playmode.xml`.
+
+La prueba física, ADB, logcat y el perfilado del dispositivo no forman parte de
+esta ejecución.
+
 ## Alpha 0.9.1
 
 La validación local de Alpha 0.9.1 usa Unity 6000.3.20f1. Los resultados son

@@ -5,7 +5,7 @@ namespace Lumbre.Game.Client.Combat
 {
     public sealed class H4BAbilityHud : MonoBehaviour
     {
-        [SerializeField] private H4BPlayerAbilityController abilities;
+        [System.NonSerialized] private H4BPlayerAbilityController abilities;
         [SerializeField] private Text label;
 
         private void Awake()

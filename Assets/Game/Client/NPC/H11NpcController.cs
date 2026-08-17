@@ -10,7 +10,7 @@ namespace Lumbre.Game.Client.NPC
     public class H11NpcController : MonoBehaviour
     {
         [SerializeField] private H11NpcDefinition definition;
-        [SerializeField] private H11WorldRuntime worldRuntime;
+        [System.NonSerialized] private H11WorldRuntime worldRuntime;
         [SerializeField, Min(0.1f)] private float interactionRange = 1.8f;
 
         public H11NpcDefinition Definition => definition;
@@ -24,6 +24,11 @@ namespace Lumbre.Game.Client.NPC
             definition = npcDefinition;
             worldRuntime = runtime;
             interactionRange = Mathf.Max(0.1f, range);
+        }
+
+        private void Awake()
+        {
+            worldRuntime ??= FindFirstObjectByType<H11WorldRuntime>();
         }
 
         public bool IsInRange(Transform interactor)

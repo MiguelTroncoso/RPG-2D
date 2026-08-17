@@ -25,7 +25,7 @@ namespace Lumbre.Game.Client.Player
                 ProjectConstants.GreyboxGridHeight - 1))
         };
 
-        [SerializeField] private H3PlayerInputReader inputReader;
+        [System.NonSerialized] private H3PlayerInputReader inputReader;
         [SerializeField] private Transform respawnPoint;
         [SerializeField, Min(0.1f)] private float movementSpeed = 2.4f;
         [System.NonSerialized] private float acceleration =

@@ -6,7 +6,7 @@ namespace Lumbre.Game.Client.Camera
     [RequireComponent(typeof(CinemachineCamera))]
     public sealed class H3CinemachineFollowTarget : MonoBehaviour
     {
-        [SerializeField] private Transform target;
+        [System.NonSerialized] private Transform target;
         [SerializeField] private Vector3 followOffset = new Vector3(0f, 0f, -20f);
 
         private CinemachineCamera _camera;

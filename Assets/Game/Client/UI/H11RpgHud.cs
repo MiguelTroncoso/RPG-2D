@@ -10,15 +10,15 @@ namespace Lumbre.Game.Client.UI
 {
     public sealed class H11RpgHud : MonoBehaviour
     {
-        [SerializeField] private H11WorldRuntime worldRuntime;
-        [SerializeField] private H11PlayerInteractionController interactionController;
+        [System.NonSerialized] private H11WorldRuntime worldRuntime;
+        [System.NonSerialized] private H11PlayerInteractionController interactionController;
         [SerializeField] private Text goldText;
         [SerializeField] private Text missionText;
         [SerializeField] private Text inventoryText;
         [SerializeField] private Text statusText;
         [SerializeField] private GameObject inventoryPanel;
         [SerializeField] private GameObject operationsPanel;
-        [SerializeField] private Alpha09WorldRuntime alphaRuntime;
+        [System.NonSerialized] private Alpha09WorldRuntime alphaRuntime;
         private float _nextRefresh;
 
         public void Configure(H11WorldRuntime runtime, H11PlayerInteractionController interaction,
@@ -57,6 +57,13 @@ namespace Lumbre.Game.Client.UI
         public void ConfigureCrafting(Alpha09WorldRuntime runtime)
         {
             alphaRuntime = runtime;
+        }
+
+        private void Awake()
+        {
+            worldRuntime ??= FindFirstObjectByType<H11WorldRuntime>();
+            interactionController ??= FindFirstObjectByType<H11PlayerInteractionController>();
+            alphaRuntime ??= FindFirstObjectByType<Alpha09WorldRuntime>();
         }
 
         public void ToggleOperations()

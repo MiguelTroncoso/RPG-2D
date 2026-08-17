@@ -23,8 +23,8 @@ namespace Lumbre.Game.Client.Progression
 
         [SerializeField] private string saveFileName = DefaultSaveFileName;
         [SerializeField] private bool autoSave = true;
-        [SerializeField] private H5MissionRuntime missionRuntime;
-        [SerializeField] private H3PlayerController playerController;
+        [System.NonSerialized] private H5MissionRuntime missionRuntime;
+        [System.NonSerialized] private H3PlayerController playerController;
 
         private H6ProgressionModel _progression;
         private ISaveRepository _saveRepository;

@@ -19,9 +19,9 @@ namespace Lumbre.Game.Client.Combat
     public sealed class H11EnemyController : MonoBehaviour
     {
         [SerializeField] private H11EnemyDefinitionAsset definition;
-        [SerializeField] private Transform target;
-        [SerializeField] private H4CombatHealth health;
-        [SerializeField] private H4BasicAttacker attacker;
+        [System.NonSerialized] private Transform target;
+        [System.NonSerialized] private H4CombatHealth health;
+        [System.NonSerialized] private H4BasicAttacker attacker;
         [SerializeField, Min(0.1f)] private float leashRange = 7f;
 
         private Rigidbody2D _body;

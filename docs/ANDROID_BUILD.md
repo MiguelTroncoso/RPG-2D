@@ -1,5 +1,21 @@
 # Lumbre de Nácar — Android y build del vertical slice
 
+## Alpha 0.9.2 — build endurecido contra serialización
+
+`Alpha09WorldBuilder.BuildAndroidDevelopment` ejecuta el guard de serialización
+antes de empaquetar y genera la APK en:
+
+```text
+Builds/Android/LumbreDeNacar-v0.9.2-Alpha.apk
+```
+
+Configuración verificada: ARM64, OpenGLES3, Development Build, Allow Debugging
+y Clean Build Cache. Artefacto: 78,471,657 bytes; SHA-256
+`a200c3cd128c79f060be0e0f26cf4620257dd22fc6dac9b52dd53ea11c155530`.
+
+La escena pasa `AndroidSerializationGuard` antes del build. Esta entrega no usa
+ADB, no instala la APK y no sustituye la prueba física del propietario.
+
 ## Alpha 0.9.1
 
 El builder genera la APK de revisión local con ARM64, OpenGLES3, landscape,

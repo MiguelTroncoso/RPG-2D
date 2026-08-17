@@ -7,11 +7,11 @@ namespace Lumbre.Game.Client.Missions
 {
     public sealed class H5MissionHud : MonoBehaviour
     {
-        [SerializeField] private H5MissionRuntime runtime;
-        [SerializeField] private H5NaraController nara;
-        [SerializeField] private Transform player;
+        [System.NonSerialized] private H5MissionRuntime runtime;
+        [System.NonSerialized] private H5NaraController nara;
+        [System.NonSerialized] private Transform player;
         [SerializeField] private Text label;
-        [SerializeField] private H3PlayerInputReader inputReader;
+        [System.NonSerialized] private H3PlayerInputReader inputReader;
 
         public void Configure(H5MissionRuntime missionRuntime, H5NaraController missionNpc,
             Transform playerTransform, Text hudLabel, H3PlayerInputReader reader = null)

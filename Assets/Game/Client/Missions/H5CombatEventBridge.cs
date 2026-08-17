@@ -6,7 +6,7 @@ namespace Lumbre.Game.Client.Missions
 {
     public sealed class H5CombatEventBridge : MonoBehaviour
     {
-        [SerializeField] private H5MissionRuntime runtime;
+        [System.NonSerialized] private H5MissionRuntime runtime;
         [SerializeField] private CombatantKind combatantKind;
 
         private H4CombatHealth _health;
@@ -22,6 +22,7 @@ namespace Lumbre.Game.Client.Missions
         private void Awake()
         {
             _health = GetComponent<H4CombatHealth>();
+            runtime ??= FindFirstObjectByType<H5MissionRuntime>();
         }
 
         private void OnEnable()

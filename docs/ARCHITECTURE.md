@@ -4,6 +4,15 @@
 
 El proyecto comienza offline para iterar rápido, pero la presentación nunca decide por sí sola un resultado persistente. Las reglas se mantienen en assemblies sin `UnityEngine` y la sesión es una frontera reemplazable.
 
+## Invariante de serialización Android
+
+Las escenas solo persisten configuración authored: assets, IDs, parámetros,
+layers, transforms de respawn y wiring estable de presentación. Targets,
+componentes runtime, modelos, buses de eventos, timers, caches, buffers,
+arrays de entidades y estados de acción se reconstruyen en `Awake`, `OnEnable`,
+`Start` o mediante los runtimes de escena. `AndroidSerializationGuard` aplica
+esta regla antes de `Build` y `Validate` del mundo Alpha 0.9.2.
+
 ## Capas
 
 | Capa | Assembly | Responsabilidad | Dependencias permitidas |

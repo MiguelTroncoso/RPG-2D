@@ -7,7 +7,7 @@ namespace Lumbre.Game.Client.Presentation
 {
     public sealed class H7AudioFeedback : MonoBehaviour
     {
-        [SerializeField] private H3PlayerController player;
+        [System.NonSerialized] private H3PlayerController player;
         [SerializeField] private float ambientFadeSpeed = 1.8f;
         [SerializeField, Range(0f, 1f)] private float musicVolume = 1f;
         [SerializeField, Range(0f, 1f)] private float fxVolume = 1f;

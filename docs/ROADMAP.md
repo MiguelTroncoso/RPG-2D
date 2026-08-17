@@ -1,6 +1,6 @@
 # Lumbre de Nácar — Roadmap por hitos verificables
 
-> Versión: 2.3 · Estado: Alpha 0.9.1 consolidado técnicamente, listo para revisión física del propietario · Fecha: 2026-08-16
+> Versión: 2.4 · Estado: Alpha 0.9.2 con serialización endurecida, listo para revisión física del propietario · Fecha: 2026-08-16
 
 Este roadmap separa la primera demo de la producción online. Cada hito tiene un resultado pequeño y un criterio de salida. H0 y el vertical slice reducido están aprobados; H1 está autorizado con Unity 6.3 LTS, Input System multiplataforma y Cinemachine.
 
@@ -30,6 +30,16 @@ Un hito no se considera terminado porque exista una escena o una clase. Debe pod
 | H10.3 — Locomoción corporal y combate visible | Rig corporal, ataque por fases y reacción de golpe | Media | H10 |
 
 ## Alpha 0.9 — Primer ciclo RPG offline
+
+### Alpha 0.9.2 — Hardening de carga Android
+
+Se aisló el estado runtime de la configuración serializada de `VerticalSlice`.
+`AndroidSerializationGuard` bloquea managed references, campos runtime
+persistidos, Missing Scripts y componentes duplicados antes de generar la APK.
+La escena fue regenerada desde una `Library` limpia; Build/Validate es
+reproducible y las regresiones pasan 56/56 EditMode y 51/51 PlayMode. La APK
+`Builds/Android/LumbreDeNacar-v0.9.2-Alpha.apk` queda lista para prueba física;
+no se inicia Alpha 1.0.
 
 **Objetivo:** convertir el vertical slice en un pequeño ciclo RPG local,
 configurable y auditable sin introducir backend ni multiplayer.

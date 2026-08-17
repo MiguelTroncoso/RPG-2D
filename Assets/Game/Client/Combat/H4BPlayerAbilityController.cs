@@ -10,10 +10,10 @@ namespace Lumbre.Game.Client.Combat
 {
     public sealed class H4BPlayerAbilityController : MonoBehaviour
     {
-        [SerializeField] private H3PlayerInputReader inputReader;
-        [SerializeField] private H4PlayerCombatController combatController;
-        [SerializeField] private H4CombatHealth health;
-        [SerializeField] private H4BAbilityFeedback feedback;
+        [System.NonSerialized] private H3PlayerInputReader inputReader;
+        [System.NonSerialized] private H4PlayerCombatController combatController;
+        [System.NonSerialized] private H4CombatHealth health;
+        [System.NonSerialized] private H4BAbilityFeedback feedback;
         [SerializeField] private LayerMask targetLayers;
         [SerializeField, Min(1)] private int maxHeat = ProjectConstants.PlayerHeatMax;
         [SerializeField, Min(0)] private int initialHeat = ProjectConstants.PlayerHeatInitial;

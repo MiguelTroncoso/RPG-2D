@@ -12,7 +12,7 @@ namespace Lumbre.Game.Client.World
     [DefaultExecutionOrder(-70)]
     public sealed class Alpha09WorldRuntime : MonoBehaviour
     {
-        [SerializeField] private H11WorldRuntime worldRuntime;
+        [System.NonSerialized] private H11WorldRuntime worldRuntime;
         [SerializeField] private Alpha09CraftingRecipeAsset[] recipeAssets;
         [SerializeField] private string startingZone = "Bastion";
         [SerializeField] private string startingClimate = "Brasa";

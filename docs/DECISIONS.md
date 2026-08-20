@@ -1,5 +1,13 @@
 # Lumbre de Nácar — Registro de decisiones
 
+## DEC-0041 — El pase visual usa arte procedural estable y no añade autoridad
+
+- **Fecha:** 2026-08-19
+- **Estado:** aprobado para la revisión visual de Alpha 1.0
+- **Decisión:** corregir la importación `SpriteImportMode.Single`, regenerar las escenas y crear presentación original procedural para mundo, clases y UI. La UI runtime no se serializa en escenas ni saves.
+- **Motivo:** el mundo negro provenía de sprites nulos, no de gameplay; la corrección debía ser reproducible y mantener H3–H13 intactos.
+- **Consecuencia:** el pase mejora legibilidad y presentación, pero no equivale a arte final ni validación Android física. La animación avanzada y el perfilado en hardware quedan pendientes.
+
 > Las decisiones que afecten alcance, plataforma, arquitectura, economía o identidad deben registrarse aquí. Las decisiones de este documento son provisionales hasta aprobación explícita.
 
 ## DEC-0001 — Documento de trabajo y alcance inicial

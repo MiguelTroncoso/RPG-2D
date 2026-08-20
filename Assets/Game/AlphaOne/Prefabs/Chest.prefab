@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1086183299433466371}
   - component: {fileID: 116466550342686173}
-  - component: {fileID: 5778702293545893144}
+  - component: {fileID: 7411958159561988843}
   m_Layer: 11
   m_Name: Chest
   m_TagString: Untagged
@@ -70,7 +70,7 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.9
---- !u!114 &5778702293545893144
+--- !u!114 &7411958159561988843
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -166,7 +166,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 10
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: b3dc2cb2c122542b6878c7f809f05d82, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -174,5 +174,5 @@ SpriteRenderer:
   m_Size: {x: 1, y: 1}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0

@@ -1,5 +1,11 @@
 # Lumbre de Nácar — Roadmap por hitos verificables
 
+## Alpha 1.0 — pase visual de mundo
+
+La reconstrucción visual se ejecuta en la rama `codex/alpha-1.0-visual-world-rebuild`. El objetivo es hacer legible la demo existente sin añadir sistemas. La causa del mundo negro fue una importación `Multiple` sin slices; el Builder ahora fuerza sprites `Single` y regenera tiles/actores. Se incluyen menú, selección de cuatro clases, Bastión, bosque, bosque profundo, HUD, inventario, diálogo, minimapa y landmarks.
+
+Salida técnica: Build/Validate dos veces con código 0, EditMode 60/60 y PlayMode 55/55. La APK Android ARM64/OpenGLES3 se generó como `Builds/Android/LumbreDeNacar-v1.0.1-Alpha.apk` (79,498,405 bytes, SHA-256 `b5c92b15724a0aba47a096131918de111d8aeea947c838edcfc0dea95c550772`). La prueba física Android queda pendiente y no se inicia un hito posterior.
+
 > Versión: 2.4 · Estado: Alpha 0.9.2 con serialización endurecida, listo para revisión física del propietario · Fecha: 2026-08-16
 
 Este roadmap separa la primera demo de la producción online. Cada hito tiene un resultado pequeño y un criterio de salida. H0 y el vertical slice reducido están aprobados; H1 está autorizado con Unity 6.3 LTS, Input System multiplataforma y Cinemachine.

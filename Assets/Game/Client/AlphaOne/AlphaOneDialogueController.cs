@@ -8,6 +8,7 @@ namespace Lumbre.Game.Client.AlphaOne
         [System.NonSerialized] private GameObject panel;
         [System.NonSerialized] private Text speakerText;
         [System.NonSerialized] private Text bodyText;
+        [System.NonSerialized] private Image portrait;
         [System.NonSerialized] private Button continueButton;
         [System.NonSerialized] private Button acceptButton;
         [System.NonSerialized] private Button rejectButton;
@@ -31,6 +32,8 @@ namespace Lumbre.Game.Client.AlphaOne
             var message = npc.Interact(interactor);
             speakerText.text = npc.DisplayName + " · " + npc.RoleLabel;
             bodyText.text = string.IsNullOrWhiteSpace(message) ? npc.Dialogue : message;
+            portrait.sprite = AlphaOneUiArt.CreateCharacter("npc-" + npc.NpcId,
+                new Color(0.18f, 0.42f, 0.58f), new Color(0.95f, 0.68f, 0.25f));
             continueButton.GetComponentInChildren<Text>().text = npc.OpensShop ? "Continuar / Tienda" : "Continuar";
             acceptButton.gameObject.SetActive(true);
             rejectButton.gameObject.SetActive(true);
@@ -43,6 +46,7 @@ namespace Lumbre.Game.Client.AlphaOne
             currentInteractor = null;
             speakerText.text = title ?? "Lumbre de Nácar";
             bodyText.text = message ?? string.Empty;
+            portrait.sprite = AlphaOneUiArt.CreateIcon("dialogue", new Color(0.4f, 0.8f, 0.9f));
             continueButton.GetComponentInChildren<Text>().text = "Continuar";
             acceptButton.gameObject.SetActive(false);
             rejectButton.gameObject.SetActive(false);
@@ -99,9 +103,18 @@ namespace Lumbre.Game.Client.AlphaOne
             outline.effectDistance = new Vector2(2f, 2f);
 
             speakerText = CreateText(panel.transform, "Speaker", new Vector2(0.035f, 0.68f),
-                new Vector2(0.7f, 0.95f), 28, Color.white);
-            bodyText = CreateText(panel.transform, "Body", new Vector2(0.035f, 0.22f),
-                new Vector2(0.72f, 0.68f), 22, new Color(0.82f, 0.88f, 0.92f, 1f));
+                new Vector2(0.7f, 0.95f), 25, Color.white);
+            var portraitObject = new GameObject("Portrait");
+            portraitObject.transform.SetParent(panel.transform, false);
+            var portraitRect = portraitObject.AddComponent<RectTransform>();
+            portraitRect.anchorMin = new Vector2(0.035f, 0.2f);
+            portraitRect.anchorMax = new Vector2(0.18f, 0.88f);
+            portraitRect.offsetMin = Vector2.zero;
+            portraitRect.offsetMax = Vector2.zero;
+            portrait = portraitObject.AddComponent<Image>();
+            portrait.preserveAspect = true;
+            bodyText = CreateText(panel.transform, "Body", new Vector2(0.2f, 0.22f),
+                new Vector2(0.72f, 0.68f), 21, new Color(0.82f, 0.88f, 0.92f, 1f));
             continueButton = CreateButton(panel.transform, "Continue", "Continuar",
                 new Vector2(0.78f, 0.2f), new Vector2(0.96f, 0.54f));
             continueButton.onClick.AddListener(Continue);

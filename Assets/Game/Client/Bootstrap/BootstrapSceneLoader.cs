@@ -7,7 +7,7 @@ namespace Lumbre.Game.Client.Bootstrap
 {
     public sealed class BootstrapSceneLoader : MonoBehaviour
     {
-        public const string DiagnosticVersion = "v1.0.0 Alpha";
+        public const string DiagnosticVersion = "v1.0.1 Alpha";
 
         private bool _loadStarted;
 

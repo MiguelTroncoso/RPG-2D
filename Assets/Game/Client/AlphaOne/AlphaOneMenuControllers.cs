@@ -46,8 +46,12 @@ namespace Lumbre.Game.Client.AlphaOne
             var canvas = AlphaOneUiFactory.CreateCanvas("MainMenuCanvas", 10);
             var background = AlphaOneUiFactory.CreatePanel(canvas.transform, "Backdrop",
                 new Vector2(0f, 0f), new Vector2(1f, 1f), new Color(0.025f, 0.06f, 0.11f, 1f));
+            var art = AlphaOneUiFactory.CreateImage(background.transform, "WorldArt",
+                AlphaOneUiArt.CreateBackdrop(), Vector2.zero, Vector2.one, true);
+            art.color = new Color(1f, 1f, 1f, 0.9f);
+            art.transform.SetAsFirstSibling();
             AlphaOneUiFactory.CreatePanel(background.transform, "Glow",
-                new Vector2(0.08f, 0.12f), new Vector2(0.92f, 0.88f), new Color(0.06f, 0.16f, 0.22f, 0.82f));
+                new Vector2(0.08f, 0.12f), new Vector2(0.92f, 0.88f), new Color(0.025f, 0.08f, 0.12f, 0.72f));
             var title = AlphaOneUiFactory.CreateText(background.transform, "Title", "LUMBRE DE NÁCAR",
                 new Vector2(0.18f, 0.67f), new Vector2(0.82f, 0.86f), 64, new Color(1f, 0.78f, 0.28f, 1f));
             title.alignment = TextAnchor.MiddleCenter;
@@ -66,7 +70,7 @@ namespace Lumbre.Game.Client.AlphaOne
             AlphaOneUiFactory.CreateButton(background.transform, "Options", "OPCIONES",
                 new Vector2(0.38f, 0.17f), new Vector2(0.62f, 0.24f),
                 () => statusText.text = "Opciones: los ajustes locales estarán disponibles durante la Alpha.");
-            AlphaOneUiFactory.CreateText(background.transform, "Version", "ALPHA 1.0 · Offline First",
+            AlphaOneUiFactory.CreateText(background.transform, "Version", "ALPHA 1.0 · v1.0.1",
                 new Vector2(0.03f, 0.03f), new Vector2(0.35f, 0.08f), 16,
                 new Color(0.55f, 0.7f, 0.78f, 1f));
         }
@@ -80,6 +84,22 @@ namespace Lumbre.Game.Client.AlphaOne
 
     internal static class AlphaOneUiFactory
     {
+        public static Image CreateImage(Transform parent, string name, Sprite sprite, Vector2 min, Vector2 max,
+            bool preserveAspect)
+        {
+            var imageObject = new GameObject(name);
+            imageObject.transform.SetParent(parent, false);
+            var rect = imageObject.AddComponent<RectTransform>();
+            rect.anchorMin = min;
+            rect.anchorMax = max;
+            rect.offsetMin = Vector2.zero;
+            rect.offsetMax = Vector2.zero;
+            var image = imageObject.AddComponent<Image>();
+            image.sprite = sprite;
+            image.preserveAspect = preserveAspect;
+            return image;
+        }
+
         public static Canvas CreateCanvas(string name, int sortingOrder)
         {
             var canvasObject = new GameObject(name);

@@ -81,7 +81,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 9
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: 4a715ca1df0eb40c99eefde37a591e75, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -89,7 +89,7 @@ SpriteRenderer:
   m_Size: {x: 1, y: 1}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
 --- !u!1 &4082319784313215473
 GameObject:
@@ -101,7 +101,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6482742297849331122}
   - component: {fileID: 6562202410111122576}
-  - component: {fileID: 5469355254350556971}
+  - component: {fileID: 7367559713084155481}
   m_Layer: 11
   m_Name: ResourceNode
   m_TagString: Untagged
@@ -161,7 +161,7 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.9
---- !u!114 &5469355254350556971
+--- !u!114 &7367559713084155481
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

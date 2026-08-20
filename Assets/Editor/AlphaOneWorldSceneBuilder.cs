@@ -109,6 +109,7 @@ namespace Lumbre.Game.Editor
             BuildCamera(grid, spec, sceneRoot.transform);
             BuildZoneTrigger(grid, spec, sceneRoot.transform);
             BuildDecorations(grid, spec, sceneRoot.transform);
+            BuildLandmarks(grid, spec, sceneRoot.transform);
             BuildNpcs(grid, spec, catalog, sceneRoot.transform);
             BuildEnemies(grid, spec, catalog, sceneRoot.transform);
             BuildPortals(grid, spec, sceneRoot.transform);
@@ -351,6 +352,59 @@ namespace Lumbre.Game.Editor
             }
         }
 
+        private static void BuildLandmarks(GameObject grid, SceneSpec spec, Transform parent)
+        {
+            var root = new GameObject("Landmarks_" + spec.id);
+            root.transform.SetParent(parent, false);
+            if (spec.id == "World_Bastion")
+            {
+                AddLandmark(grid, root.transform, "Plaza_Fire", new Vector2Int(spec.width / 2, spec.height / 2 + 4),
+                    "torch", new Color(0.45f, 0.13f, 0.06f), new Color(1f, 0.32f, 0.08f), 1.6f, "PLAZA DE LA BRASA");
+                AddLandmark(grid, root.transform, "Herrería", new Vector2Int(15, 41), "ruin",
+                    new Color(0.28f, 0.18f, 0.13f), new Color(1f, 0.42f, 0.15f), 1.15f, "HERRERÍA");
+                AddLandmark(grid, root.transform, "Tienda", new Vector2Int(49, 15), "chest",
+                    new Color(0.28f, 0.22f, 0.12f), new Color(0.95f, 0.76f, 0.28f), 1.05f, "TIENDA");
+                AddLandmark(grid, root.transform, "Posada", new Vector2Int(49, 49), "ruin",
+                    new Color(0.22f, 0.16f, 0.12f), new Color(0.5f, 0.78f, 0.9f), 1.1f, "POSADA");
+                AddLandmark(grid, root.transform, "Guardia", new Vector2Int(16, 16), "lamp",
+                    new Color(0.34f, 0.22f, 0.12f), new Color(1f, 0.75f, 0.28f), 0.95f, "GUARDIA");
+                AddLandmark(grid, root.transform, "Enfermería", new Vector2Int(49, 41), "crystal",
+                    new Color(0.2f, 0.7f, 0.82f), Color.white, 0.9f, "ENFERMERÍA");
+                for (var i = 0; i < 6; i++)
+                {
+                    AddLandmark(grid, root.transform, "Fence_" + i, new Vector2Int(26 + i * 4, 18),
+                        "barrel", new Color(0.34f, 0.19f, 0.1f), new Color(0.72f, 0.42f, 0.18f), 0.65f, null);
+                }
+            }
+            else if (spec.id == "World_Forest" || spec.id == "World_DeepForest")
+            {
+                var deep = spec.id == "World_DeepForest";
+                for (var i = 0; i < (deep ? 16 : 10); i++)
+                {
+                    var x = 8 + (i * 17) % (spec.width - 16);
+                    var y = 8 + (i * 23) % (spec.height - 16);
+                    var kind = deep ? (i % 3 == 0 ? "crystal" : "ruin") : (i % 2 == 0 ? "tree" : "bush");
+                    AddLandmark(grid, root.transform, "Trail_" + i, new Vector2Int(x, y), kind,
+                        deep ? new Color(0.16f, 0.25f, 0.32f) : new Color(0.14f, 0.42f, 0.2f),
+                        deep ? new Color(0.42f, 0.85f, 0.96f) : new Color(0.8f, 0.68f, 0.25f),
+                        deep ? 1.0f : 0.9f, null);
+                }
+            }
+        }
+
+        private static void AddLandmark(GameObject grid, Transform parent, string name, Vector2Int cell,
+            string kind, Color main, Color accent, float scale, string label)
+        {
+            var landmark = new GameObject(name);
+            landmark.transform.SetParent(parent, false);
+            landmark.transform.position = CellPosition(grid, cell);
+            AddSprite(landmark.transform, kind, main, accent, 11, scale);
+            if (!string.IsNullOrWhiteSpace(label))
+            {
+                AddStaticWorldLabel(landmark.transform, label, new Color(0.96f, 0.82f, 0.45f));
+            }
+        }
+
         private static void BuildNpcs(GameObject grid, SceneSpec spec, AlphaOneContentCatalog catalog,
             Transform parent)
         {
@@ -379,6 +433,7 @@ namespace Lumbre.Game.Editor
                     definition.role == H11NpcRole.Merchant || definition.role == H11NpcRole.Blacksmith
                     || definition.role == H11NpcRole.Alchemist);
                 AddSprite(npc.transform, "npc-" + index, NpcColor(index), Color.white, 18, 0.8f);
+                AddStaticWorldLabel(npc.transform, definition.displayName, new Color(0.95f, 0.85f, 0.42f));
             }
         }
 
@@ -443,6 +498,10 @@ namespace Lumbre.Game.Editor
             AddSprite(enemy.transform, definition.enemyId, baseColor,
                 bossDefinition == null ? new Color(0.9f, 0.82f, 0.25f) : new Color(1f, 0.72f, 0.22f),
                 bossDefinition == null ? 16 : 19, bossDefinition == null ? 0.9f : 1.6f);
+            if (bossDefinition != null)
+            {
+                AddStaticWorldLabel(enemy.transform, definition.displayName, new Color(1f, 0.42f, 0.32f));
+            }
         }
 
         private static void BuildPortals(GameObject grid, SceneSpec spec, Transform parent)
@@ -526,12 +585,33 @@ namespace Lumbre.Game.Editor
             spriteObject.transform.SetParent(parent, false);
             spriteObject.transform.localScale = Vector3.one * scale;
             var renderer = spriteObject.AddComponent<SpriteRenderer>();
-            renderer.sprite = kind.StartsWith("npc-", StringComparison.OrdinalIgnoreCase)
+            var actor = kind.StartsWith("npc-", StringComparison.OrdinalIgnoreCase)
+                || kind.StartsWith("enemy_", StringComparison.OrdinalIgnoreCase)
+                || kind.StartsWith("boss_", StringComparison.OrdinalIgnoreCase)
+                || kind.Equals("guardian", StringComparison.OrdinalIgnoreCase)
+                || kind.Equals("ranger", StringComparison.OrdinalIgnoreCase)
+                || kind.Equals("arcanist", StringComparison.OrdinalIgnoreCase)
+                || kind.Equals("stalker", StringComparison.OrdinalIgnoreCase);
+            renderer.sprite = actor
                 ? AlphaOneArtBuilder.GetActorSprite(kind, main, accent)
                 : AlphaOneArtBuilder.GetPropSprite(kind, main, accent);
             renderer.sortingOrder = order;
             renderer.shadowCastingMode = ShadowCastingMode.Off;
             renderer.receiveShadows = false;
+        }
+
+        private static void AddStaticWorldLabel(Transform parent, string value, Color color)
+        {
+            var labelObject = new GameObject("NameLabel");
+            labelObject.transform.SetParent(parent, false);
+            labelObject.transform.localPosition = new Vector3(0f, 0.95f, 0f);
+            var text = labelObject.AddComponent<TextMesh>();
+            text.text = value ?? string.Empty;
+            text.fontSize = 32;
+            text.characterSize = 0.045f;
+            text.anchor = TextAnchor.MiddleCenter;
+            text.alignment = TextAlignment.Center;
+            text.color = color;
         }
 
         private static void BuildEventSystem()
@@ -607,11 +687,16 @@ namespace Lumbre.Game.Editor
         {
             switch (palette)
             {
-                case "water": return new Color(0.03f, 0.12f, 0.19f);
-                case "grass": return new Color(0.04f, 0.13f, 0.08f);
-                case "cave": return new Color(0.02f, 0.03f, 0.06f);
-                case "crystal": return new Color(0.03f, 0.08f, 0.13f);
-                default: return new Color(0.035f, 0.055f, 0.09f);
+                case "water": return new Color(0.03f, 0.14f, 0.22f);
+                case "grass": return new Color(0.06f, 0.18f, 0.1f);
+                case "swamp": return new Color(0.09f, 0.14f, 0.09f);
+                case "mine": return new Color(0.11f, 0.075f, 0.05f);
+                case "cave": return new Color(0.045f, 0.06f, 0.1f);
+                case "crystal": return new Color(0.04f, 0.12f, 0.18f);
+                case "graveyard": return new Color(0.06f, 0.05f, 0.1f);
+                case "fortress": return new Color(0.12f, 0.045f, 0.04f);
+                case "stone": return new Color(0.14f, 0.09f, 0.06f);
+                default: return new Color(0.08f, 0.1f, 0.13f);
             }
         }
 

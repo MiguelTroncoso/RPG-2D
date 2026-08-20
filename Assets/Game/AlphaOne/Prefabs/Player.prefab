@@ -301,15 +301,15 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 20
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: 919c286291b1c4d998d4f2deada0a29e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 0.75, y: 1}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
 --- !u!114 &4463362779910187954
 MonoBehaviour:
@@ -323,7 +323,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90143790171cc40b7bb0d8745d0bd30a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game.Client::Lumbre.Game.Client.AlphaOne.AlphaOneClassVisual
-  guardian: {fileID: 0}
-  ranger: {fileID: 0}
-  arcanist: {fileID: 0}
-  stalker: {fileID: 0}
+  guardian: {fileID: 21300000, guid: 919c286291b1c4d998d4f2deada0a29e, type: 3}
+  ranger: {fileID: 21300000, guid: 8e3bb7abb3c6a441f87b2509b3421046, type: 3}
+  arcanist: {fileID: 21300000, guid: 700a4276cdc8d40449ddaefd684d6186, type: 3}
+  stalker: {fileID: 21300000, guid: 837cd5775bc9e4f8ba140c49cf2fc42f, type: 3}

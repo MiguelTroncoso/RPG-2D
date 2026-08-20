@@ -21,6 +21,10 @@ namespace Lumbre.Game.Client.AlphaOne
         [System.NonSerialized] private Text overlayText;
         [System.NonSerialized] private AlphaOneContentCatalog catalog;
         [System.NonSerialized] private AlphaOneNpcActor shopNpc;
+        [System.NonSerialized] private Image healthFill;
+        [System.NonSerialized] private Image heatFill;
+        [System.NonSerialized] private Image xpFill;
+        [System.NonSerialized] private Transform inventoryGrid;
 
         public static AlphaOneWorldHud Shared => Active;
 
@@ -37,7 +41,21 @@ namespace Lumbre.Game.Client.AlphaOne
             var session = AlphaOneSessionRuntime.Ensure();
             var health = GameObject.FindWithTag("Player")?.GetComponent<H4CombatHealth>();
             var scene = AlphaOneSceneRuntime.Active;
-            statusText.text = $"{session.PlayerName}  ·  Nv {session.Level}  ·  ♥ {health?.CurrentHealth ?? 100}/{health?.MaxHealth ?? 100}  ·  ◈ {session.Gold}";
+            var currentHealth = health?.CurrentHealth ?? 100;
+            var maxHealth = Mathf.Max(1, health?.MaxHealth ?? 100);
+            statusText.text = $"{session.PlayerName}  ·  NIVEL {session.Level}  ·  {session.Gold} oro";
+            if (healthFill != null)
+            {
+                healthFill.fillAmount = Mathf.Clamp01(currentHealth / (float)maxHealth);
+            }
+            if (heatFill != null)
+            {
+                heatFill.fillAmount = 0.65f;
+            }
+            if (xpFill != null)
+            {
+                xpFill.fillAmount = Mathf.Clamp01(session.Experience / (float)Mathf.Max(1, session.ExperienceToNextLevel));
+            }
             questText.text = BuildQuestText(scene);
 
             var boss = FindFirstBoss();
@@ -46,6 +64,7 @@ namespace Lumbre.Game.Client.AlphaOne
 
         public void ToggleInventory()
         {
+            RefreshInventoryVisual();
             ShowOverlay(BuildInventoryText(), "Inventario");
         }
 
@@ -182,6 +201,11 @@ namespace Lumbre.Game.Client.AlphaOne
         private void ShowOverlay(string message, string title)
         {
             overlayText.text = title + "\n\n" + message;
+            if (inventoryGrid != null)
+            {
+                inventoryGrid.gameObject.SetActive(title == "Inventario" || title.Contains("Compra")
+                    || title.Contains("Equipo") || title.Contains("Venta") || title.Contains("Objeto"));
+            }
             overlay.SetActive(true);
         }
 
@@ -214,6 +238,47 @@ namespace Lumbre.Game.Client.AlphaOne
             builder.Append("\nEquipado: ");
             builder.Append(session.Equipped.Count == 0 ? "ninguno" : string.Join(", ", session.Equipped));
             return builder.ToString();
+        }
+
+        private void RefreshInventoryVisual()
+        {
+            if (inventoryGrid == null)
+            {
+                return;
+            }
+
+            for (var i = inventoryGrid.childCount - 1; i >= 0; i--)
+            {
+                Destroy(inventoryGrid.GetChild(i).gameObject);
+            }
+
+            var session = AlphaOneSessionRuntime.Ensure();
+            for (var index = 0; index < 6; index++)
+            {
+                var row = index / 3;
+                var column = index % 3;
+                var slot = CreatePanel(inventoryGrid, "Slot_" + index,
+                    new Vector2(0.04f + column * 0.32f, 0.08f + row * 0.43f),
+                    new Vector2(0.30f + column * 0.32f, 0.40f + row * 0.43f),
+                    new Color(0.07f, 0.16f, 0.22f, 0.96f));
+                if (index < session.Inventory.Count)
+                {
+                    var item = catalog?.FindItem(session.Inventory[index]);
+                    var itemColor = item == null ? new Color(0.55f, 0.62f, 0.7f) :
+                        item.rarity == Lumbre.Game.Domain.Inventory.ItemRarity.Rare ? new Color(0.32f, 0.62f, 1f) :
+                        item.rarity == Lumbre.Game.Domain.Inventory.ItemRarity.Epic ? new Color(0.8f, 0.35f, 1f) :
+                        item.rarity == Lumbre.Game.Domain.Inventory.ItemRarity.Legendary ? new Color(1f, 0.63f, 0.2f) :
+                        new Color(0.62f, 0.78f, 0.76f);
+                    var icon = AlphaOneUiFactory.CreateImage(slot.transform, "Icon",
+                        AlphaOneUiArt.CreateIcon(item?.category.ToString() ?? "item", itemColor),
+                        new Vector2(0.2f, 0.25f), new Vector2(0.8f, 0.92f), true);
+                    icon.raycastTarget = false;
+                    var label = AlphaOneUiFactory.CreateText(slot.transform, "Name",
+                        item?.displayName ?? session.Inventory[index], new Vector2(0.02f, 0.02f),
+                        new Vector2(0.98f, 0.25f), 12, Color.white);
+                    label.alignment = TextAnchor.MiddleCenter;
+                }
+            }
         }
 
         private string BuildQuestText(AlphaOneSceneRuntime scene)
@@ -276,12 +341,28 @@ namespace Lumbre.Game.Client.AlphaOne
             var uiRoot = safeAreaObject.transform;
 
             statusText = CreateText(uiRoot, "Status", new Vector2(0.03f, 0.9f),
-                new Vector2(0.55f, 0.98f), 24, Color.white);
-            questText = CreateText(uiRoot, "Quest", new Vector2(0.31f, 0.9f),
-                new Vector2(0.7f, 0.98f), 22, new Color(1f, 0.82f, 0.4f, 1f));
+                new Vector2(0.53f, 0.98f), 20, Color.white);
+            questText = CreateText(uiRoot, "Quest", new Vector2(0.32f, 0.84f),
+                new Vector2(0.69f, 0.92f), 18, new Color(1f, 0.82f, 0.4f, 1f));
             bossText = CreateText(uiRoot, "Boss", new Vector2(0.28f, 0.82f),
                 new Vector2(0.72f, 0.89f), 24, new Color(1f, 0.35f, 0.28f, 1f));
             bossText.alignment = TextAnchor.MiddleCenter;
+
+            healthFill = CreateBar(uiRoot, "HealthBar", "SALUD", new Vector2(0.03f, 0.865f),
+                new Vector2(0.25f, 0.895f), new Color(0.82f, 0.2f, 0.18f));
+            heatFill = CreateBar(uiRoot, "HeatBar", "CALOR", new Vector2(0.03f, 0.83f),
+                new Vector2(0.25f, 0.86f), new Color(1f, 0.55f, 0.16f));
+            xpFill = CreateBar(uiRoot, "XpBar", "XP", new Vector2(0.03f, 0.795f),
+                new Vector2(0.25f, 0.825f), new Color(0.28f, 0.72f, 0.92f));
+
+            var minimap = CreatePanel(uiRoot, "Minimap", new Vector2(0.8f, 0.71f),
+                new Vector2(0.97f, 0.89f), new Color(0.025f, 0.08f, 0.12f, 0.9f));
+            AlphaOneUiFactory.CreateImage(minimap.transform, "MapIcon",
+                AlphaOneUiArt.CreateIcon("map", new Color(0.35f, 0.8f, 0.95f)),
+                new Vector2(0.07f, 0.16f), new Vector2(0.4f, 0.84f), true);
+            var mapLabel = CreateText(minimap.transform, "Location", new Vector2(0.35f, 0.12f),
+                new Vector2(0.96f, 0.88f), 15, new Color(0.78f, 0.9f, 0.94f));
+            mapLabel.text = "BASTIÓN\n  • plaza\n  • bosque";
 
             CreateButton(uiRoot, "Bag", "BOLSA", new Vector2(0.8f, 0.91f),
                 new Vector2(0.88f, 0.98f), ToggleInventory);
@@ -309,6 +390,12 @@ namespace Lumbre.Game.Client.AlphaOne
                 new Vector2(0.78f, 0.8f), new Color(0.025f, 0.045f, 0.075f, 0.97f));
             overlayText = CreateText(overlay.transform, "OverlayText", new Vector2(0.04f, 0.16f),
                 new Vector2(0.96f, 0.9f), 25, Color.white);
+            var inventoryPanel = CreatePanel(overlay.transform, "InventoryPanel", new Vector2(0.56f, 0.19f),
+                new Vector2(0.95f, 0.78f), new Color(0.04f, 0.1f, 0.14f, 0.88f));
+            inventoryGrid = inventoryPanel.transform;
+            var equipLabel = CreateText(overlay.transform, "Equipment", new Vector2(0.04f, 0.86f),
+                new Vector2(0.95f, 0.96f), 16, new Color(1f, 0.78f, 0.3f));
+            equipLabel.text = "EQUIPO  ·  arma  ·  escudo  ·  armadura  ·  botas  ·  reliquia";
             CreateButton(overlay.transform, "Close", "CERRAR", new Vector2(0.38f, 0.04f),
                 new Vector2(0.62f, 0.14f), HideOverlay);
             CreateButton(overlay.transform, "Equip", "EQUIPAR", new Vector2(0.03f, 0.04f),
@@ -320,6 +407,29 @@ namespace Lumbre.Game.Client.AlphaOne
             CreateButton(overlay.transform, "Craft", "CREAR", new Vector2(0.8f, 0.04f),
                 new Vector2(0.97f, 0.14f), CraftFirstRecipe);
             overlay.SetActive(false);
+        }
+
+        private static Image CreateBar(Transform parent, string name, string label, Vector2 min, Vector2 max,
+            Color color)
+        {
+            var bar = CreatePanel(parent, name, min, max, new Color(0.02f, 0.04f, 0.06f, 0.92f));
+            var labelText = CreateText(bar.transform, "Label", new Vector2(0.01f, 0.01f),
+                new Vector2(0.2f, 0.99f), 10, Color.white);
+            labelText.text = label;
+            labelText.alignment = TextAnchor.MiddleCenter;
+            var fillObject = new GameObject("Fill");
+            fillObject.transform.SetParent(bar.transform, false);
+            var rect = fillObject.AddComponent<RectTransform>();
+            rect.anchorMin = new Vector2(0.22f, 0.16f);
+            rect.anchorMax = new Vector2(0.98f, 0.84f);
+            rect.offsetMin = Vector2.zero;
+            rect.offsetMax = Vector2.zero;
+            var fill = fillObject.AddComponent<Image>();
+            fill.color = color;
+            fill.type = Image.Type.Filled;
+            fill.fillMethod = Image.FillMethod.Horizontal;
+            fill.fillAmount = 1f;
+            return fill;
         }
 
         private static GameObject CreatePanel(Transform parent, string name, Vector2 min, Vector2 max,
@@ -378,7 +488,12 @@ namespace Lumbre.Game.Client.AlphaOne
             var buttonObject = CreatePanel(parent, name, min, max, color);
             var onScreen = buttonObject.AddComponent<OnScreenButton>();
             onScreen.controlPath = controlPath;
-            var labelText = CreateText(buttonObject.transform, "Label", Vector2.zero, Vector2.one, 22, Color.white);
+            var icon = AlphaOneUiFactory.CreateImage(buttonObject.transform, "Icon",
+                AlphaOneUiArt.CreateIcon(label, color), new Vector2(0.2f, 0.32f),
+                new Vector2(0.8f, 0.9f), true);
+            icon.raycastTarget = false;
+            var labelText = CreateText(buttonObject.transform, "Label", new Vector2(0.05f, 0.03f),
+                new Vector2(0.95f, 0.32f), 15, Color.white);
             labelText.text = label;
             labelText.alignment = TextAnchor.MiddleCenter;
         }

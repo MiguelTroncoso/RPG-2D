@@ -2,7 +2,7 @@
 
 Documento de orientación inicial para un MMORPG 2D isométrico, original y orientado primero a Android.
 
-> Estado: v1.0.0 Alpha · reconstrucción offline jugable para revisión técnica. La APK queda pendiente de prueba física del propietario.
+> Estado: v1.0.1 Alpha · pase visual de mundo sobre la reconstrucción offline. La APK queda pendiente de prueba física del propietario.
 
 ## Resumen
 
@@ -57,6 +57,7 @@ La propuesta no intenta ganar por tamaño desde el primer día. El objetivo inic
 - [Alpha 0.9](docs/ALPHA_0_9.md): mundo ampliado, NPC, misiones, enemigos, inventario, crafting, loot, economía y checkpoints.
 - [Android serialization audit](docs/ANDROID_SERIALIZATION_AUDIT.md): auditoría de `VerticalSlice`, guard permanente y validación Alpha 0.9.2.
 - [Alpha 1.0](docs/ALPHA_1_0.md): alcance, estado verificable, build y limitaciones de la reconstrucción completa.
+- [Alpha 1.0 visual rebuild](docs/ALPHA_1_0_VISUAL_REBUILD.md): corrección del mundo negro, arte procedural, clases, HUD, inventario y validación visual.
 - [World design](docs/WORLD_DESIGN.md): regiones, conexiones, checkpoints, portales y composición del mundo.
 - [Content catalog](docs/CONTENT_CATALOG.md): conteo y organización de objetos, NPC, enemigos, loot y recetas.
 - [Quest catalog](docs/QUEST_CATALOG.md): campaña, misiones secundarias y repetibles.

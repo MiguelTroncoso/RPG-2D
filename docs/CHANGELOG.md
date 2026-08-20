@@ -1,5 +1,15 @@
 # Changelog técnico
 
+## 2026-08-19 — Alpha 1.0 visual rebuild — v1.0.1 Alpha
+
+- Corregida la importación procedural de sprites: tiles y actores pasan de `Multiple` sin slices a `Single` con referencias válidas.
+- Bastión, bosque y bosque profundo regenerados con composición visual, landmarks y paletas diferenciadas.
+- Menú, selección de clase, HUD, minimapa, inventario, diálogo y botones táctiles reciben arte procedural original e iconografía.
+- Se agregaron pruebas de presentación: EditMode 60/60 y PlayMode 55/55.
+- Dos ciclos `AlphaOneBuilder.Build` → `Validate` finalizaron con código 0; AndroidSerializationGuard sin Missing Scripts ni duplicados.
+- Rama aislada: `codex/alpha-1.0-visual-world-rebuild`. APK: `Builds/Android/LumbreDeNacar-v1.0.1-Alpha.apk`, 79,498,405 bytes, SHA-256 `b5c92b15724a0aba47a096131918de111d8aeea947c838edcfc0dea95c550772`.
+
+
 ## 2026-08-16 — Alpha 0.9.2: hardening de serialización Android — v0.9.2 Alpha
 
 ### Incluido

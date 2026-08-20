@@ -1,5 +1,9 @@
 # Lumbre de Nácar — Android y build del vertical slice
 
+## Alpha 1.0.1 — visual rebuild
+
+La salida de revisión es `Builds/Android/LumbreDeNacar-v1.0.1-Alpha.apk` (79,498,405 bytes, SHA-256 `b5c92b15724a0aba47a096131918de111d8aeea947c838edcfc0dea95c550772`). `AlphaOneBuilder.BuildAndroidDevelopment` configura ARM64, OpenGLES3, landscape, Development Build, Allow Debugging y Clean Build Cache, ejecutando Build/Validate antes de empaquetar. No se utilizó ADB ni se declara prueba física en este pase; el propietario debe validar safe area, touch, arranque y rendimiento en su teléfono.
+
 ## Alpha 0.9.2 — build endurecido contra serialización
 
 `Alpha09WorldBuilder.BuildAndroidDevelopment` ejecuta el guard de serialización

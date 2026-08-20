@@ -104,26 +104,151 @@ namespace Lumbre.Game.Editor
                 wrapMode = TextureWrapMode.Clamp
             };
             Clear(texture);
-            var hash = Mathf.Abs(kind.GetHashCode());
-            var bodyWidth = 12 + hash % 9;
-            var bodyHeight = 20 + hash % 12;
-            FillEllipse(texture, 24, 47, 8, 9, accent);
-            FillRect(texture, 24 - bodyWidth / 2, 18, bodyWidth, bodyHeight, main);
-            FillRect(texture, 15, 10, 8, 12, Color.Lerp(main, Color.black, 0.2f));
-            FillRect(texture, 25, 10, 8, 12, Color.Lerp(main, Color.black, 0.35f));
-            FillEllipse(texture, 24, 54, 7, 7, Color.Lerp(accent, Color.white, 0.15f));
-            FillRect(texture, 20, 53, 3, 2, Color.black);
-            FillRect(texture, 26, 53, 3, 2, Color.black);
-            if (kind.IndexOf("tree", StringComparison.OrdinalIgnoreCase) >= 0)
+            var lower = kind.ToLowerInvariant();
+            if (lower.Contains("enemy_") || lower.Contains("boss_"))
             {
-                FillRect(texture, 20, 4, 8, 28, new Color(0.28f, 0.16f, 0.08f));
-                FillEllipse(texture, 24, 42, 18, 16, main);
-                FillEllipse(texture, 12, 36, 10, 10, accent);
-                FillEllipse(texture, 36, 36, 10, 10, accent);
+                DrawCreature(texture, lower, main, accent);
+            }
+            else if (lower.Contains("npc-") || lower.Contains("guardian") || lower.Contains("ranger")
+                || lower.Contains("arcanist") || lower.Contains("stalker"))
+            {
+                DrawCharacter(texture, lower, main, accent);
+            }
+            else
+            {
+                DrawCharacter(texture, lower, main, accent);
             }
 
             texture.Apply();
             return texture;
+        }
+
+        private static void DrawCharacter(Texture2D texture, string kind, Color main, Color accent)
+        {
+            var shadow = Color.Lerp(main, Color.black, 0.3f);
+            var skin = Color.Lerp(accent, new Color(1f, 0.78f, 0.58f), 0.45f);
+            FillEllipse(texture, 24, 50, 8, 9, skin);
+            FillRect(texture, 16, 20, 16, 27, main);
+            FillRect(texture, 16, 10, 7, 14, shadow);
+            FillRect(texture, 25, 10, 7, 14, shadow);
+            FillRect(texture, 19, 50, 4, 7, shadow);
+            FillRect(texture, 26, 50, 4, 7, shadow);
+            FillRect(texture, 20, 49, 3, 2, Color.black);
+            FillRect(texture, 26, 49, 3, 2, Color.black);
+
+            if (kind.Contains("guardian"))
+            {
+                FillRect(texture, 7, 24, 8, 15, new Color(0.72f, 0.76f, 0.82f));
+                FillRect(texture, 36, 13, 3, 30, accent);
+                FillRect(texture, 34, 10, 7, 5, accent);
+            }
+            else if (kind.Contains("ranger"))
+            {
+                FillRect(texture, 35, 22, 3, 25, new Color(0.48f, 0.28f, 0.12f));
+                FillEllipse(texture, 34, 35, 9, 15, accent);
+                FillRect(texture, 12, 40, 24, 3, accent);
+            }
+            else if (kind.Contains("arcanist"))
+            {
+                FillRect(texture, 35, 16, 3, 32, new Color(0.42f, 0.24f, 0.12f));
+                FillDiamond(texture, 36, 13, 5, 7, new Color(0.5f, 0.9f, 1f));
+                FillRect(texture, 11, 26, 26, 3, accent);
+            }
+            else if (kind.Contains("stalker"))
+            {
+                FillRect(texture, 12, 10, 24, 8, shadow);
+                FillRect(texture, 8, 35, 8, 3, accent);
+                FillRect(texture, 32, 35, 8, 3, accent);
+            }
+            else if (kind.Contains("npc-"))
+            {
+                var hash = Mathf.Abs(kind.GetHashCode());
+                FillRect(texture, 13, 13, 22, 5, hash % 2 == 0 ? accent : shadow);
+                if (hash % 3 == 0)
+                {
+                    FillRect(texture, 8, 29, 7, 4, accent);
+                }
+                else if (hash % 3 == 1)
+                {
+                    FillRect(texture, 34, 28, 7, 4, accent);
+                }
+            }
+        }
+
+        private static void DrawCreature(Texture2D texture, string kind, Color main, Color accent)
+        {
+            var boss = kind.Contains("boss_");
+            var shadow = Color.Lerp(main, Color.black, 0.32f);
+            if (kind.Contains("lobo") || kind.Contains("wolf"))
+            {
+                FillEllipse(texture, 24, 30, 18, 11, main);
+                FillEllipse(texture, 35, 43, 8, 7, accent);
+                FillDiamond(texture, 12, 43, 6, 12, shadow);
+                FillDiamond(texture, 35, 50, 5, 10, shadow);
+            }
+            else if (kind.Contains("araña") || kind.Contains("spider"))
+            {
+                FillEllipse(texture, 24, 33, 11, 14, main);
+                for (var leg = 0; leg < 4; leg++)
+                {
+                    FillRect(texture, 5 + leg * 5, 27 - leg, 15, 3, shadow);
+                    FillRect(texture, 28 + leg * 3, 27 + leg, 15, 3, shadow);
+                }
+            }
+            else if (kind.Contains("murciel") || kind.Contains("bat"))
+            {
+                FillEllipse(texture, 24, 33, 8, 8, main);
+                FillDiamond(texture, 9, 32, 15, 14, accent);
+                FillDiamond(texture, 39, 32, 15, 14, accent);
+            }
+            else if (kind.Contains("golem") || kind.Contains("titan"))
+            {
+                FillRect(texture, 12, 13, 24, 37, main);
+                FillRect(texture, 7, 24, 8, 18, shadow);
+                FillRect(texture, 33, 24, 8, 18, shadow);
+                FillDiamond(texture, 24, 35, 6, 8, accent);
+            }
+            else if (kind.Contains("esqueleto") || kind.Contains("zombi") || kind.Contains("muertos"))
+            {
+                var bone = new Color(0.76f, 0.78f, 0.7f);
+                FillRect(texture, 16, 19, 16, 29, main);
+                FillEllipse(texture, 24, 50, 8, 8, bone);
+                FillRect(texture, 19, 50, 3, 2, Color.black);
+                FillRect(texture, 26, 50, 3, 2, Color.black);
+                FillRect(texture, 36, 13, 3, 34, accent);
+            }
+            else if (kind.Contains("espirit") || kind.Contains("resonante"))
+            {
+                FillEllipse(texture, 24, 37, 13, 21, main);
+                FillDiamond(texture, 24, 45, 8, 13, accent);
+                FillRect(texture, 11, 15, 4, 23, accent);
+                FillRect(texture, 33, 15, 4, 23, accent);
+            }
+            else if (kind.Contains("demon") || kind.Contains("caballero") || kind.Contains("rey_")
+                || kind.Contains("soberano"))
+            {
+                FillRect(texture, 13, 17, 22, 32, main);
+                FillDiamond(texture, 16, 54, 7, 10, shadow);
+                FillDiamond(texture, 32, 54, 7, 10, shadow);
+                FillDiamond(texture, 15, 58, 6, 14, accent);
+                FillDiamond(texture, 33, 58, 6, 14, accent);
+                FillRect(texture, 8, 13, 8, 3, accent);
+                FillRect(texture, 32, 13, 8, 3, accent);
+            }
+            else
+            {
+                FillEllipse(texture, 24, 34, boss ? 16 : 11, boss ? 18 : 13, main);
+                FillDiamond(texture, 24, 47, boss ? 10 : 7, boss ? 12 : 8, accent);
+                FillRect(texture, 16, 51, 5, 8, shadow);
+                FillRect(texture, 27, 51, 5, 8, shadow);
+            }
+
+            if (boss)
+            {
+                FillRect(texture, 7, 8, 34, 4, accent);
+                FillRect(texture, 12, 4, 4, 8, accent);
+                FillRect(texture, 32, 4, 4, 8, accent);
+            }
         }
 
         private static Texture2D CreatePropTexture(string kind, Color main, Color accent)
@@ -178,16 +303,16 @@ namespace Lumbre.Game.Editor
             var texturePath = folder + "/" + name + ".png";
             var bytes = texture.EncodeToPNG();
             UnityEngine.Object.DestroyImmediate(texture);
-            if (!File.Exists(texturePath))
-            {
-                File.WriteAllBytes(texturePath, bytes);
-            }
+            // Generated art is authoritative. Rewriting the small procedural texture on each
+            // build keeps palette/shape changes reproducible instead of leaving stale PNG data.
+            File.WriteAllBytes(texturePath, bytes);
 
             AssetDatabase.ImportAsset(texturePath, ImportAssetOptions.ForceUpdate);
             var importer = AssetImporter.GetAtPath(texturePath) as TextureImporter;
             if (importer != null)
             {
                 importer.textureType = TextureImporterType.Sprite;
+                importer.spriteImportMode = SpriteImportMode.Single;
                 importer.spritePixelsPerUnit = 64f;
                 importer.filterMode = FilterMode.Point;
                 importer.mipmapEnabled = false;

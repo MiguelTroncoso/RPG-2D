@@ -1,5 +1,9 @@
 # Lumbre de Nácar — Arquitectura inicial
 
+## Presentación Alpha 1.0
+
+`AlphaOneArtBuilder` es la fuente determinista del arte procedural de tiles, props y actores. El runtime UI usa `AlphaOneUiArt` únicamente para crear sprites pequeños no persistentes del menú, selección, HUD, inventario y diálogo. Las reglas H3–H13, los saves y los contratos offline→online no dependen de estas texturas. `AndroidSerializationGuard` continúa bloqueando estado runtime, managed references, Missing Scripts y duplicados en escenas.
+
 ## Principio
 
 El proyecto comienza offline para iterar rápido, pero la presentación nunca decide por sí sola un resultado persistente. Las reglas se mantienen en assemblies sin `UnityEngine` y la sesión es una frontera reemplazable.

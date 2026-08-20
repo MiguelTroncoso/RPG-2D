@@ -1,5 +1,14 @@
 # Lumbre de Nácar — Estrategia de pruebas
 
+## Alpha 1.0 — visual rebuild
+
+Unity `6000.3.20f1` ejecutó dos ciclos completos de `AlphaOneBuilder.Build` y `Validate`, ambos con código 0. Los XML verificables de esta pasada son:
+
+- EditMode: 60/60 pasados, 0 fallidos, 0 ignorados — `/tmp/lumbre-alpha1-visual-editmode-final.xml`.
+- PlayMode: 55/55 pasados, 0 fallidos, 0 ignorados — `/tmp/lumbre-alpha1-visual-playmode-final.xml`.
+
+Las pruebas nuevas cubren sprites Single con Tile assets válidos, vocabulario visual, previews de clases, HUD/minimapa y actores de Bastión. La APK todavía requiere validación manual en Android; los resultados de Editor no sustituyen esa prueba.
+
 ## Alpha 0.9.2 — serialización Android
 
 La validación estructural usa Unity `6000.3.20f1` con `Library/` y `Temp/`

@@ -15,7 +15,7 @@ namespace Lumbre.Game.Editor
 {
     public static class AlphaOneBuilder
     {
-        public const string AndroidOutput = "Builds/Android/LumbreDeNacar-v1.0.0-Alpha.apk";
+        public const string AndroidOutput = "Builds/Android/LumbreDeNacar-v1.0.1-Alpha.apk";
 
         [MenuItem("Lumbre/Alpha 1.0/Build Production Rebuild")]
         public static void Build()
@@ -79,7 +79,7 @@ namespace Lumbre.Game.Editor
             Build();
             Validate();
             Directory.CreateDirectory("Builds/Android");
-            PlayerSettings.bundleVersion = "1.0.0 Alpha";
+            PlayerSettings.bundleVersion = "1.0.1 Alpha";
             PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
             PlayerSettings.SetGraphicsAPIs(BuildTarget.Android,
                 new[] { UnityEngine.Rendering.GraphicsDeviceType.OpenGLES3 });
